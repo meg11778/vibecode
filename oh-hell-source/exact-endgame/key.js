@@ -16,6 +16,7 @@
  * nothing about best play against people.
  *
  *   node key.js <players> <cards> <deals> <seed> [maxLeft=3] [readSeeds=30] [reportSeeds=10]   -> JSON lines on stdout
+ *   REUSE=<results file> reruns the reader and report on the same decisions with the key taken from the file.
  *   Settings from the environment: MINLEFT (fewest cards hidden in the fullest other hand, default 0), MAXHANDS, DRAWS, LISTALL, OHHELL_PAGE.
  */
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -114,6 +115,7 @@ function reportPrice(S, groups, rng) {
 
 if (require.main === module) {
   const [P, n, deals, seed] = process.argv.slice(2, 6).map(Number), maxLeft = +(process.argv[6] || 3), readSeeds = +(process.argv[7] || 30), repSeeds = +(process.argv[8] || 10);
+  const REUSE = process.env.REUSE ? new Map(fs.readFileSync(process.env.REUSE, 'utf8').trim().split('\n').map(l => { const r = JSON.parse(l); return [r.P + '/' + r.n + '/' + r.seed + '/' + r.d, r]; })) : null;
   const rng = mulberry32(seed), order = [...Array(P).keys()];
   for (let d = 0; d < deals; d++) {
     const deck = [...Array(52).keys()]; for (let i = 51; i > 0; i--) { const j = (rng() * (i + 1)) | 0; const t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
@@ -139,7 +141,10 @@ if (require.main === module) {
       if (++i === P) { won[winner]++; turn = winner; i = 0; led = -1; winCard = -1; trick = []; } else turn = (turn + 1) % P;
     }
     if (!cand.length) continue;
-    const pickD = cand[(rng() * cand.length) | 0], { S, groups } = pickD, key = answerKey(S, groups, mulberry32(seed * 131 + d), { listAll: +(process.env.LISTALL || 6000), draws: +(process.env.DRAWS || 3000) });
+    const pickD = cand[(rng() * cand.length) | 0], { S, groups } = pickD;
+    // REUSE=<earlier results file>: take the key from there (the slow part) and only run the reader and report again
+    let key; if (REUSE) { const old = REUSE.get(P + '/' + n + '/' + seed + '/' + d); if (!old || old.hand.join() !== S.hand.map(cardStr).join() || old.groups.length !== groups.length) continue; key = old.key; }
+    else key = answerKey(S, groups, mulberry32(seed * 131 + d), { listAll: +(process.env.LISTALL || 6000), draws: +(process.env.DRAWS || 3000) });
     if (!key) continue;
     const gi = groups.findIndex(g => g.includes(pickD.played)), regret = g => key.val[key.best] - key.val[g];
     // the live reader, many seeds

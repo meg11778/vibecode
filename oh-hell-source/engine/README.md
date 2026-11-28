@@ -1042,3 +1042,18 @@ Late reads are faster, not slower (median 56 ms against 822 ms on matched 10-car
 every-player review of the 7-card test hand took 31 s (40 to 42 s earlier the same day). Table details in
 `exact-endgame/README.md`. NOT measured: money over whole deals, 5 and 6 players, phone speed. Tests:
 `browser-tests/exact_late.js` (5 checks), all others pass.
+
+## 28 November 2026: answer-key run on the laptop (3,284 decisions) and the seat-by-seat read for mid-hand. PUBLISHED
+
+Laptop run of `exact-endgame/` on the 27 Nov game: late positions at 5 and 6 players are sound (reader gives up
+$0.003 to $0.007 a decision), but MID-HAND the reader gave up $0.044 to $0.067 a decision and picked another card 8 to
+12% of the time where it mattered, almost all in reads carried by few layouts (under 10: wrong 19%; over 30: 2%); the
+report inflated costs by $0.07 (with 4+ choices a level play was charged $0.14) and passed 13% of real mistakes.
+Fix: `readSeats` (`READ.seat`): each other seat gets its own sample of hands (random, kept by bid probability,
+weighed by its plays) and a layout is one hand from each, drawn by weight with no card twice. On the same 403 mid-hand
+decisions: reader's loss $0.052 -> $0.022 a decision, another card 8.7% -> 3.6%; report's inflation +$0.089 -> +$0.019,
+typical miss $0.176 -> $0.081, real mistakes passed 16% -> 9%. No slower. Tables in `exact-endgame/README.md`.
+`READ` now adds `seat:true, seatDraw:6, seatKeep:1`. Tests: `browser-tests/seat_read.js` (5 checks); `t21.js` now
+allows one "minor" flag in eight on the zero-lead hand (never held except by luck of fixed seeds: 2 in 40 on the old
+page, 0 in 40 on the new). Money over whole deals NOT yet measured: `read-money-test/` (`node overnight.js 8`, send
+`results.jsonl`; A today, B no seat read, C neither).

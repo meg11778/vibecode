@@ -1,0 +1,184 @@
+
+########## BEFORE (403 decisions)
+=== all: 403 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.052 ±0.008   (plain network's own play: $0.199 ±0.057)
+  where it matters: picks another card 8.7% of the time, giving up $0.058 ±0.013 a decision; plain network wrong 24.5%
+    reads carried by 0 to 10 layouts: 1499 reads, wrong 18.9%, $0.153 given up, stopped after one batch 61.3%
+    reads carried by 10 to 30 layouts: 2506 reads, wrong 9.6%, $0.057 given up, stopped after one batch 49.6%
+    reads carried by 30 to more layouts: 3225 reads, wrong 3.3%, $0.015 given up, stopped after one batch 57.8%
+  reported cost minus the key's: $+0.089 ±0.016; typical miss $0.176; where the played card is really the best or level, reported cost averages $0.088 (2900)
+  plays the key calls fine (cost under $0.25): 3100 reports, flagged as a mistake 0.6% (major 0.4%)
+  plays the key calls a mistake ($0.25 or more): 500 reports, passed as fine 16.4%, "too close to call" 35.0%
+=== 4p10 mid-hand (4 or more hidden): 120 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.058 ±0.017   (plain network's own play: $0.226 ±0.114)
+  where it matters: picks another card 9.1% of the time, giving up $0.067 ±0.026 a decision; plain network wrong 26.0%
+    reads carried by 0 to 10 layouts: 509 reads, wrong 19.6%, $0.158 given up, stopped after one batch 58.5%
+    reads carried by 10 to 30 layouts: 773 reads, wrong 10.7%, $0.075 given up, stopped after one batch 47.2%
+    reads carried by 30 to more layouts: 908 reads, wrong 1.8%, $0.009 given up, stopped after one batch 52.8%
+  reported cost minus the key's: $+0.083 ±0.028; typical miss $0.192; where the played card is really the best or level, reported cost averages $0.083 (810)
+  plays the key calls fine (cost under $0.25): 890 reports, flagged as a mistake 0.6% (major 0.1%)
+  plays the key calls a mistake ($0.25 or more): 180 reports, passed as fine 20.0%, "too close to call" 40.0%
+=== 4p12 mid-hand (4 or more hidden): 41 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.020 ±0.010   (plain network's own play: $0.425 ±0.259)
+  where it matters: picks another card 2.4% of the time, giving up $0.012 ±0.011 a decision; plain network wrong 37.5%
+    reads carried by 0 to 10 layouts: 61 reads, wrong 3.3%, $0.025 given up, stopped after one batch 91.8%
+    reads carried by 10 to 30 layouts: 71 reads, wrong 2.8%, $0.022 given up, stopped after one batch 64.8%
+    reads carried by 30 to more layouts: 588 reads, wrong 2.2%, $0.009 given up, stopped after one batch 60.7%
+  reported cost minus the key's: $+0.037 ±0.030; typical miss $0.134; where the played card is really the best or level, reported cost averages $0.031 (250)
+  plays the key calls fine (cost under $0.25): 250 reports, flagged as a mistake 0.4% (major 0.0%)
+  plays the key calls a mistake ($0.25 or more): 100 reports, passed as fine 6.0%, "too close to call" 22.0%
+=== 4p7 mid-hand (4 or more hidden): 124 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.048 ±0.016   (plain network's own play: $0.173 ±0.108)
+  where it matters: picks another card 7.6% of the time, giving up $0.051 ±0.025 a decision; plain network wrong 20.5%
+    reads carried by 0 to 10 layouts: 306 reads, wrong 21.2%, $0.212 given up, stopped after one batch 67.0%
+    reads carried by 10 to 30 layouts: 817 reads, wrong 8.4%, $0.044 given up, stopped after one batch 49.6%
+    reads carried by 30 to more layouts: 1217 reads, wrong 3.5%, $0.016 given up, stopped after one batch 63.9%
+  reported cost minus the key's: $+0.113 ±0.031; typical miss $0.178; where the played card is really the best or level, reported cost averages $0.108 (940)
+  plays the key calls fine (cost under $0.25): 980 reports, flagged as a mistake 0.8% (major 0.6%)
+  plays the key calls a mistake ($0.25 or more): 110 reports, passed as fine 10.9%, "too close to call" 27.3%
+=== 5p10 mid-hand (4 or more hidden): 2 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.140 ±0.279   (plain network's own play: $0.837 ±1.675)
+  where it matters: picks another card 16.7% of the time, giving up $0.279 ±0.000 a decision; plain network wrong 100.0%
+    reads carried by 0 to 10 layouts: 28 reads, wrong 14.3%, $0.239 given up, stopped after one batch 53.6%
+    reads carried by 10 to 30 layouts: 2 reads, wrong 50.0%, $0.837 given up, stopped after one batch 50.0%
+    reads carried by 30 to more layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+  reported cost minus the key's: $-0.164 ±0.275; typical miss $0.367; where the played card is really the best or level, reported cost averages $0.000 (10)
+  plays the key calls fine (cost under $0.25): 10 reports, flagged as a mistake 0.0% (major 0.0%)
+  plays the key calls a mistake ($0.25 or more): 10 reports, passed as fine 20.0%, "too close to call" 70.0%
+=== 5p8 mid-hand (4 or more hidden): 62 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.062 ±0.019   (plain network's own play: $0.100 ±0.064)
+  where it matters: picks another card 15.1% of the time, giving up $0.080 ±0.032 a decision; plain network wrong 20.7%
+    reads carried by 0 to 10 layouts: 277 reads, wrong 23.1%, $0.131 given up, stopped after one batch 54.2%
+    reads carried by 10 to 30 layouts: 332 reads, wrong 16.0%, $0.080 given up, stopped after one batch 54.2%
+    reads carried by 30 to more layouts: 261 reads, wrong 5.4%, $0.024 given up, stopped after one batch 50.2%
+  reported cost minus the key's: $+0.103 ±0.040; typical miss $0.159; where the played card is really the best or level, reported cost averages $0.124 (450)
+  plays the key calls fine (cost under $0.25): 520 reports, flagged as a mistake 0.4% (major 0.4%)
+  plays the key calls a mistake ($0.25 or more): 50 reports, passed as fine 18.0%, "too close to call" 36.0%
+=== 6p6 mid-hand (4 or more hidden): 54 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.055 ±0.022   (plain network's own play: $0.117 ±0.086)
+  where it matters: picks another card 9.4% of the time, giving up $0.064 ±0.031 a decision; plain network wrong 22.2%
+    reads carried by 0 to 10 layouts: 318 reads, wrong 15.4%, $0.125 given up, stopped after one batch 61.3%
+    reads carried by 10 to 30 layouts: 511 reads, wrong 6.3%, $0.038 given up, stopped after one batch 48.3%
+    reads carried by 30 to more layouts: 251 reads, wrong 8.0%, $0.038 given up, stopped after one batch 47.8%
+  reported cost minus the key's: $+0.080 ±0.045; typical miss $0.180; where the played card is really the best or level, reported cost averages $0.055 (440)
+  plays the key calls fine (cost under $0.25): 450 reports, flagged as a mistake 0.7% (major 0.4%)
+  plays the key calls a mistake ($0.25 or more): 50 reports, passed as fine 34.0%, "too close to call" 52.0%
+=== 2 choices: 118 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.028 ±0.011   (plain network's own play: $0.127 ±0.102)
+  where it matters: picks another card 5.2% of the time, giving up $0.033 ±0.015 a decision; plain network wrong 14.5%
+    reads carried by 0 to 10 layouts: 596 reads, wrong 10.4%, $0.082 given up, stopped after one batch 78.9%
+    reads carried by 10 to 30 layouts: 925 reads, wrong 5.6%, $0.029 given up, stopped after one batch 69.1%
+    reads carried by 30 to more layouts: 969 reads, wrong 1.7%, $0.007 given up, stopped after one batch 74.4%
+  reported cost minus the key's: $+0.039 ±0.019; typical miss $0.094; where the played card is really the best or level, reported cost averages $0.042 (1010)
+  plays the key calls fine (cost under $0.25): 1040 reports, flagged as a mistake 0.4% (major 0.1%)
+  plays the key calls a mistake ($0.25 or more): 80 reports, passed as fine 22.5%, "too close to call" 33.8%
+=== 3 choices: 116 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.039 ±0.011   (plain network's own play: $0.181 ±0.095)
+  where it matters: picks another card 5.6% of the time, giving up $0.043 ±0.019 a decision; plain network wrong 24.2%
+    reads carried by 0 to 10 layouts: 260 reads, wrong 13.8%, $0.125 given up, stopped after one batch 65.8%
+    reads carried by 10 to 30 layouts: 554 reads, wrong 7.9%, $0.066 given up, stopped after one batch 46.4%
+    reads carried by 30 to more layouts: 1046 reads, wrong 2.4%, $0.011 given up, stopped after one batch 60.5%
+  reported cost minus the key's: $+0.087 ±0.031; typical miss $0.157; where the played card is really the best or level, reported cost averages $0.083 (870)
+  plays the key calls fine (cost under $0.25): 920 reports, flagged as a mistake 0.4% (major 0.2%)
+  plays the key calls a mistake ($0.25 or more): 130 reports, passed as fine 13.1%, "too close to call" 22.3%
+=== 4 or more choices: 169 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.077 ±0.016   (plain network's own play: $0.261 ±0.096)
+  where it matters: picks another card 13.7% of the time, giving up $0.090 ±0.027 a decision; plain network wrong 33.3%
+    reads carried by 0 to 10 layouts: 643 reads, wrong 28.9%, $0.231 given up, stopped after one batch 43.2%
+    reads carried by 10 to 30 layouts: 1027 reads, wrong 14.0%, $0.078 given up, stopped after one batch 33.9%
+    reads carried by 30 to more layouts: 1210 reads, wrong 5.4%, $0.025 given up, stopped after one batch 42.2%
+  reported cost minus the key's: $+0.125 ±0.028; typical miss $0.246; where the played card is really the best or level, reported cost averages $0.139 (1020)
+  plays the key calls fine (cost under $0.25): 1140 reports, flagged as a mistake 1.0% (major 0.7%)
+  plays the key calls a mistake ($0.25 or more): 290 reports, passed as fine 16.2%, "too close to call" 41.0%
+
+########## AFTER (403 decisions)
+=== all: 403 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.022 ±0.005   (plain network's own play: $0.199 ±0.057)
+  where it matters: picks another card 3.6% of the time, giving up $0.018 ±0.007 a decision; plain network wrong 24.5%
+    reads carried by 0 to 10 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 10 to 30 layouts: 23 reads, wrong 8.7%, $0.037 given up, stopped after one batch 26.1%
+    reads carried by 30 to more layouts: 2869 reads, wrong 3.6%, $0.018 given up, stopped after one batch 52.0%
+  reported cost minus the key's: $+0.019 ±0.010; typical miss $0.081; where the played card is really the best or level, reported cost averages $0.018 (1160)
+  plays the key calls fine (cost under $0.25): 1240 reports, flagged as a mistake 0.8% (major 0.1%)
+  plays the key calls a mistake ($0.25 or more): 200 reports, passed as fine 9.0%, "too close to call" 15.5%
+=== 4p10 mid-hand (4 or more hidden): 120 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.019 ±0.007   (plain network's own play: $0.226 ±0.114)
+  where it matters: picks another card 3.1% of the time, giving up $0.015 ±0.010 a decision; plain network wrong 26.0%
+    reads carried by 0 to 10 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 10 to 30 layouts: 18 reads, wrong 11.1%, $0.048 given up, stopped after one batch 16.7%
+    reads carried by 30 to more layouts: 858 reads, wrong 2.9%, $0.014 given up, stopped after one batch 50.9%
+  reported cost minus the key's: $+0.012 ±0.017; typical miss $0.082; where the played card is really the best or level, reported cost averages $0.015 (324)
+  plays the key calls fine (cost under $0.25): 356 reports, flagged as a mistake 0.6% (major 0.0%)
+  plays the key calls a mistake ($0.25 or more): 72 reports, passed as fine 11.1%, "too close to call" 16.7%
+=== 4p12 mid-hand (4 or more hidden): 41 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.024 ±0.013   (plain network's own play: $0.425 ±0.259)
+  where it matters: picks another card 2.8% of the time, giving up $0.014 ±0.013 a decision; plain network wrong 37.5%
+    reads carried by 0 to 10 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 10 to 30 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 30 to more layouts: 288 reads, wrong 2.8%, $0.014 given up, stopped after one batch 62.8%
+  reported cost minus the key's: $+0.006 ±0.047; typical miss $0.130; where the played card is really the best or level, reported cost averages $0.008 (100)
+  plays the key calls fine (cost under $0.25): 100 reports, flagged as a mistake 0.0% (major 0.0%)
+  plays the key calls a mistake ($0.25 or more): 40 reports, passed as fine 7.5%, "too close to call" 17.5%
+=== 4p7 mid-hand (4 or more hidden): 124 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.023 ±0.011   (plain network's own play: $0.173 ±0.108)
+  where it matters: picks another card 3.2% of the time, giving up $0.019 ±0.016 a decision; plain network wrong 20.5%
+    reads carried by 0 to 10 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 10 to 30 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 30 to more layouts: 936 reads, wrong 3.2%, $0.019 given up, stopped after one batch 53.2%
+  reported cost minus the key's: $+0.031 ±0.015; typical miss $0.076; where the played card is really the best or level, reported cost averages $0.026 (376)
+  plays the key calls fine (cost under $0.25): 392 reports, flagged as a mistake 1.0% (major 0.3%)
+  plays the key calls a mistake ($0.25 or more): 44 reports, passed as fine 4.5%, "too close to call" 18.2%
+=== 5p10 mid-hand (4 or more hidden): 2 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.000 ±0.000   (plain network's own play: $0.837 ±1.675)
+  where it matters: picks another card 0.0% of the time, giving up $0.000 ±0.000 a decision; plain network wrong 100.0%
+    reads carried by 0 to 10 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 10 to 30 layouts: 5 reads, wrong 0.0%, $0.000 given up, stopped after one batch 60.0%
+    reads carried by 30 to more layouts: 7 reads, wrong 0.0%, $0.000 given up, stopped after one batch 42.9%
+  reported cost minus the key's: $+0.034 ±0.677; typical miss $0.497; where the played card is really the best or level, reported cost averages $0.000 (4)
+  plays the key calls fine (cost under $0.25): 4 reports, flagged as a mistake 0.0% (major 0.0%)
+  plays the key calls a mistake ($0.25 or more): 4 reports, passed as fine 0.0%, "too close to call" 25.0%
+=== 5p8 mid-hand (4 or more hidden): 62 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.026 ±0.011   (plain network's own play: $0.100 ±0.064)
+  where it matters: picks another card 7.5% of the time, giving up $0.031 ±0.020 a decision; plain network wrong 20.7%
+    reads carried by 0 to 10 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 10 to 30 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 30 to more layouts: 348 reads, wrong 7.5%, $0.031 given up, stopped after one batch 43.1%
+  reported cost minus the key's: $+0.021 ±0.021; typical miss $0.062; where the played card is really the best or level, reported cost averages $0.021 (180)
+  plays the key calls fine (cost under $0.25): 208 reports, flagged as a mistake 1.9% (major 0.0%)
+  plays the key calls a mistake ($0.25 or more): 20 reports, passed as fine 10.0%, "too close to call" 5.0%
+=== 6p6 mid-hand (4 or more hidden): 54 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.017 ±0.008   (plain network's own play: $0.117 ±0.086)
+  where it matters: picks another card 3.0% of the time, giving up $0.015 ±0.011 a decision; plain network wrong 22.2%
+    reads carried by 0 to 10 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 10 to 30 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 30 to more layouts: 432 reads, wrong 3.0%, $0.015 given up, stopped after one batch 51.9%
+  reported cost minus the key's: $+0.016 ±0.024; typical miss $0.057; where the played card is really the best or level, reported cost averages $0.008 (176)
+  plays the key calls fine (cost under $0.25): 180 reports, flagged as a mistake 0.0% (major 0.0%)
+  plays the key calls a mistake ($0.25 or more): 20 reports, passed as fine 15.0%, "too close to call" 10.0%
+=== 2 choices: 118 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.009 ±0.004   (plain network's own play: $0.127 ±0.102)
+  where it matters: picks another card 1.4% of the time, giving up $0.007 ±0.005 a decision; plain network wrong 14.5%
+    reads carried by 0 to 10 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 10 to 30 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 30 to more layouts: 996 reads, wrong 1.4%, $0.007 given up, stopped after one batch 72.0%
+  reported cost minus the key's: $+0.021 ±0.013; typical miss $0.043; where the played card is really the best or level, reported cost averages $0.010 (404)
+  plays the key calls fine (cost under $0.25): 416 reports, flagged as a mistake 0.5% (major 0.0%)
+  plays the key calls a mistake ($0.25 or more): 32 reports, passed as fine 6.3%, "too close to call" 12.5%
+=== 3 choices: 116 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.018 ±0.011   (plain network's own play: $0.181 ±0.095)
+  where it matters: picks another card 2.7% of the time, giving up $0.020 ±0.021 a decision; plain network wrong 24.2%
+    reads carried by 0 to 10 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 10 to 30 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 30 to more layouts: 744 reads, wrong 2.7%, $0.020 given up, stopped after one batch 54.8%
+  reported cost minus the key's: $+0.020 ±0.016; typical miss $0.070; where the played card is really the best or level, reported cost averages $0.020 (348)
+  plays the key calls fine (cost under $0.25): 368 reports, flagged as a mistake 1.4% (major 0.3%)
+  plays the key calls a mistake ($0.25 or more): 52 reports, passed as fine 1.9%, "too close to call" 5.8%
+=== 4 or more choices: 169 decisions (one a deal), 0 with every layout listed ===
+LIVE READER: given up against the key, a late decision: $0.033 ±0.007   (plain network's own play: $0.261 ±0.096)
+  where it matters: picks another card 6.1% of the time, giving up $0.026 ±0.010 a decision; plain network wrong 33.3%
+    reads carried by 0 to 10 layouts: 0 reads, wrong -, $- given up, stopped after one batch -
+    reads carried by 10 to 30 layouts: 23 reads, wrong 8.7%, $0.037 given up, stopped after one batch 26.1%
+    reads carried by 30 to more layouts: 1129 reads, wrong 6.0%, $0.026 given up, stopped after one batch 32.6%
+  reported cost minus the key's: $+0.017 ±0.019; typical miss $0.114; where the played card is really the best or level, reported cost averages $0.023 (408)
+  plays the key calls fine (cost under $0.25): 456 reports, flagged as a mistake 0.7% (major 0.0%)
+  plays the key calls a mistake ($0.25 or more): 116 reports, passed as fine 12.9%, "too close to call" 20.7%

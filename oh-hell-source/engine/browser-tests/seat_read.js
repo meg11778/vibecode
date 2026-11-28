@@ -1,0 +1,41 @@
+/* Middle of a hand: the seat-by-seat read (28 Nov 2026). Runs in node: node seat_read.js
+   1. With more hidden cards than can be listed, readLayouts uses the seat-by-seat read (not the exact one, not the old one).
+   2. Its layouts are legal: card counts right, shown-out suits respected, no card twice, own hand untouched.
+   3. Nearly all the layouts it hands back are different ones (the old read often handed back copies of a few).
+   4. Each seat's hand fits its bid better than a random hand does (the bidding network's probability, averaged).
+   5. READ.seat=false gives the old read back. */
+const path = require('path'), K = require(path.join(__dirname, '..', '..', 'exact-endgame', 'key.js')), M = K.M;
+let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
+function positions(P, n, deals, seed, want) { const rng = M.mulberry32(seed), order = [...Array(P).keys()], out = [];
+  for (let d = 0; d < deals; d++) { const deck = [...Array(52).keys()]; for (let i = 51; i > 0; i--) { const j = (rng() * (i + 1)) | 0; [deck[i], deck[j]] = [deck[j], deck[i]]; }
+    const h = []; for (let q = 0; q < P; q++) h.push(deck.slice(q * n, (q + 1) * n).sort((x, y) => x - y)); const turned = deck[P * n], trump = M.suitOf(turned);
+    const bids = []; let B = 0; for (let q = 0; q < P; q++) { let b; if (M.bidNetCovers(P, n)) { const pb = M.bidNetProbs(P, n, turned, q, h[q], bids); b = pb.indexOf(Math.max(...pb)); if (q === P - 1 && b === n - B) { let bp = -1; for (let x = 0; x <= n; x++) if (x !== n - B && pb[x] > bp) { bp = pb[x]; b = x; } } } else { b = q === P - 1 && n - B === 1 ? 0 : 1; } bids.push(b); B += b; }
+    const won = new Array(P).fill(0), seen = new Uint8Array(52), voids = h.map(() => [false, false, false, false]), hist = []; let turn = 0, led = -1, winCard = -1, winner = 0, i = 0, trick = [];
+    for (let left = P * n; left > 0; left--) { const lg = M.legalCards(h[turn], led);
+      if (lg.length > 1 && want(h, turn, left)) out.push({ S: { Pn: P, n, trump, turned, bids, order, hand: h[turn].slice(), seen: Uint8Array.from(seen), voids: voids.map(v => v.slice()), lens: h.map(x => x.length), won: won.slice(), turn, led, winCard, winner, playedInTrick: i, trick: trick.slice(), hist: hist.slice() }, truth: h.map(x => x.slice()) });
+      const c = lg[(rng() * lg.length) | 0];
+      h[turn].splice(h[turn].indexOf(c), 1); seen[c] = 1; trick.push(c); hist.push({ seat: turn, card: c });
+      if (i === 0) led = M.suitOf(c); else if (M.suitOf(c) !== led) voids[turn][led] = true;
+      if (M.beatsCard(c, winCard, trump)) { winCard = c; winner = turn; }
+      if (++i === P) { won[winner]++; turn = winner; i = 0; led = -1; winCard = -1; trick = []; } else turn = (turn + 1) % P; } }
+  return out; }
+let n1 = 0, seats = 0, illegal = 0, distinct = 0, picksAll = 0, fitRead = 0, fitRand = 0, nf = 0, oldBack = 0;
+for (const [P, n] of [[4, 7], [5, 8], [6, 6]]) for (const { S } of positions(P, n, 6, 100 + P, (h, turn, left) => left <= P * n - P && Math.max(...h.map((x, q) => q === turn ? 0 : x.length)) >= 4).slice(0, 14)) {
+  n1++; const rr = M.mulberry32(n1 * 31), L = M.readLayouts(S, rr, 360, 60); if (L.exact) { n1--; continue; } if (L.seats) seats++;
+  const keys = new Set();
+  for (const hs of L.picks) { const used = new Set(S.hand); if (hs[S.turn].join() !== S.hand.join()) illegal++;
+    for (let q = 0; q < P; q++) { if (q === S.turn) continue; if (hs[q].length !== S.lens[q]) illegal++; for (const c of hs[q]) { if (used.has(c) || S.seen[c] || c === S.turned || S.voids[q][M.suitOf(c)]) illegal++; used.add(c); } }
+    keys.add(hs.map(x => x.join('.')).join('|')); }
+  distinct += keys.size; picksAll += L.picks.length;
+  // bid fit of the first seat to the left, against random hands for it
+  const q = (S.turn + 1) % P, playedQ = S.hist.filter(e => e.seat === q).map(e => e.card), pos = S.order.indexOf(q), ahead = S.order.slice(0, pos).map(x => S.bids[x]), pr = hand => M.bidNetProbs(P, n, S.turned, pos, hand.concat(playedQ).sort((a, b) => a - b), ahead)[S.bids[q]];
+  const mine = new Set(S.hand), pool = []; for (let c = 0; c < 52; c++) if (!S.seen[c] && !mine.has(c) && c !== S.turned && !S.voids[q][M.suitOf(c)]) pool.push(c);
+  for (let t = 0; t < 30; t++) { fitRead += pr(L.picks[t][q]); for (let i2 = 0; i2 < S.lens[q]; i2++) { const j = i2 + ((rr() * (pool.length - i2)) | 0); [pool[i2], pool[j]] = [pool[j], pool[i2]]; } fitRand += pr(pool.slice(0, S.lens[q])); nf++; }
+  M.READ.seat = false; const L0 = M.readLayouts(S, M.mulberry32(n1), 360, 60); M.READ.seat = true; if (!L0.seats && !L0.exact) oldBack++;
+}
+ok(n1 >= 30 && seats === n1, 'all ' + n1 + ' mid-hand reads (4, 5 and 6 players) use the seat-by-seat read (' + seats + ')');
+ok(illegal === 0, 'every layout is legal');
+ok(distinct / picksAll > 0.9, (100 * distinct / picksAll).toFixed(0) + '% of the layouts handed back are different ones');
+ok(fitRead / nf > 1.5 * fitRand / nf, 'a seat\'s hands fit its bid: average probability ' + (fitRead / nf).toFixed(2) + ' against ' + (fitRand / nf).toFixed(2) + ' for random hands');
+ok(oldBack === n1, 'READ.seat=false gives the old read back');
+console.log(fail ? fail + ' FAILED' : 'all passed'); process.exit(fail ? 1 : 0);

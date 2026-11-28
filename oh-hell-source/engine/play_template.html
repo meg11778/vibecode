@@ -1010,7 +1010,7 @@ function playOut(A, st, hands, first, useNet, me){
         led, winCard, winner, playedInTrick, trick, hist:[{seat,card}] } */
 /* strict:true since 21 Nov 2026: the bots read only from imagined layouts that fit the bids (no fill-up with layouts that ignore them).
    One reading seat against the plain network, 4,320 deals on Matt Glassman's laptop: +$0.115 +/-0.092 a deal over fill-up, about 1.2 times the time. */
-const READ={ K:30, MF:12, beta:2, eps:0.02, bid:"net", sig:1, noPlay:false, strict:true, tries:30, tieNet:true, budget:2880, kMax:300, prec:1, deal:"fair", rounds:4, z:2, touch:true, anyTouch:true, exact:16000 };   // sig: width of the bid fit as a multiple of the bid model's own (below 1 is a tighter fit); noPlay: ignore the cards played (tests only)
+const READ={ K:30, MF:12, beta:2, eps:0.02, bid:"net", sig:1, noPlay:false, strict:true, tries:30, tieNet:true, budget:2880, kMax:300, prec:1, deal:"fair", rounds:4, z:2, touch:true, anyTouch:true, exact:16000, seat:true, seatDraw:6, seatKeep:1 };   // sig: width of the bid fit as a multiple of the bid model's own (below 1 is a tighter fit); noPlay: ignore the cards played (tests only)
 function readBidLik(mu,n,banned,obs){ const sig=sigLik(n,PROFILE_DEFAULT)*READ.sig; let p=0;
   for(const bd of bands(n,banned)){ if(bd.bid!==obs) continue; p += Phi(bd.hi>=n ? Infinity : (bd.hi-mu)/sig) - Phi(bd.lo<=0 ? -Infinity : (bd.lo-mu)/sig); }
   return Math.max(p,1e-12); }   // bid "exact": keep only layouts on which the bid formula makes exactly each bid (for tests against formula bidders)
@@ -1087,8 +1087,93 @@ function readExact(S, rand, K){
   }
   return { picks, cands:picks, ess:K, fit:true, fitted:K, exact:true };
 }
+/* Middle of a hand: each seat read on its own (28 Nov 2026, Matt Glassman's project).
+   Against the answer key (3,284 decisions, oh-hell-source/exact-endgame) the ordinary read below was the weak spot
+   once too many hands are possible to list: it weighs whole layouts, and often a handful of them end up carrying the
+   read (under 10: wrong card 19% of the time where it mattered; over 30: 2%). But a layout's weight is a product of
+   one factor per seat. So here each seat gets its own sample: many random hands for that seat, kept in proportion to
+   the bidding network's probability of its bid, then weighed by its own plays. A layout is one hand from each seat's
+   sample, drawn by weight, redrawn if two seats share a card. A few good hands for each of three seats make very many
+   layouts, where a few good whole layouts make a few. null when it does not apply or cannot find layouts. */
+function seatPlayLL(S, q, full){
+  const Pn=S.Pn, hq=full.slice(), won=new Array(Pn).fill(0), seen=new Uint8Array(52), voids=[...Array(Pn)].map(()=>[false,false,false,false]), lens=new Array(Pn).fill(S.n);
+  let led=-1, winCard=-1, winner=0, i=0, trick=[], lw=0;
+  for(const e of S.hist){
+    const p=e.seat, c=e.card; if(i===0) winner=p;
+    if(p===q){
+      const lg=legalCards(hq,led);
+      if(!lg.includes(c)) return -Infinity;
+      if(lg.length>1){
+        const al=netChoose({ hand:hq, seen, voids, lens:lens.slice(), bids:S.bids, won, turn:q, led, winCard, winner, playedInTrick:i, trick, turned:S.turned, trump:S.trump, n:S.n, P:Pn }, 2).alts;
+        let mx=-Infinity, zc=0; for(const a of al){ if(a.score>mx) mx=a.score; if(a.card===c) zc=a.score; }
+        let tot=0; for(const a of al) tot+=Math.exp(READ.beta*(a.score-mx));
+        let pc=Math.exp(READ.beta*(zc-mx));
+        if(READ.touch){ const g=equivGroups(lg,seen,trick,S.turned,winCard,S.trump).find(z=>z.includes(c)); if(g && g.length>1){ pc=0; for(const a of al) if(g.includes(a.card)) pc+=Math.exp(READ.beta*(a.score-mx)); pc/=g.length; } }
+        lw+=Math.log((1-READ.eps)*pc/tot + READ.eps/lg.length);
+      }
+      hq.splice(hq.indexOf(c),1);
+    }
+    lens[p]--; seen[c]=1; trick.push(c);
+    if(i===0) led=suitOf(c); else if(suitOf(c)!==led) voids[p][led]=true;
+    if(beatsCard(c,winCard,S.trump)){ winCard=c; winner=p; }
+    if(++i===Pn){ won[winner]++; i=0; led=-1; winCard=-1; trick=[]; }
+  }
+  return lw;
+}
+function readSeats(S, rand, M, K){
+  const Pn=S.Pn, me=S.turn;
+  if(!READ.seat || READ.bid!=="net" || typeof bidNetCovers!=="function" || !bidNetCovers(Pn,S.n)) return null;
+  const mine=new Set(S.hand), unseen=[]; for(let c=0;c<52;c++) if(!S.seen[c] && !mine.has(c) && c!==S.turned) unseen.push(c);
+  const nDraw=Math.max(600, Math.round(M*READ.seatDraw)), nKeep=Math.max(60, Math.round(M*READ.seatKeep)), tabs=[];
+  for(let q=0;q<Pn;q++){ if(q===me) continue;
+    const k=S.lens[q]; if(k===0){ tabs.push({ q, hands:[[]], cum:Float64Array.from([1]), sum:1 }); continue; }
+    const pool=unseen.filter(c=>!S.voids[q][suitOf(c)]); if(pool.length<k) return null;
+    const playedQ=[]; for(const e of S.hist) if(e.seat===q) playedQ.push(e.card);
+    const pos=S.order.indexOf(q), ahead=S.order.slice(0,pos).map(x=>S.bids[x]);
+    // random hands for this seat, each with the bidding network's probability of the bid it made
+    const cand=new Array(nDraw), pb=new Float64Array(nDraw); let tot=0;
+    for(let x=0;x<nDraw;x++){
+      for(let i=0;i<k;i++){ const j=i+((rand()*(pool.length-i))|0), t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+      const h=pool.slice(0,k); cand[x]=h;
+      pb[x]=bidNetProbs(Pn,S.n,S.turned,pos,h.concat(playedQ).sort((a,b)=>a-b),ahead)[S.bids[q]]; tot+=pb[x];
+    }
+    if(!(tot>0)) return null;
+    // keep nKeep of them in proportion to that probability (evenly spaced picks), counting repeats
+    const count=new Map(); { const step=tot/nKeep; let u=rand()*step, acc=0, x=0; for(let j=0;j<nKeep;j++){ while(x<nDraw-1 && acc+pb[x]<u){ acc+=pb[x]; x++; } const key=cand[x].slice().sort((a,b)=>a-b).join("."); const o=count.get(key); if(o) o.n++; else count.set(key,{ h:cand[x], n:1 }); u+=step; } }
+    // weigh each kept hand by this seat's own plays
+    const hands=[], lw=[]; let mx=-Infinity;
+    for(const o of count.values()){ const l = READ.noPlay || !playedQ.length ? 0 : seatPlayLL(S,q,o.h.concat(playedQ).sort((a,b)=>a-b)); if(l===-Infinity) continue; const v=Math.log(o.n)+l; hands.push(o.h); lw.push(v); if(v>mx) mx=v; }
+    if(!hands.length) return null;
+    const cum=new Float64Array(hands.length); let sum=0; for(let x=0;x<hands.length;x++){ sum+=Math.exp(lw[x]-mx); cum[x]=sum; }
+    tabs.push({ q, hands, cum, sum });
+  }
+  // Layouts: one hand from each seat's sample by weight, no card twice. Drawing all seats afresh and starting again on
+  // a shared card wastes almost every try at five and six players, so the seats take turns instead: each in turn
+  // draws a new hand, by weight, from those of its sample that share no card with the hands the others hold now.
+  // Kept turning, that visits layouts in proportion to the product of the weights.
+  const T=tabs.length, wts=tabs.map(t=>{ const w=new Float64Array(t.hands.length); for(let x=0;x<w.length;x++) w[x]=t.cum[x]-(x?t.cum[x-1]:0); return w; });
+  const mlo=tabs.map(t=>Int32Array.from(t.hands, h=>{ let m=0; for(const c of h) if(c<26) m|=1<<c; return m; })), mhi=tabs.map(t=>Int32Array.from(t.hands, h=>{ let m=0; for(const c of h) if(c>=26) m|=1<<(c-26); return m; }));
+  const cur=new Int32Array(T).fill(-1);
+  const redraw=k=>{ let lo=0, hi=0; for(let j=0;j<T;j++) if(j!==k && cur[j]>=0){ lo|=mlo[j][cur[j]]; hi|=mhi[j][cur[j]]; }
+    const w=wts[k], a=mlo[k], b=mhi[k]; let tot=0; for(let x=0;x<w.length;x++) if(!(a[x]&lo) && !(b[x]&hi)) tot+=w[x];
+    if(!(tot>0)) return false;
+    let u=rand()*tot, last=-1; for(let x=0;x<w.length;x++) if(!(a[x]&lo) && !(b[x]&hi)){ last=x; u-=w[x]; if(u<0) break; }
+    cur[k]=last; return true; };
+  let started=false;
+  for(let attempt=0; attempt<40 && !started; attempt++){ cur.fill(-1); const ord=[...Array(T).keys()]; for(let i=T-1;i>0;i--){ const j=(rand()*(i+1))|0, t=ord[i]; ord[i]=ord[j]; ord[j]=t; } started=true; for(const k of ord) if(!redraw(k)){ started=false; break; } }
+  if(!started) return null;
+  for(let sweep=0;sweep<4;sweep++) for(let k=0;k<T;k++) redraw(k);
+  const picks=[], seenLay=new Set();
+  while(picks.length<K){
+    for(let k=0;k<T;k++) redraw(k);
+    const hands=new Array(Pn); let key=""; for(let k=0;k<T;k++){ hands[tabs[k].q]=tabs[k].hands[cur[k]].slice(); key+=cur[k]+"/"; }
+    hands[me]=S.hand; picks.push(hands); seenLay.add(key);
+  }
+  return { picks, cands:picks, ess:seenLay.size, fit:true, fitted:K, seats:true };
+}
 function readLayouts(S, rand, M, K){
   { const X=readExact(S, rand, K); if(X) return X; }
+  { const X=readSeats(S, rand, M, K); if(X) return X; }
   const Pn=S.Pn, me=S.turn;
   const mine=new Set(S.hand), unseen=[];
   for(let c=0;c<52;c++) if(!S.seen[c] && !mine.has(c) && c!==S.turned) unseen.push(c);
