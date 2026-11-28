@@ -126,3 +126,9 @@ Points to remember:
   (89.9% against 65.4%, 217 hands); with only spades and one trump +$3.64 ±0.16 (96.9% against 64.3%, 1,146 hands).
   Which of the two trumps makes no difference. The plain network under-trumps every time; the card-reading bot on the
   first club lead throws the Q♦ only 60% (60 positions) and is not tested on the under-trump.
+  Same hand with spades Q-8-6-4-2 (`HAND='7♥,6♥,Q♠,8♠,6♠,4♠,2♠,Q♦,6♦'`, 20,000 deals): zero makes 87.6% ±0.2, $3.40; one
+  74.3%, $0.08; zero better by $3.32 ±0.04. Zero's busts 12.4%: a trump 73% of them (9.1% of hands), a diamond 24%
+  (3.0%), a spade 3% (0.3%). So the better spades are worth 4.6 points and $0.49, all of it the spade busts; trump and
+  diamond busts do not move. First club lead: Q♦ $3.79 (91.1%), 6♦ -$0.75 ±0.05, top spade -$0.86 ±0.06. Under-trump
+  over the best throw: +$1.6 ±0.33 with a diamond and both trumps (96.5% against 82.7%), +$2.19 ±0.31 with a diamond
+  and one trump (96.0% against 74.3%), +$4.05 ±0.16 with spades and one trump (99.6% against 63.6%).
