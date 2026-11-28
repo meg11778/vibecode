@@ -110,3 +110,19 @@ Points to remember:
   dealer 45% against 32%. After the A♠ lead the 2♣, not the 2♥ (99% against 97%; 97% against 90% after an overtrump).
   Card-reading bot: A♥ 63% when the second seat follows, A♠ 97% when it has trumped. This corrects the first reading
   ("the two are the same"), which compared the network's own choices and was not a forced, paired test.
+- Hooked dealer, zero or one? (28 Nov 2026) 5 players, 9 cards, hearts trump (3♥ turned), bids ahead 1 2 2 2, dealer
+  holds 7♥ 6♥ Q♠ 10♠ 8♠ 5♠ 3♠ Q♦ 6♦, no club (`matt_5p9_dealer_zero.js`: real deals, the four bids ahead drawn from the
+  bidding network and kept only when they are exactly 1 2 2 2; 20,000 kept of 7 million; network play in every seat).
+  Zero: makes 83.0% ±0.3, $2.91. One: makes 69.1% ±0.3, -$0.35. Zero is better by $3.26 ±0.04: about +$3.77 from your
+  own bonus (easier to make, and 14 points against 10), -$0.80 from tricks, +$0.30 from busts (1.56 others busted
+  against 1.41; two or more busted 49% against 37%).
+  Zero's busts (17% of hands), by the first trick eaten: a trump 51% (8.5% of hands; nearly always the 6♥ as your last
+  trump on a trump lead), a spade 32% (5.3%; the 3♠ or 5♠ late, when the others are out of spades), a diamond 18% (3.0%).
+  Two thirds come at tricks 6 to 9.
+  First club lead, nobody has trumped (`CLUB=1`, 1,226 hands): throw the Q♦ ($3.30, 86.3%), not the 6♦ (-$0.57 ±0.10)
+  or the top spade (-$0.96 ±0.12). When someone ahead has trumped above your trumps (`UNDER=1`, 8.5% of hands, mostly
+  tricks 4 to 8), under-trump: with a diamond and both trumps +$1.00 ±0.35 over throwing the diamond (91.5% against
+  82.9%, 158 hands; +$2.2 ±0.6 holding Q♦ 6♦, level holding only the 6♦); with a diamond and one trump +$2.49 ±0.36
+  (89.9% against 65.4%, 217 hands); with only spades and one trump +$3.64 ±0.16 (96.9% against 64.3%, 1,146 hands).
+  Which of the two trumps makes no difference. The plain network under-trumps every time; the card-reading bot on the
+  first club lead throws the Q♦ only 60% (60 positions) and is not tested on the under-trump.
