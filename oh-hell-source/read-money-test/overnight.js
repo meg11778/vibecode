@@ -4,9 +4,11 @@
  *
  * One card-reading bot sits at a table of the game's ordinary bidders and plain-network card players. It plays the
  * same deals three ways:
- *   A  the game today (28 Nov): exact layouts late in a hand, the seat-by-seat read in the middle
+ *   A  the game today (29 Nov): exact layouts late in a hand, the seat-by-seat read in the middle, standing aside
+ *      where nearly every unseen card is dealt
  *   B  without the seat-by-seat read (the game as on 27 Nov)
  *   C  with neither (the game as on 26 Nov)
+ *   D  the game as on 28 Nov (the seat-by-seat read everywhere; lost $0.56 a deal at 4 players 12 cards)
  * Works through six table sizes in passes, on every processor core but one, until the time is up. Each finished
  * batch is added to results.jsonl at once, so stopping early (Ctrl+C) loses only the batches in progress, and running
  * it again carries on. Send back results.jsonl.   node summary.js prints the table so far.
@@ -15,12 +17,12 @@
 const { spawn } = require('child_process'), fs = require('fs'), path = require('path'), os = require('os');
 const HOURS = +(process.argv[2] || 8), BATCH = +(process.argv[3] || 30), WORKERS = +(process.argv[4] || process.env.WORKERS || Math.max(1, os.cpus().length - 1));
 const RES = path.join(__dirname, 'results.jsonl'), LOG = path.join(__dirname, 'log.txt'), end = Date.now() + HOURS * 3600e3;
-const cells = [[4, 6], [4, 9], [4, 12], [5, 5], [5, 8], [6, 6]];
-const MODES = '[{},{"seat":false},{"seat":false,"exact":0}]';
+const cells = [[4, 12], [4, 9], [5, 8], [4, 11], [5, 10], [6, 8], [4, 6]];
+const MODES = '[{},{"seat":false},{"seat":false,"exact":0},{"seatFull":9,"seatMix":0}]';
 const done = {}; if (fs.existsSync(RES)) for (const l of fs.readFileSync(RES, 'utf8').split('\n')) { if (!l.trim()) continue; try { const r = JSON.parse(l), k = r.P + ':' + r.n; (done[k] = done[k] || []).push(r.seed); } catch (e) {} }
 const log = m => { const line = new Date().toLocaleString() + '  ' + m; console.log(line); fs.appendFileSync(LOG, line + '\n'); };
 let pass = 0, queue = [], running = 0, finished = 0, dealsDone = 0, stopping = false; const t0 = Date.now();
-function fill() { pass++; for (const [P, n] of cells) { const seed = 79000000 + P * 1000000 + n * 10000 + pass; if (!(done[P + ':' + n] || []).includes(seed)) queue.push([P, n, seed]); } }
+function fill() { pass++; for (const [P, n] of cells) { const seed = 79500000 + P * 1000000 + n * 10000 + pass; if (!(done[P + ':' + n] || []).includes(seed)) queue.push([P, n, seed]); } }
 function next() {
   if (stopping || Date.now() >= end) { if (!running) finish(); return; }
   while (running < WORKERS) {

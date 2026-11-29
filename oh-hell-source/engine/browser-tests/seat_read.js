@@ -33,9 +33,18 @@ for (const [P, n] of [[4, 7], [5, 8], [6, 6]]) for (const { S } of positions(P, 
   for (let t = 0; t < 30; t++) { fitRead += pr(L.picks[t][q]); for (let i2 = 0; i2 < S.lens[q]; i2++) { const j = i2 + ((rr() * (pool.length - i2)) | 0); [pool[i2], pool[j]] = [pool[j], pool[i2]]; } fitRand += pr(pool.slice(0, S.lens[q])); nf++; }
   M.READ.seat = false; const L0 = M.readLayouts(S, M.mulberry32(n1), 360, 60); M.READ.seat = true; if (!L0.seats && !L0.exact) oldBack++;
 }
-ok(n1 >= 30 && seats === n1, 'all ' + n1 + ' mid-hand reads (4, 5 and 6 players) use the seat-by-seat read (' + seats + ')');
+ok(n1 >= 30 && seats >= 0.9 * n1, 'mid-hand reads (4, 5 and 6 players) use the seat-by-seat read: ' + seats + ' of ' + n1);
 ok(illegal === 0, 'every layout is legal');
 ok(distinct / picksAll > 0.9, (100 * distinct / picksAll).toFixed(0) + '% of the layouts handed back are different ones');
 ok(fitRead / nf > 1.5 * fitRand / nf, 'a seat\'s hands fit its bid: average probability ' + (fitRead / nf).toFixed(2) + ' against ' + (fitRand / nf).toFixed(2) + ' for random hands');
 ok(oldBack === n1, 'READ.seat=false gives the old read back');
+/* 29 Nov 2026: where the other hands take nearly every unseen card (early tricks of big rounds) the seats cannot change
+   hands and the read came back as copies of one or two layouts (2% different at 4 players 12 cards; it lost $0.56 a
+   deal there). The seat-by-seat read must stand aside, and whatever read is used must hand back varied layouts. */
+{ let n2 = 0, used = 0, worstVar = 1;
+  for (const [P, n] of [[4, 12], [6, 8], [5, 10]]) for (const { S } of positions(P, n, 3, 300 + n, (h, turn, left) => left > P * n - 5 * P).slice(0, 8)) {
+    n2++; const L = M.readLayouts(S, M.mulberry32(n2 * 7), 360, 60); if (L.seats) used++; }
+  ok(n2 >= 15 && used === 0, 'early tricks of 12-, 10- and 8-card rounds (' + n2 + ' positions): the seat-by-seat read stands aside');
+  let n3 = 0; for (const [P, n] of [[4, 9], [5, 8], [4, 7]]) for (const { S } of positions(P, n, 4, 400 + n, (h, turn, left) => true).slice(0, 14)) { const L = M.readLayouts(S, M.mulberry32(n3 + 3), 360, 60); if (L.seats) { n3++; worstVar = Math.min(worstVar, new Set(L.picks.map(x => x.map(y => y.join('.')).join('|'))).size / 60); } }
+  ok(n3 >= 10 && worstVar >= 0.9, 'wherever it is used (' + n3 + ' positions from the opening on), at least ' + (100 * worstVar).toFixed(0) + '% of its layouts are different ones'); }
 console.log(fail ? fail + ' FAILED' : 'all passed'); process.exit(fail ? 1 : 0);

@@ -1,8 +1,8 @@
 /* node summary.js   - prints the results so far from results.jsonl */
-const fs = require('fs'), path = require('path'), f = path.join(__dirname, 'results.jsonl');
+const fs = require('fs'), path = require('path'), f = process.argv[2] || path.join(__dirname, 'results.jsonl');
 if (!fs.existsSync(f)) { console.log('no results yet'); process.exit(); }
 const rows = fs.readFileSync(f, 'utf8').split('\n').filter(l => l.trim()).map(l => { try { return JSON.parse(l); } catch (e) { return null; } }).filter(Boolean);
-const NAMES = ['A today (28 Nov)', 'B no seat-by-seat read', 'C neither (as on 26 Nov)'];
+const NAMES = ['A today (29 Nov)', 'B no seat-by-seat read', 'C neither (as on 26 Nov)', 'D as on 28 Nov'];
 const sg = x => (x >= 0 ? '+' : '') + x.toFixed(3);
 const st = v => { const N = v.length, m = v.reduce((x, y) => x + y, 0) / N, s2 = v.reduce((x, y) => x + (y - m) * (y - m), 0) / N; return sg(m) + ' ±' + (1.96 * Math.sqrt(s2 / N)).toFixed(3); };
 const R = {}, all = { o: NAMES.map(() => []), sec: NAMES.map(() => 0), lay: NAMES.map(() => 0), dec: NAMES.map(() => 0) };

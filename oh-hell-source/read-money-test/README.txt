@@ -1,7 +1,9 @@
 OH HELL - DOES BETTER CARD READING EARN MONEY? (28 November 2026)
 
-One bot plays the same deals three ways: the game as it is today, the game
-without the new mid-hand read, and the game as it was on 26 November. The
+SECOND RUN (29 November). Use a NEW folder: do not unzip over the first one.
+One bot plays the same deals four ways: the game as it is today (after the fix
+for big rounds), without the mid-hand read, as it was on 26 November, and as it
+was on 28 November. The
 answer key says today's reads are much closer to exactly right; this run asks
 whether that shows up as money.
 

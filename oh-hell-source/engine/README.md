@@ -1057,3 +1057,23 @@ typical miss $0.176 -> $0.081, real mistakes passed 16% -> 9%. No slower. Tables
 allows one "minor" flag in eight on the zero-lead hand (never held except by luck of fixed seeds: 2 in 40 on the old
 page, 0 in 40 on the new). Money over whole deals NOT yet measured: `read-money-test/` (`node overnight.js 8`, send
 `results.jsonl`; A today, B no seat read, C neither).
+
+## 29 November 2026: money test of the new reads (laptop, 21,780 deals); the seat-by-seat read LOST in 12-card rounds; fixed. PUBLISHED
+
+`read-money-test/results-laptop-2026-11-29.jsonl` (one reading seat, plain-network opponents, simulation bidders,
+3,630 deals a size). A = game of 28 Nov, B = without the seat-by-seat read, C = with neither (26 Nov).
+- Exact late reads (B minus C): +$0.044 +/-0.013 a deal; +$0.057 +/-0.023 in rounds of 8+ cards. A real, small gain.
+- Seat-by-seat read (A minus C): 4p6 +$0.115 +/-0.091, 4p9 +$0.206 +/-0.137, 5p5 +$0.084 +/-0.070, 6p6 +$0.104
+  +/-0.086, 5p8 +$0.013 +/-0.131, and 4p12 -$0.557 +/-0.168. All sizes -$0.006 +/-0.049.
+- CAUSE OF THE 12-CARD LOSS (my error: published with openings and big rounds untested): where the other hands take
+  nearly every unseen card, hardly any hand in a seat's sample is free of the cards the others hold, so the seats
+  cannot change hands and the read came back as copies of one or two layouts. Different layouts among 60: 4p12 with
+  9 to 6 cards hidden 2% to 13%; 5p8 opening 7%; 4p9 opening 56%; 100% where it had been checked against the key.
+- FIX: the seat-by-seat read is used only when the other hands need at most 70% of the unseen cards
+  (`READ.seatFull`) and at least 90% of its layouts are different (`READ.seatMix`); otherwise the old read. After the
+  fix it is not used at all at 4p12, or at the 4p9 and 5p8 openings; where used, 93% or more different.
+  `seat_read.js` has both checks. Its money effect is NOT yet measured: `ohhell-readmoney2.zip` (A today, B no seat
+  read, C neither, D as on 28 Nov; sizes 4p12, 4p11, 4p9, 5p10, 5p8, 6p8, 4p6).
+- Reading is also about twice as fast as on 26 Nov in these runs (A 1.3 s a choice in node on the laptop; C 2.0x).
+Lesson: closeness to the answer key was measured only where the key reaches (5 or fewer cards hidden); a sampler
+change must also be checked where it was not validated, at least for the variety of what it returns, before publishing.
