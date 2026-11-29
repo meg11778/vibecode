@@ -181,6 +181,7 @@ details.explain > .hint, details.explain > p.hint { margin-top: 6px; }
 #cuBids label { display: flex; flex-direction: column; font-size: .85rem; color: var(--dim); gap: 3px; }
 .mk { font-weight: 800; margin-left: 4px; cursor: help; }
 .mk.minor { color: #ffc24d; } .mk.major { color: #ff7b7b; }
+tr.chg td { background: rgba(255,194,77,.10); }
 .verdict { font-size: 1.1rem; margin: 0 0 8px; color: var(--text); }
 .verdict b.minor { color: #ffc24d; } .verdict b.major { color: #ff7b7b; } .verdict b.ok { color: var(--accent, #2ee6a6); }
 .bar { height: 6px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; max-width: 320px; margin-top: 6px; }
@@ -4662,6 +4663,120 @@ function mountReview(r, opts){
   $("rvAllAgain").onclick=()=>run(+$("rvAllPrec").value);
 }
 
+/* ----- what if a card were different (29 Nov 2026, Matt Glassman) -----
+   For a hand already reviewed seat by seat: two cards change places (one of them may be undealt, or the turned card),
+   the bids stay as they were, and the recorded play is followed card for card for as long as it can be: until the
+   seat due to play is not the one that played then, or its card is no longer in its hand or no longer legal. From that
+   point the bots play the hand out. The changed hand is then reviewed for every seat, and the two reviews are set side
+   by side. Kept on the saved hand as r.whatif = { version, a, b, prec, rec (the changed hand), review }. */
+const WHATIF_V=1;
+function variantRecord(r, A, B){
+  const Pn=r.players.length, n=r.cards, hands=r.hands.map(h=>h.map(parseCard)), turned0=r.turned?parseCard(r.turned):-1;
+  const where=c=>{ if(c===turned0) return 9; for(let s=0;s<Pn;s++) if(hands[s].includes(c)) return s; return -1; }, wa=where(A), wb=where(B);
+  if(A===B || (wa<0 && wb<0) || wa===wb) return { error:"Pick two cards in different places, at least one of them in the deal." };
+  const put=(w,from,to)=>{ if(w>=0 && w<9){ const h=hands[w]; h[h.indexOf(from)]=to; } };
+  put(wa,A,B); put(wb,B,A);
+  const turned = wa===9 ? B : wb===9 ? A : turned0, trump = r.trump ? suitOf(turned) : -1;
+  const map=c=> c===A ? B : c===B ? A : c;
+  const bids=new Array(Pn).fill(0), order=r.bids.map(b=>b.seat); for(const b of r.bids) bids[b.seat]=b.bid;
+  let hsh=0; for(const ch of (r.id+"/"+A+"/"+B)) hsh=(Math.imul(hsh,31)+ch.charCodeAt(0))>>>0; const rnd=mulberry32(hsh||1);
+  const h=hands.map(x=>x.slice()), seen=new Uint8Array(52), voids=h.map(()=>[false,false,false,false]), won=new Array(Pn).fill(0), hist=[], tricks=[];
+  const flat=[]; r.tricks.forEach(k=>k.plays.forEach(p=>flat.push(p)));
+  let turn=r.tricks[0].leader, brk=null, fi=0, why="";
+  for(let ti=0; ti<n; ti++){
+    const leader=turn, plays=[]; let led=-1, winCard=-1, winner=turn; const trick=[];
+    for(let i=0;i<Pn;i++){
+      const lg=legalCards(h[turn],led); let c=-1, by="set";
+      if(!brk){ const p=flat[fi], m=p ? map(parseCard(p.card)) : -1;
+        if(p && p.seat===turn && lg.includes(m)) c=m;
+        else { brk={ trick:ti, index:i, seat:turn }; why = !p || p.seat!==turn ? "turn" : h[turn].includes(m) ? "suit" : "gone"; } }
+      if(c<0){
+        if(lg.length===1){ c=lg[0]; by="forced"; }
+        else if(netCovers(Pn,n,trump)){
+          const S={ Pn, n, trump, turned, bids, order, hand:h[turn], seen, voids, lens:h.map(x=>x.length), won, turn, led, winCard, winner, playedInTrick:i, trick:trick.slice(), hist:hist.slice() };
+          const rr=readChoose(S, rnd); c = READ.anyTouch && rr.group && rr.group.length>1 ? rr.group[(rnd()*rr.group.length)|0] : rr.card; by="reading";
+        } else { c=rulesChoose({ hand:h[turn], led, winCard, trump, bids, won, turn, voids, seen, P:Pn }); by="rules"; }
+      }
+      fi++;
+      h[turn].splice(h[turn].indexOf(c),1); seen[c]=1; trick.push(c); hist.push({ seat:turn, card:c }); plays.push({ seat:turn, card:cardStr(c), by });
+      if(i===0) led=suitOf(c); else if(suitOf(c)!==led) voids[turn][led]=true;
+      if(beatsCard(c,winCard,trump)){ winCard=c; winner=turn; }
+      turn=(turn+1)%Pn;
+    }
+    won[winner]++; tricks.push({ leader, winner, plays }); turn=winner;
+  }
+  const pts=won.map((w,s)=>vienna(bids[s],w,n));
+  return { rec:{ format:"ohhell-hand", version:1, id:r.id+"~"+cardStr(A)+cardStr(B), savedAt:new Date().toISOString(), players:r.players.slice(), dealer:r.dealer, cards:n,
+      trump: trump<0 ? null : "SHDC"[trump], turned: turned<0 ? null : cardStr(turned), hands:hands.map(x=>sortHand(x,trump).map(cardStr)),
+      bids:r.bids.map(b=>({ seat:b.seat, bid:b.bid, by:"set" })), tricks, won, points:pts,
+      variantOf:{ id:r.id, a:cardStr(A), b:cardStr(B), from:wa, to:wb, breakAt:brk, why } } };
+}
+const moneyOf = pts => { const m=pts.reduce((a,b)=>a+b,0)/pts.length; return pts.map(p=>p-m); };
+function whatifHtml(r, W){
+  const nm=r.players, v=W.rec, vo=v.variantOf, rv1=r.review, rv2=W.review, brk=vo.breakAt, Pn=nm.length;
+  const place=w=> w===9 ? "the turned card" : w<0 ? "not dealt" : (w===0 ? "your" : nm[w]+"’s")+" hand";
+  const cs=c=>showCard(c,"small"), word={ ok:"fine", close:"too close to call", minor:"minor mistake", major:"major mistake", unpriced:"not priced" }, rank={ ok:0, close:0, unpriced:0, minor:1, major:2 };
+  let h='<p style="margin:0 0 8px">'+cs(vo.a)+" ("+place(vo.from)+") and "+cs(vo.b)+" ("+place(vo.to)+") change places."
+    +(v.trump!==r.trump ? " Trumps become "+(v.trump ? cs("A"+v.trump).replace(/>A</,"><") : "none")+"." : "")+" The bids stay as they were. "
+    +(!brk ? "The play can be followed card for card to the end."
+      : "The play is followed card for card until trick "+(brk.trick+1)+", where "+(brk.seat===0?"you":nm[brk.seat])
+        +(vo.why==="turn" ? " would not have been the one to play (an earlier trick went to someone else)" : vo.why==="suit" ? " could not legally play the same card" : " no longer held the card played")+"; from there the bots play it out.")+"</p>";
+  // the result
+  const m1=moneyOf(r.points), m2=moneyOf(v.points);
+  h+='<div class="scroll"><table><thead><tr><th>Player</th><th class="num">Bid</th><th class="num">Tricks</th><th class="num">Money</th><th class="num">Tricks, changed</th><th class="num">Money, changed</th></tr></thead><tbody>'
+    +nm.map((x,s)=>{ const b=r.bids.find(q=>q.seat===s).bid, d=m2[s]-m1[s]; return "<tr><td>"+x+'</td><td class="num">'+b+'</td><td class="num">'+r.won[s]+'</td><td class="num">'+(m1[s]>=0?"+":"")+m1[s].toFixed(2)+'</td><td class="num">'+(v.won[s]!==r.won[s]?"<b>"+v.won[s]+"</b>":v.won[s])+'</td><td class="num">'+(Math.abs(d)>0.005?"<b>":"")+(m2[s]>=0?"+":"")+m2[s].toFixed(2)+(Math.abs(d)>0.005?"</b>":"")+"</td></tr>"; }).join("")+"</tbody></table></div>";
+  // the judgements, side by side, for everything both hands share
+  const cell=(p,isBid)=>{ if(!p) return "–"; if(isBid) return p.verdict==="ok"||p.verdict==="close"||p.verdict==="unpriced" ? word[p.verdict] : '<b class="mk '+p.verdict+'" style="margin:0;cursor:auto">'+word[p.verdict]+"</b> $"+p.cost.toFixed(2)+", "+p.best+" better";
+    if(p.same) return "no choice"; return p.verdict==="ok"||p.verdict==="close" ? word[p.verdict]+(p.cost>=0.05 ? " ($"+p.cost.toFixed(2)+")" : "") : '<b class="mk '+p.verdict+'" style="margin:0;cursor:auto">'+word[p.verdict]+"</b> $"+p.cost.toFixed(2)+", "+cs(p.best)+" better"; };
+  const rows=[]; let nCh=0;
+  const add=(when,who,did,p1,p2,isBid)=>{ const live=p=>p && (isBid || !p.same); if(!live(p1) && !live(p2)) return;
+    const k1=live(p1)?rank[p1.verdict]:0, k2=live(p2)?rank[p2.verdict]:0, ch = k1!==k2 || (k1>0 && String(p1.best)!==String(p2.best)); if(ch) nCh++;
+    rows.push("<tr"+(ch?' class="chg"':"")+"><td>"+when+"</td><td>"+who+"</td><td>"+did+"</td><td>"+cell(p1,isBid)+"</td><td>"+cell(p2,isBid)+"</td><td>"+(ch?"<b>changed</b>":"")+"</td></tr>"); };
+  for(const b of r.bids) add("Bidding", nm[b.seat], "bid "+b.bid, rv1.seats[b.seat].bid, rv2.seats[b.seat].bid, true);
+  r.tricks.forEach((k,ti)=>k.plays.forEach((p,i)=>{
+    if(brk && (ti>brk.trick || (ti===brk.trick && i>=brk.index))) return;
+    const p2=v.tricks[ti].plays[i], a1=rv1.seats[p.seat].plays.find(x=>x.trick===ti), a2=rv2.seats[p.seat].plays.find(x=>x.trick===ti);
+    add("Trick "+(ti+1), nm[p.seat], cs(p.card)+(p2.card!==p.card ? " → "+cs(p2.card) : ""), a1, a2, false); }));
+  h+='<p style="margin:12px 0 4px">Every bid and play the two hands share, judged in each'+(nCh ? ": <b>"+nCh+" changed</b>" : ": no verdict changed")+".</p>"
+    +'<div class="scroll"><table id="rvWhatTable"><thead><tr><th>When</th><th>Player</th><th>Did</th><th>As played</th><th>With the cards changed</th><th></th></tr></thead><tbody>'+rows.join("")+"</tbody></table></div>"
+    +'<p class="hint" style="margin:6px 0 0">A verdict counts as changed when it moves between fine, minor and major, or a different card becomes the better one. Small moves in a cost are sampling noise.</p>';
+  if(brk){ h+='<p style="margin:12px 0 4px">From the break, as the bots played it:</p><p style="margin:0">'
+      +v.tricks.map((k,ti)=> ti<brk.trick ? "" : "<span style=\"white-space:nowrap\">Trick "+(ti+1)+": "+k.plays.map((p,i)=>(ti===brk.trick && i<brk.index ? '<span style="opacity:.55">' : "<span>")+nm[p.seat]+" "+cs(p.card)+"</span>").join(", ")+" ("+nm[k.winner]+" wins)</span>").filter(Boolean).join("<br>")+"</p>"; }
+  return h;
+}
+let whatCancel=null, whatKey=null, whatAt="";
+function mountWhatIf(r, opts){
+  const el=$("rvWhat"); if(!el) return; opts=opts||{};
+  const key=r.id+r.savedAt, nm=r.players; el.dataset.rec=key;
+  if(whatCancel && whatKey!==key){ whatCancel(); whatCancel=null; }
+  const face=c=>"23456789TJQKA"[c%13].replace("T","10")+"♠♥♦♣"[suitOf(c)];
+  const hands=r.hands.map(x=>x.map(parseCard)), turned=r.turned?parseCard(r.turned):-1, whereOf=c=>{ if(c===turned) return "turned"; for(let s=0;s<nm.length;s++) if(hands[s].includes(c)) return nm[s]; return "not dealt"; };
+  const progress=()=>{ el.innerHTML='<p class="hint" style="margin:0">Working on <span id="rvWhatWho">'+whatAt+'</span>… <button class="btn quiet" id="rvWhatStop" style="margin-left:8px">Stop</button></p><div class="bar"><i id="rvWhatBar"></i></div>';
+    $("rvWhatStop").onclick=()=>{ if(whatCancel){ whatCancel(); whatCancel=null; } mountWhatIf(r,{}); }; };
+  const haveReview=()=> r.review && r.review.version===REVIEW_V && r.review.seats.length===nm.length && r.review.seats.every(a=>a.version===8);
+  const run=(A,B,prec)=>{
+    const V=variantRecord(r,A,B); if(V.error){ const e=$("rvWhatErr"); if(e) e.textContent=V.error; return; }
+    if(whatCancel) whatCancel(); whatKey=key; let stage=haveReview()?1:0; const stages=2-stage, first=stage; whatAt="the hand as played"; progress();
+    const bar=(s,f)=>{ const b=$("rvWhatBar"); if(b && $("rvWhat").dataset.rec===key){ b.style.width=(100*((stage-first)+(s+f)/nm.length)/stages).toFixed(0)+"%"; $("rvWhatWho").textContent=whatAt; } };
+    const second=()=>{ stage=1; whatCancel=reviewAll(V.rec, prec, (s,f)=>{ whatAt="the changed hand: "+nm[s]+" ("+(s+1)+" of "+nm.length+")"; bar(s,f); }, rv=>{
+        whatCancel=null; r.whatif={ version:WHATIF_V, a:A, b:B, prec, rec:V.rec, review:rv }; updateHand(r); if($("rvWhat") && $("rvWhat").dataset.rec===key) mountWhatIf(r,{}); }); };
+    if(stage===1) second();
+    else whatCancel=reviewAll(r, prec, (s,f)=>{ whatAt="the hand as played: "+nm[s]+" ("+(s+1)+" of "+nm.length+")"; bar(s,f); }, rv=>{ r.review=rv; updateHand(r); if($("rvAll") && $("rvAll").dataset.rec===key) mountReview(r,{}); second(); });
+  };
+  if(whatCancel && whatKey===key) return progress();
+  const W = r.whatif && r.whatif.version===WHATIF_V && haveReview() ? r.whatif : null;
+  const inDeal=[]; for(let s=0;s<nm.length;s++) for(const c of hands[s]) inDeal.push(c); if(turned>=0) inDeal.push(turned);
+  const optA=inDeal.map(c=>'<option value="'+c+'"'+(W && W.a===c?" selected":"")+">"+face(c)+" ("+whereOf(c)+")</option>").join("");
+  const optB=[...Array(52).keys()].sort((x,y)=>suitOf(x)-suitOf(y) || y-x).map(c=>'<option value="'+c+'"'+(W && W.b===c?" selected":"")+">"+face(c)+" ("+whereOf(c)+")</option>").join("");
+  const prec=W ? W.prec||1 : READ.prec;
+  el.innerHTML='<p class="hint" style="margin:0 0 8px">Two cards change places, the bids stay, and the play is followed for as long as it still can be; then every player’s bids and plays are judged again and set beside the hand as played.</p>'
+    +'<p style="margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label for="rvWhatA">Swap</label><select id="rvWhatA">'+optA+'</select><label for="rvWhatB">with</label><select id="rvWhatB">'+optB+"</select>"
+    +'<select id="rvWhatPrec">'+[[1,"Normal"],[4,"High: about 4× slower"],[10,"Very high: 10× slower"]].map(o=>'<option value="'+o[0]+'"'+(prec===o[0]?" selected":"")+">"+o[1]+"</option>").join("")+"</select>"
+    +'<button class="btn quiet" id="rvWhatGo">Run it</button></p><p class="hint" id="rvWhatErr" style="margin:6px 0 0"></p>'
+    +(W ? '<div style="margin-top:12px">'+whatifHtml(r,W)+"</div>" : "");
+  $("rvWhatGo").onclick=()=>run(+$("rvWhatA").value, +$("rvWhatB").value, +$("rvWhatPrec").value);
+}
+
 /* ----- saved hands ----- */
 const KEY="ohhell-play-hands-v1", MAXKEEP=400;
 function loadHands(){ try{ return JSON.parse(localStorage.getItem(KEY)||"[]"); }catch(e){ return []; } }
@@ -4740,7 +4855,7 @@ function handText(r){
 const dollars = v => (v<0 ? "\u2212$" : "+$")+(Math.abs(v)%1 ? Math.abs(v).toFixed(2) : Math.abs(v).toFixed(0));
 /* Collapsible sections of the review. Which ones are open is remembered in
    this browser, so a section you open stays open for the next hand. */
-const SEC_KEY="ohhell-play-sections-v1", SEC_DEFAULT={ assess:true, all:false, hands:false, play:false, bid:false, history:false };
+const SEC_KEY="ohhell-play-sections-v1", SEC_DEFAULT={ assess:true, all:false, whatif:false, hands:false, play:false, bid:false, history:false };
 function secState(){ try{ return Object.assign({}, SEC_DEFAULT, JSON.parse(localStorage.getItem(SEC_KEY)||"{}")); }catch(e){ return Object.assign({}, SEC_DEFAULT); } }
 const sec = (key, title, body) => '<details class="sec" data-sec="'+key+'"'+(secState()[key]?" open":"")+"><summary>"+title+'</summary><div class="secbody">'+body+"</div></details>";
 function wireSections(root){
@@ -4853,6 +4968,7 @@ function showReview(r, opts){
       +'<hr><label class="mrow">From the seat of <select id="rvWatchSeat">'+nm.map((x,i)=>'<option value="'+i+'">'+x+"</option>").join("")+"</select></label>"
       +'<button type="button" id="rvWatchGo">Watch the hand<small>Step through it seeing only what that seat could see</small></button>'
       +'<button type="button" id="rvAllMenu">Review every player<small>Each seat\u2019s bid and plays, judged from what that seat could see</small></button>'
+      +'<button type="button" id="rvWhatMenu">Swap a card and compare<small>Change one card and see which verdicts change</small></button>'
       +'<button type="button" id="rvCalc">Open in bid calculator<small>That seat\u2019s cards and the bids ahead of it, in a new tab</small></button>'
     +"</div></details>"
     +'<details class="menu" id="rvFile"><summary class="btn quiet">Save or share</summary><div class="menubody">'
@@ -4900,7 +5016,7 @@ function showReview(r, opts){
   h+="</tbody></table></div>";
   h+='<p class="hint" style="margin:6px 0 0">The arrow marks the lead; the outlined card won. Hover over any card to see how it was chosen.</p><details class="explain"><summary>Explain the hover figures</summary><p class="hint"> A bot playing with card reading shows the average result of each choice in dollars. Otherwise you see how the network ranked the legal cards at that point (higher is preferred; only the gaps matter, and a gap of 4 is roughly one point for the hand). Equivalent cards, such as a king and queen held together, share one figure. On your own cards, \u2260 marks a play where the network would have chosen differently, and ? or ?? a minor or major mistake by the assessment below.</p></details>';
   const secPlay=h;
-  h=top+sec("assess","Your play, assessed",'<div id="rvAssess"></div>')+sec("all","Every player\u2019s play",'<div id="rvAll"></div>')+sec("hands","Hands as dealt",secHands)+sec("play","Play",secPlay)+sec("bid","Bidding",secBid);
+  h=top+sec("assess","Your play, assessed",'<div id="rvAssess"></div>')+sec("all","Every player\u2019s play",'<div id="rvAll"></div>')+sec("whatif","What if a card were different",'<div id="rvWhat"></div>')+sec("hands","Hands as dealt",secHands)+sec("play","Play",secPlay)+sec("bid","Bidding",secBid);
   el.innerHTML=h; wireSections(el);
   $("rvSave").onclick=()=>download("ohhell-hand-"+stamp(r.savedAt)+"-"+r.cards+"cards.json", JSON.stringify(r,null,1));
   $("rvDiag").onclick=()=>download("oh-hell-hand-"+stamp(r.savedAt)+"-"+r.cards+"cards.json", JSON.stringify(diagramHand(r),null,2));
@@ -4922,6 +5038,8 @@ function showReview(r, opts){
   if(opts.close) $("rvClose").onclick=()=>{ el.hidden=true; };
   mountAssessment(r, opts);
   mountReview(r, {});
+  mountWhatIf(r, {});
+  $("rvWhatMenu").onclick=()=>{ $("rvStudy").open=false; const d=el.querySelector('details.sec[data-sec="whatif"]'); d.open=true; d.scrollIntoView({block:"start"}); };
   $("rvAllMenu").onclick=()=>{ $("rvStudy").open=false; const d=el.querySelector('details.sec[data-sec="all"]'); d.open=true; d.scrollIntoView({block:"start"}); mountReview(r,{ start:true }); };
   if(!opts.keepScroll) el.scrollIntoView({block:"start"});
 }
@@ -5317,7 +5435,7 @@ $("onlyMarked").onchange=renderHistory;
 cuBuild(); dsBuild(); syncSetupHint(); renderHistory();
 
 /* hooks for automated checks */
-window.__ohhell={ READ, assessmentHtml, reviewAll, reviewBid, bustStudy, readArena, readArena2, readChoose, DS, dsSpec, dsLoad, calcLink, buildDeal, cuSpec, hint:()=>cardText(netChoose(observe(H,0)).card), assessHand, assessSetup, netChoose, rulesChoose, botBid, observe, handText, diagramHand, loadHands, bidWhy };
+window.__ohhell={ READ, assessmentHtml, reviewAll, reviewBid, variantRecord, whatifHtml, bustStudy, readArena, readArena2, readChoose, DS, dsSpec, dsLoad, calcLink, buildDeal, cuSpec, hint:()=>cardText(netChoose(observe(H,0)).card), assessHand, assessSetup, netChoose, rulesChoose, botBid, observe, handText, diagramHand, loadHands, bidWhy };
 })();
 </script>
 </body>

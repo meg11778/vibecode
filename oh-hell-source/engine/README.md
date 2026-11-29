@@ -1095,3 +1095,21 @@ per hand. No effect on the published game while off (tests in `seat_read.js` che
   40 times longer (0.016 apart; two long walks differ by 0.022).
 - NOT measured: money. `read-money-test/v3/` (`ohhell-readmoney3.zip`: A today, B today + walking read, C walking
   read with no seat read, D as on 26 Nov; 4p12, 4p10, 5p10, 6p8, 5p8, 4p7, 4p13). Switch on only if B or C beats A.
+
+## 29 November 2026 (afternoon): "What if a card were different": swap a card and compare. PUBLISHED
+
+Matt's second study feature (the first, "Every player's play", he confirmed is what he wanted). In a hand's review:
+Study this hand > Swap a card and compare, or the "What if a card were different" part.
+- `variantRecord(r, A, B)`: the two cards change places (either may be undealt or the turned card; swapping the turned
+  card can change trumps), bids kept, and the recorded play followed card for card until it cannot be: the seat due to
+  play is not the one that played then, its card is gone, or it is no longer legal. From that break the bots finish
+  the hand (card reading where the networks cover the table, rules otherwise; repeatable for the same swap).
+- Both hands are reviewed for every seat (`reviewAll`; the hand as played is reviewed first if it has not been) and
+  `whatifHtml` shows: where the play broke and why; tricks and money for each player both ways; every bid and play
+  the two hands share with its verdict in each, rows marked "changed" when a verdict moves between fine, minor and
+  major or a different card becomes the better one; and how the bots played it from the break.
+- Kept on the saved hand as `r.whatif = { version:1, a, b, prec, rec, review }` (one swap at a time).
+Limits: after the break the continuation is the bots' play, not the people's; costs in the two columns carry the
+report's usual noise, so only verdict changes are flagged; the same limits as the report on what "they knew".
+Test `browser-tests/t36.js` (10 checks). `t33.js` failed once in the full run and passed alone (a timing flake in the
+test's clicking, seen before).
