@@ -1077,3 +1077,21 @@ page, 0 in 40 on the new). Money over whole deals NOT yet measured: `read-money-
 - Reading is also about twice as fast as on 26 Nov in these runs (A 1.3 s a choice in node on the laptop; C 2.0x).
 Lesson: closeness to the answer key was measured only where the key reaches (5 or fewer cards hidden); a sampler
 change must also be checked where it was not validated, at least for the variety of what it returns, before publishing.
+
+## 29 November 2026 (later): the walking read for big-round early tricks: BUILT, SWITCHED OFF, waiting for a money run
+
+`readChain` (`READ.chain` false; `chainSteps` 10, `chainN` 3, `chainWarm` 0.3), tried after the exact and seat-by-seat
+reads: keeps a whole layout and changes it a step at a time (two cards of different seats or the undealt pile change
+places, sometimes three go round), each change kept with a chance equal to the ratio of how well the new hands explain
+those seats' bids and plays. Same target as the answer key. Three walks from random deals, a seat's factor remembered
+per hand. No effect on the published game while off (tests in `seat_read.js` check both states).
+- Against the key, mid-hand, seat read switched off (199 decisions): gives up $0.021 +/-0.005 a decision, another
+  card 4.2% where it matters (old read $0.045 and 8.9%; seat read $0.023 on the same decisions), and faster (749 ms
+  against 1,081 ms for the seat read in the workspace).
+- Against the key at 4p12 with 4 or 5 hidden, where the seat read stands aside (142 decisions): $0.010 +/-0.005
+  against $0.018 +/-0.008 for the old read.
+- Early tricks of big rounds (no key there): every layout different at 4p12, 5p10, 5p8, 4p9 openings on; 124 to 452 ms
+  against 332 to 573 ms for the old read; the average of 30 ordinary reads gives the same seat-card chances as walks
+  40 times longer (0.016 apart; two long walks differ by 0.022).
+- NOT measured: money. `read-money-test/v3/` (`ohhell-readmoney3.zip`: A today, B today + walking read, C walking
+  read with no seat read, D as on 26 Nov; 4p12, 4p10, 5p10, 6p8, 5p8, 4p7, 4p13). Switch on only if B or C beats A.

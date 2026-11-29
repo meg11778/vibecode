@@ -3888,7 +3888,7 @@ function playOut(A, st, hands, first, useNet, me){
         led, winCard, winner, playedInTrick, trick, hist:[{seat,card}] } */
 /* strict:true since 21 Nov 2026: the bots read only from imagined layouts that fit the bids (no fill-up with layouts that ignore them).
    One reading seat against the plain network, 4,320 deals on Matt Glassman's laptop: +$0.115 +/-0.092 a deal over fill-up, about 1.2 times the time. */
-const READ={ K:30, MF:12, beta:2, eps:0.02, bid:"net", sig:1, noPlay:false, strict:true, tries:30, tieNet:true, budget:2880, kMax:300, prec:1, deal:"fair", rounds:4, z:2, touch:true, anyTouch:true, exact:16000, seat:true, seatDraw:6, seatKeep:1, seatFull:0.7, seatMix:0.9 };   // sig: width of the bid fit as a multiple of the bid model's own (below 1 is a tighter fit); noPlay: ignore the cards played (tests only)
+const READ={ K:30, MF:12, beta:2, eps:0.02, bid:"net", sig:1, noPlay:false, strict:true, tries:30, tieNet:true, budget:2880, kMax:300, prec:1, deal:"fair", rounds:4, z:2, touch:true, anyTouch:true, exact:16000, seat:true, seatDraw:6, seatKeep:1, seatFull:0.7, seatMix:0.9, chain:false, chainSteps:10, chainN:3, chainWarm:0.3 };   // sig: width of the bid fit as a multiple of the bid model's own (below 1 is a tighter fit); noPlay: ignore the cards played (tests only)
 function readBidLik(mu,n,banned,obs){ const sig=sigLik(n,PROFILE_DEFAULT)*READ.sig; let p=0;
   for(const bd of bands(n,banned)){ if(bd.bid!==obs) continue; p += Phi(bd.hi>=n ? Infinity : (bd.hi-mu)/sig) - Phi(bd.lo<=0 ? -Infinity : (bd.lo-mu)/sig); }
   return Math.max(p,1e-12); }   // bid "exact": keep only layouts on which the bid formula makes exactly each bid (for tests against formula bidders)
@@ -4055,9 +4055,55 @@ function readSeats(S, rand, M, K){
   if(seenLay.size<READ.seatMix*K) return null;          // the seats got stuck after all: too many copies, use the old read
   return { picks, cands:picks, ess:seenLay.size, fit:true, fitted:K, seats:true };
 }
+/* Big rounds, early tricks: layouts by walking (29 Nov 2026, Matt Glassman's project). NOT IN USE until a money run
+   says so (READ.chain is false).
+   Where the other hands take nearly every unseen card the seat-by-seat read cannot be used. This one keeps a whole
+   layout and changes it a little at a time: two cards held by different seats (or one seat and the undealt pile)
+   change places, sometimes three cards go round a ring, and the change is kept with a chance equal to how much better
+   or worse the new hands explain those seats' bids and plays (always kept when better). Walked long enough, layouts
+   turn up in proportion to their weight: the same target as the answer key. Several walks from different random
+   deals, layouts taken at even spacing after a warm-up. A seat's factor is worked out once per hand and remembered. */
+function readChain(S, rand, M, K){
+  const Pn=S.Pn, me=S.turn;
+  if(!READ.chain || READ.bid!=="net" || typeof bidNetCovers!=="function" || !bidNetCovers(Pn,S.n)) return null;
+  const mine=new Set(S.hand), unseen=[]; for(let c=0;c<52;c++) if(!S.seen[c] && !mine.has(c) && c!==S.turned) unseen.push(c);
+  const N=unseen.length; if(N<2) return null;
+  const playedQ=[], posQ=[], aheadQ=[], memo=[];
+  for(let q=0;q<Pn;q++){ playedQ[q]=[]; if(q===me) continue; for(const e of S.hist) if(e.seat===q) playedQ[q].push(e.card); posQ[q]=S.order.indexOf(q); aheadQ[q]=S.order.slice(0,posQ[q]).map(x=>S.bids[x]); memo[q]=new Map(); }
+  const fac=(q,cards)=>{ const h=cards.slice().sort((a,b)=>a-b), key=h.join("."); let v=memo[q].get(key); if(v!==undefined) return v;
+    const full=h.concat(playedQ[q]).sort((a,b)=>a-b);
+    v=Math.log(Math.max(1e-300, bidNetProbs(Pn,S.n,S.turned,posQ[q],full,aheadQ[q])[S.bids[q]])) + (READ.noPlay || !playedQ[q].length ? 0 : seatPlayLL(S,q,full));
+    memo[q].set(key,v); return v; };
+  const nChains=Math.max(1,READ.chainN|0), steps=Math.max(200, Math.round(M*READ.chainSteps/nChains)), warm=Math.round(steps*READ.chainWarm);
+  const picks=[], seenLay=new Set(), perChain=Math.ceil(K/nChains);
+  for(let ch=0; ch<nChains && picks.length<K; ch++){
+    const hands=dealHidden(unseen, S.lens, S.voids, Pn, rand, me), own=new Int8Array(52).fill(-2);     // -1 the undealt pile
+    for(const c of unseen) own[c]=-1; for(let q=0;q<Pn;q++) if(q!==me) for(const c of hands[q]) own[c]=q;
+    const lf=new Float64Array(Pn); for(let q=0;q<Pn;q++) if(q!==me && S.lens[q]) lf[q]=fac(q,hands[q]);
+    const okAt=(c,o)=> o<0 || !S.voids[o][suitOf(c)];
+    const want=Math.min(perChain, K-picks.length), every=Math.max(1, Math.floor((steps-warm)/want)); let taken=0;
+    for(let t=0; t<steps && taken<want; t++){
+      const three = N>=3 && rand()<0.15, a=unseen[(rand()*N)|0], b=unseen[(rand()*N)|0], c3= three ? unseen[(rand()*N)|0] : -1;
+      const oa=own[a], ob=own[b], oc= three ? own[c3] : -3;
+      let good = oa!==ob && (!three || (oc!==oa && oc!==ob));
+      // two cards change places, or three go round: a to b's owner, b to c's (or a's), c to a's
+      const moves = !good ? null : three ? [[a,ob],[b,oc],[c3,oa]] : [[a,ob],[b,oa]];
+      if(good) for(const m of moves) if(!okAt(m[0],m[1])){ good=false; break; }
+      if(good){
+        const touched=[...new Set(moves.map(m=>m[1]).concat(three?[oa,ob,oc]:[oa,ob]))].filter(o=>o>=0), nh={}; let d=0;
+        for(const o of touched){ const h=hands[o].filter(x=>!moves.some(m=>m[0]===x)); for(const m of moves) if(m[1]===o) h.push(m[0]); nh[o]=h; d+=fac(o,h)-lf[o]; }
+        if(d>=0 || rand()<Math.exp(d)){ for(const o of touched){ hands[o]=nh[o]; lf[o]+=0; lf[o]=fac(o,nh[o]); } for(const m of moves) own[m[0]]=m[1]; }
+      }
+      if(t>=warm && (t-warm)%every===every-1){ const out=new Array(Pn); let key=""; for(let q=0;q<Pn;q++){ if(q===me) continue; out[q]=hands[q].slice().sort((x,y)=>x-y); key+=out[q].join(".")+"|"; } out[me]=S.hand; picks.push(out); seenLay.add(key); taken++; }
+    }
+  }
+  if(picks.length<K || seenLay.size<READ.seatMix*K) return null;
+  return { picks, cands:picks, ess:seenLay.size, fit:true, fitted:K, chain:true };
+}
 function readLayouts(S, rand, M, K){
   { const X=readExact(S, rand, K); if(X) return X; }
   { const X=readSeats(S, rand, M, K); if(X) return X; }
+  { const X=readChain(S, rand, M, K); if(X) return X; }
   const Pn=S.Pn, me=S.turn;
   const mine=new Set(S.hand), unseen=[];
   for(let c=0;c<52;c++) if(!S.seen[c] && !mine.has(c) && c!==S.turned) unseen.push(c);

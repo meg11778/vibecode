@@ -47,4 +47,13 @@ ok(oldBack === n1, 'READ.seat=false gives the old read back');
   ok(n2 >= 15 && used === 0, 'early tricks of 12-, 10- and 8-card rounds (' + n2 + ' positions): the seat-by-seat read stands aside');
   let n3 = 0; for (const [P, n] of [[4, 9], [5, 8], [4, 7]]) for (const { S } of positions(P, n, 4, 400 + n, (h, turn, left) => true).slice(0, 14)) { const L = M.readLayouts(S, M.mulberry32(n3 + 3), 360, 60); if (L.seats) { n3++; worstVar = Math.min(worstVar, new Set(L.picks.map(x => x.map(y => y.join('.')).join('|'))).size / 60); } }
   ok(n3 >= 10 && worstVar >= 0.9, 'wherever it is used (' + n3 + ' positions from the opening on), at least ' + (100 * worstVar).toFixed(0) + '% of its layouts are different ones'); }
+/* 29 Nov 2026: the walking read (READ.chain), built for those big-round early tricks. Off until a money run says so. */
+{ let n4 = 0, off = 0, on = 0, illegal2 = 0, vary = 1;
+  for (const [P, n] of [[4, 12], [5, 10]]) for (const { S } of positions(P, n, 3, 500 + n, (h, turn, left) => left > P * n - 4 * P).slice(0, 6)) { n4++;
+    if (!M.readLayouts(S, M.mulberry32(n4), 360, 60).chain) off++;
+    M.READ.chain = true; const L = M.readLayouts(S, M.mulberry32(n4 + 9), 360, 60); M.READ.chain = false; if (L.chain) on++;
+    for (const hs of L.picks) { const used = new Set(S.hand); if (hs[S.turn].join() !== S.hand.join()) illegal2++; for (let q = 0; q < P; q++) { if (q === S.turn) continue; if (hs[q].length !== S.lens[q]) illegal2++; for (const c of hs[q]) { if (used.has(c) || S.seen[c] || c === S.turned || S.voids[q][M.suitOf(c)]) illegal2++; used.add(c); } } }
+    vary = Math.min(vary, new Set(L.picks.map(x => x.map(y => y.join('.')).join('|'))).size / 60); }
+  ok(n4 >= 10 && off === n4, 'the walking read is not used as published (' + n4 + ' big-round positions)');
+  ok(on === n4 && illegal2 === 0 && vary >= 0.9, 'switched on, it is used at all of them, every layout is legal and at least ' + (100 * vary).toFixed(0) + '% are different'); }
 console.log(fail ? fail + ' FAILED' : 'all passed'); process.exit(fail ? 1 : 0);
