@@ -1,0 +1,28 @@
+# 5 players, 3 cards, hearts trump, first to bid and lead. Matt's three, then other exemplary shapes.
+2C 2D 2S      # no trump, three deuces
+AH 2C 2D      # lone trump ace, two deuces
+JH JC JD      # three jacks, one of them trump
+AH KH QH
+AH KH 2C
+AH AC AD
+AH KC KD
+AH 2H 2C
+KH 2C 2D
+QH 2C 2D
+9H 2C 2D
+2H 2C 2D
+KH QH 2C
+TH 9H 8H
+4H 3H 2H
+7H 7C 7D
+6H 9C TD
+AC AD AS
+AC 2D 2S
+AC 2C 2D
+AC KC QC
+KC KD KS
+QC QD QS
+JC JD JS
+TC TD TS
+7C 7D 7S
+4C 3C 2C

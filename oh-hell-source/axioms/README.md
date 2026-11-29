@@ -317,3 +317,26 @@ cards left, taking now is worse than holding by $0.73 to $1.00 when the others h
 $1.3 when they hold exactly one. Moments where the others hold no trump were too few to report (the test takes the
 first moment in a deal, which is usually early). So against these bots, which do knuckle, holding a late lock still
 beat cashing it late; nothing here measures a table of people who knuckle at every chance.
+
+## 8. Toughest and easiest hands (29 Nov 2026; not an axiom, a ranking)
+
+Matt: quantify "toughest" and "easiest" hands, starting first to act at five players in the 3-card round with hearts
+trump. `08-toughest-easiest-hands/hands.js`: the hand is fixed in the first seat (bids first, leads), a random other
+heart is turned, the other cards are random, the other seats bid after ours as the bots do, plain network plays every
+seat; every bid from 0 to 3 on the same 20,000 deals. 27 example hands in `hands5p3.txt`; full table with every bid in
+`summary_5p3_hearts.txt`. For scale, 447 random hands (1,500 deals each): the average hand is worth about +$0.25 at
+the bots' usual bid and makes 74%; about three hands in ten lose money even at their best bid.
+
+- Easiest by make rate: A-K-Q of trumps (3, 100%), three off-suit deuces (0, 99.7%), 4-3-2 of a side suit (0, 99.4%),
+  side A-2 with another deuce (0, 99.2%), trump 2 with two deuces (0, 97.4%), trump A-K-2 (2, 97.4%), lone trump ace
+  with two deuces (1, 96.5%).
+- Best by money: trump A-K-Q +$5.99, A-K-2 +$4.80, lone trump ace and two deuces +$4.06 (bid 1), trump A-2 and a deuce
+  +$3.36 (bid 1). A locked zero is worth far less than a locked one: three deuces +$1.01, because a made zero scores 8
+  against 11 and two thirds of the other seats make as well.
+- Toughest: three off-suit queens (-$2.30 at best, makes 37%), three off-suit jacks (-$2.04), three kings (-$1.92),
+  A-K-Q of one side suit (-$1.89), three side aces (-$1.58), three off-suit tens (-$1.43). Matt's J-J-J with the trump
+  jack does lose at every bid (-$0.61 at 1, makes 52%) but is only the 20th of 27: about 18% of all hands are worse.
+- The bidding network's usual bid is the money-best bid for 26 of the 27; with three off-suit queens it bids 0 where 1
+  is $0.22 better.
+- Limits: plain network in our seat too (the card-reading bot was timed at 0.2 s a deal, too slow for the whole table
+  here); one seat, one round size, one trump suit; the random-hand comparison stopped at 447 of 800 hands.
