@@ -325,7 +325,8 @@ trump. `08-toughest-easiest-hands/hands.js`: the hand is fixed in the first seat
 heart is turned, the other cards are random, the other seats bid after ours as the bots do, plain network plays every
 seat; every bid from 0 to 3 on the same 20,000 deals. 27 example hands in `hands5p3.txt`; full table with every bid in
 `summary_5p3_hearts.txt`. For scale, 447 random hands (1,500 deals each): the average hand is worth about +$0.25 at
-the bots' usual bid and makes 74%; about three hands in ten lose money even at their best bid.
+the bots' usual bid and makes 74%; 41% of hands lose money even at their best bid
+(half are worth less than +$0.19, a tenth less than -$0.91, a tenth more than +$1.40).
 
 - Easiest by make rate: A-K-Q of trumps (3, 100%), three off-suit deuces (0, 99.7%), 4-3-2 of a side suit (0, 99.4%),
   side A-2 with another deuce (0, 99.2%), trump 2 with two deuces (0, 97.4%), trump A-K-2 (2, 97.4%), lone trump ace
