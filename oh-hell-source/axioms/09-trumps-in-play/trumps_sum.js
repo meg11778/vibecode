@@ -1,0 +1,13 @@
+/* node trumps_sum.js t_a.jsonl t_b.jsonl : trumps in play by how far the table is over or under */
+const fs = require('fs'), R = {}; for (const f of process.argv.slice(2)) for (const l of fs.readFileSync(f, 'utf8').trim().split('\n')) { const r = JSON.parse(l), t = R[r.n] = R[r.n] || { n: r.n, P: r.P, deals: 0, expected: r.expected, G: {} }; t.deals += r.deals;
+  for (const [k, g] of Object.entries(r.G)) { const o = t.G[k] = t.G[k] || { k: 0, sum: 0, top: 0, hist: new Array(14).fill(0) }; o.k += g.k; o.sum += g.sum; o.top += g.top; g.hist.forEach((v, i) => o.hist[i] += v); } }
+const med = h => { const tot = h.reduce((s, v) => s + v, 0); let acc = 0; for (let i = 0; i < h.length; i++) { acc += h[i]; if (acc * 2 >= tot) return i; } }, sd = g => { const m = g.sum / g.k; return Math.sqrt(g.hist.reduce((s, v, i) => s + v * (i - m) * (i - m), 0) / g.k); };
+const cell = g => !g || g.k < 200 ? '      -       ' : (med(g.hist) + '  ' + (g.sum / g.k).toFixed(2)).padStart(9) + ' ' + ('(' + (100 * g.k / 1).toFixed(0)).slice(0, 0) + '';
+console.log('Trumps in play (12 possible; the turned card is out). Each cell: median, mean. "-" = fewer than 200 deals.\n');
+console.log('cards  random deal   under 3+      under 2       under 1       over 1        over 2        over 3+      | share of deals: under 2+ / under 1 / over 1 / over 2+');
+for (const t of Object.values(R)) { const all = { k: 0, sum: 0, top: 0, hist: new Array(14).fill(0) }, grp = lo_hi => { const o = { k: 0, sum: 0, top: 0, hist: new Array(14).fill(0) }; for (const [k, g] of Object.entries(t.G)) if (+k >= lo_hi[0] && +k <= lo_hi[1]) { o.k += g.k; o.sum += g.sum; o.top += g.top; g.hist.forEach((v, i) => o.hist[i] += v); } return o; };
+  for (const g of Object.values(t.G)) { all.k += g.k; all.sum += g.sum; g.hist.forEach((v, i) => all.hist[i] += v); }
+  const c = [grp([-99, -3]), grp([-2, -2]), grp([-1, -1]), grp([1, 1]), grp([2, 2]), grp([3, 99])], pc = g => (100 * g.k / all.k).toFixed(1).padStart(5) + '%';
+  console.log(String(t.n).padStart(4) + '   ' + (med(all.hist) + '  ' + t.expected.toFixed(2)).padStart(9) + '   ' + c.map(g => g.k < 200 ? '     -        ' : (med(g.hist) + '  ' + (g.sum / g.k).toFixed(2) + ' ±' + (2 * sd(g) / Math.sqrt(g.k)).toFixed(2)).padStart(13) + ' ').join('') + ' |  ' + pc(grp([-99, -2])) + ' /' + pc(c[2]) + ' /' + pc(c[3]) + ' /' + pc(grp([2, 99])) + '   measured mean all deals ' + (all.sum / all.k).toFixed(2)); }
+console.log('\nTop trumps (queen, king, ace) in play, mean: under 2 / under 1 / over 1 / over 2 (of 3, less whatever is turned)');
+for (const t of Object.values(R)) console.log(String(t.n).padStart(4) + '   ' + [-2, -1, 1, 2].map(k => t.G[k] && t.G[k].k >= 200 ? (t.G[k].top / t.G[k].k).toFixed(2) : '  - ').join(' / '));

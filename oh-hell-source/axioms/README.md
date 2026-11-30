@@ -341,3 +341,30 @@ the bots' usual bid and makes 74%; 41% of hands lose money even at their best bi
   is $0.22 better.
 - Limits: plain network in our seat too (the card-reading bot was timed at 0.2 s a deal, too slow for the whole table
   here); one seat, one round size, one trump suit; the random-hand comparison stopped at 447 of 800 hands.
+
+## 9. "When a hand goes overbid, far more of the trumps are in play" (30 Nov 2026): TRUE, strongly in short and middle rounds
+
+Test (`09-trumps-in-play/trumps.js`): five players, 400,000 random deals at each round size from 2 to 9 and 10 cards;
+every seat bids as the bidding network says the bots do (dealer hooked); count the cards of the trump suit dealt to
+the hands (12 possible, the turned card is out), by how far the bids are over or under. No play. Each cell: median,
+then mean. A random deal before any bidding holds 12 x 5n/51 trumps on average.
+
+| cards | random deal | under by 2 | under by 1 | over by 1 | over by 2 |
+|---|---|---|---|---|---|
+| 2 | 2, 2.35 | 0, 0.37 | 2, 1.64 | 3, 3.16 | 3, 2.89 |
+| 3 | 3, 3.53 | 2, 1.65 | 3, 2.99 | 4, 4.42 | 5, 5.20 |
+| 4 | 5, 4.71 | 3, 3.27 | 4, 4.40 | 6, 5.72 | 7, 6.83 |
+| 5 | 6, 5.88 | 5, 4.84 | 6, 5.81 | 7, 7.02 | 8, 8.02 |
+| 6 | 7, 7.06 | 6, 6.29 | 7, 7.16 | 8, 8.22 | 9, 9.01 |
+| 7 | 8, 8.24 | 8, 7.78 | 9, 8.48 | 9, 9.36 | 10, 9.99 |
+| 8 | 9, 9.41 | 9, 9.19 | 10, 9.72 | 10, 10.38 | 11, 10.82 |
+| 9 | 11, 10.59 | 11, 10.52 | 11, 10.86 | 11, 11.24 | 12, 11.45 |
+| 10 | 12, 11.76 | 12, 11.77 | 12, 11.84 | 12, 11.90 | 12, 11.91 |
+
+(Means are within +/-0.03.) Over by one holds about 1.2 more trumps than a random deal from 3 to 6 cards (4.42 against
+3.53 at 3 cards: a quarter more), over by two about 2; the gap closes in long rounds because nearly every trump is
+dealt anyway. Under by two holds 1 to 2 fewer in short rounds. From 7 cards up even "under by one" holds slightly MORE
+trumps than a random deal, because most tables there are under by two or more (40 to 60% of deals). The top trumps
+follow the same pattern (ace, king, queen in play at 4 cards: 0.55 under by two, 1.51 over by one, 1.99 over by two).
+Limits: bids are draws from the bidding network, not the game's slower bid simulation and not people; the 1-card round
+is left out (the network does not cover it); five players only.
