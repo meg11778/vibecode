@@ -368,3 +368,11 @@ trumps than a random deal, because most tables there are under by two or more (4
 follow the same pattern (ace, king, queen in play at 4 cards: 0.55 under by two, 1.51 over by one, 1.99 over by two).
 Limits: bids are draws from the bidding network, not the game's slower bid simulation and not people; the 1-card round
 is left out (the network does not cover it); five players only.
+
+How often these bots' bidding lands over or under (same test, 400,000 more deals a size, `overunder_5p.txt`), five
+players: under / over by one / over by two or more: 2 cards 47 / 41 / 12%; 3 cards 56 / 41 / 3%; 5 cards 71 / 26 / 2%;
+7 cards 80 / 18 / 2%; 10 cards 90 / 9 / 1%. Under by two or more: 5% (2 cards), 8% (3), 16% (4), 25% (5), 32% (6),
+40% (7), 48% (8), 53% (9), 60% (10). Average total bid minus tricks: +0.14 at 2 cards, -0.43 at 4, -0.94 at 6, -1.49 at
+8, -1.87 at 10. Zero bids per deal: 3.1 at 2 cards, falling to about 1.9 from 6 cards up; a deal with no zero bidder is
+3 to 4% from 5 cards up. Matt's hunch: people do not bid zero enough in big rounds, since his table is rarely under by
+two. These are bot bids; whether so much under-bidding is right against people is not tested.
