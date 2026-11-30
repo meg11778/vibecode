@@ -1166,3 +1166,14 @@ tricks (the answer key cannot reach them).
      lead makes the bid only 35 to 37% whoever plays on. So the earlier note that "simply leading the ace makes 58%"
      and the network "plays this hand badly at 36%" is NOT reproduced: 36% is about what the hand is worth with a bid
      of one. That item is taken off the list of bot weaknesses. (Axiom 4 itself stands: the hand is a zero.)
+
+## 30 November 2026 (evening): the hook test, packaged (`oh-hell-source/hook-test/`, `ohhell-hook.zip`)
+
+The outside review's test 6, for the open puzzle of the dealer's fall in big 5- and 6-player rounds under the new
+bidding. `hook.js`: each deal is bid by the game's simulation with the old picture (formula) and the new (network);
+after the seats ahead, the dealer's bid is found with the hook and with the forbidden bid allowed (one line of
+`simulateBid` patched in the test), and both are played out on the real deal by the plain network. Reported for each
+picture: dealer's money as played and if free, the gap (price of the hook), how often the hook takes the wanted bid
+and what that costs, bids ahead of the dealer, overbid share; and new minus old on the same deals. Limits: the seats
+ahead bid as in the real game, so this prices the hook at those auctions, not a game without a hook; card play is
+the plain network. Not run yet.
