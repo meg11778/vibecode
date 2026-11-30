@@ -1113,3 +1113,17 @@ Limits: after the break the continuation is the bots' play, not the people's; co
 report's usual noise, so only verdict changes are flagged; the same limits as the report on what "they knew".
 Test `browser-tests/t36.js` (10 checks). `t33.js` failed once in the full run and passed alone (a timing flake in the
 test's clicking, seen before).
+
+## 30 November 2026: second money test (laptop, 10,140 deals): the 12-card fix holds; today's reads +$0.07 a deal over 26 Nov
+
+`read-money-test/results2-laptop-2026-11-30.jsonl` (one reading seat, plain-network opponents, simulation bidders,
+about 1,450 deals a size). A = game of 29 Nov (seat read standing aside), B = no seat read, C = neither (26 Nov),
+D = game of 28 Nov (seat read everywhere).
+- A minus C: all sizes +$0.074 +/-0.047. 4p11 +0.164 +/-0.118, 4p9 +0.162 +/-0.202, 5p8 +0.144 +/-0.147, 5p10 +0.037
+  +/-0.075, 6p8 +0.021 +/-0.058, 4p12 -0.003 +/-0.064, 4p6 -0.010 +/-0.129. Not behind anywhere.
+- A minus B (the seat read where it is used): +$0.048 +/-0.043. B minus C (exact late reads): +$0.026 +/-0.022.
+- D (28 Nov) is confirmed bad in big rounds: A minus D +0.470 +/-0.251 at 4p12, +0.497 +/-0.245 at 5p10, +0.314
+  +/-0.249 at 4p11; level elsewhere (6p8 -0.048 +/-0.201, so the hint at 8 hours that D was better there is gone).
+- Time a choice in this harness: A 2.14 s, B 2.42 s, C 2.72 s.
+Settings stay as published. The two runs disagree on 4p6 (first run +0.115 +/-0.091, this one -0.010 +/-0.129): taken
+together about +$0.07, not clearly different from zero. Next: `v3/` (the walking read in big rounds).
