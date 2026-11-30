@@ -1011,7 +1011,7 @@ function playOut(A, st, hands, first, useNet, me){
         led, winCard, winner, playedInTrick, trick, hist:[{seat,card}] } */
 /* strict:true since 21 Nov 2026: the bots read only from imagined layouts that fit the bids (no fill-up with layouts that ignore them).
    One reading seat against the plain network, 4,320 deals on Matt Glassman's laptop: +$0.115 +/-0.092 a deal over fill-up, about 1.2 times the time. */
-const READ={ K:30, MF:12, beta:2, eps:0.02, bid:"net", sig:1, noPlay:false, strict:true, tries:30, tieNet:true, budget:2880, kMax:300, prec:1, deal:"fair", rounds:4, z:2, touch:true, anyTouch:true, exact:16000, seat:true, seatDraw:6, seatKeep:1, seatFull:0.7, seatMix:0.9, chain:false, chainSteps:10, chainN:3, chainWarm:0.3 };   // sig: width of the bid fit as a multiple of the bid model's own (below 1 is a tighter fit); noPlay: ignore the cards played (tests only)
+const READ={ K:30, MF:12, beta:2, eps:0.02, bid:"net", sig:1, noPlay:false, strict:true, tries:30, tieNet:true, budget:2880, kMax:300, prec:1, deal:"fair", rounds:4, z:2, touch:true, anyTouch:true, exact:16000, seat:true, seatDraw:6, seatKeep:1, seatFull:0.7, seatMix:0.9, chain:true, chainSteps:10, chainN:3, chainWarm:0.3 };   // sig: width of the bid fit as a multiple of the bid model's own (below 1 is a tighter fit); noPlay: ignore the cards played (tests only)
 function readBidLik(mu,n,banned,obs){ const sig=sigLik(n,PROFILE_DEFAULT)*READ.sig; let p=0;
   for(const bd of bands(n,banned)){ if(bd.bid!==obs) continue; p += Phi(bd.hi>=n ? Infinity : (bd.hi-mu)/sig) - Phi(bd.lo<=0 ? -Infinity : (bd.lo-mu)/sig); }
   return Math.max(p,1e-12); }   // bid "exact": keep only layouts on which the bid formula makes exactly each bid (for tests against formula bidders)
@@ -1178,8 +1178,9 @@ function readSeats(S, rand, M, K){
   if(seenLay.size<READ.seatMix*K) return null;          // the seats got stuck after all: too many copies, use the old read
   return { picks, cands:picks, ess:seenLay.size, fit:true, fitted:K, seats:true };
 }
-/* Big rounds, early tricks: layouts by walking (29 Nov 2026, Matt Glassman's project). NOT IN USE until a money run
-   says so (READ.chain is false).
+/* Big rounds, early tricks: layouts by walking (29 Nov 2026, Matt Glassman's project). In use since 30 Nov 2026
+   (READ.chain): on Matt's laptop, 7,380 deals, it earned $0.176 +/-0.089 a deal over the old read in these positions
+   (4p13 +0.42, 5p10 +0.36, 4p12 +0.23, 6p8 +0.18, 5p8 +0.11, 4p10 -0.05, none clearly negative) and took less time.
    Where the other hands take nearly every unseen card the seat-by-seat read cannot be used. This one keeps a whole
    layout and changes it a little at a time: two cards held by different seats (or one seat and the undealt pile)
    change places, sometimes three cards go round a ring, and the change is kept with a chance equal to how much better

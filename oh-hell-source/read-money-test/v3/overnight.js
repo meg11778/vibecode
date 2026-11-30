@@ -16,7 +16,7 @@
 const { spawn } = require('child_process'), fs = require('fs'), path = require('path'), os = require('os');
 const HOURS = +(process.argv[2] || 8), BATCH = +(process.argv[3] || 30), WORKERS = +(process.argv[4] || process.env.WORKERS || Math.max(1, os.cpus().length - 1));
 const RES = path.join(__dirname, 'results.jsonl'), LOG = path.join(__dirname, 'log.txt'), end = Date.now() + HOURS * 3600e3;
-const cells = [[4, 12], [4, 10], [5, 10], [6, 8], [4, 12], [5, 8], [4, 7], [4, 13]];
+const cells = [[4, 12], [4, 10], [5, 10], [6, 8], [4, 11], [5, 8], [4, 7], [4, 13]];   // 30 Nov: [4, 12] was listed twice, repeating the same deals
 const MODES = '[{},{"chain":true},{"chain":true,"seat":false},{"seat":false,"exact":0}]';
 const done = {}; if (fs.existsSync(RES)) for (const l of fs.readFileSync(RES, 'utf8').split('\n')) { if (!l.trim()) continue; try { const r = JSON.parse(l), k = r.P + ':' + r.n; (done[k] = done[k] || []).push(r.seed); } catch (e) {} }
 const log = m => { const line = new Date().toLocaleString() + '  ' + m; console.log(line); fs.appendFileSync(LOG, line + '\n'); };

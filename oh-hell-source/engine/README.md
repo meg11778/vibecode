@@ -1127,3 +1127,22 @@ D = game of 28 Nov (seat read everywhere).
 - Time a choice in this harness: A 2.14 s, B 2.42 s, C 2.72 s.
 Settings stay as published. The two runs disagree on 4p6 (first run +0.115 +/-0.091, this one -0.010 +/-0.129): taken
 together about +$0.07, not clearly different from zero. Next: `v3/` (the walking read in big rounds).
+
+## 30 November 2026: third money test (laptop, 7,380 deals): the walking read earns $0.18 a deal. SWITCHED ON AND PUBLISHED
+
+`read-money-test/v3/results3-laptop-2026-11-30.jsonl` (34 repeated batches dropped: the package listed 4p12 twice
+with the same seeds). One reading seat, plain-network opponents, simulation bidders, about 1,050 deals a size.
+A = game of 29 Nov, B = A + walking read where the seat read stands aside, C = walking read with no seat read,
+D = game of 26 Nov.
+- B minus A: all sizes +$0.176 +/-0.089 (first half of the batches +0.223 +/-0.128, second half +0.129 +/-0.124).
+  4p13 +0.417 +/-0.299, 5p10 +0.361 +/-0.266, 4p12 +0.228 +/-0.279, 6p8 +0.182 +/-0.221, 5p8 +0.110 +/-0.212,
+  4p10 -0.051 +/-0.254, 4p7 0 (not used there). No size clearly negative; no single size clear of zero except 4p13
+  and 5p10.
+- C minus B: +$0.008 +/-0.047, so the walking read is no better than the seat read where both can be used; the seat
+  read stays for mid-hand.
+- B minus D (everything since 26 Nov): +$0.254 +/-0.096 a deal on these mostly big rounds.
+- Seconds a choice in this harness: A 2.30, B 1.81, C 1.76, D 2.72.
+`READ.chain` is now true. Order in `readLayouts`: exact (few possible hands) -> seat by seat (other hands need at
+most 70% of the unseen cards) -> walking -> old read (3 players, 1-card rounds, or when a read cannot find layouts).
+Not measured: reading bots against reading bots; 3 players; time on a phone; the report's accuracy in big-round early
+tricks (the answer key cannot reach them).
