@@ -1146,3 +1146,23 @@ D = game of 26 Nov.
 most 70% of the unseen cards) -> walking -> old read (3 players, 1-card rounds, or when a read cannot find layouts).
 Not measured: reading bots against reading bots; 3 players; time on a phone; the report's accuracy in big-round early
 tricks (the answer key cannot reach them).
+
+## 30 November 2026 (later): two loose ends closed
+
+1. THE REPORT'S MARGIN IS NOT TOO SMALL. On Matt's 5p3 zero-lead hand the page's margin averaged $0.11 while repeat
+   reports spread by $0.24. Cause: when the card played comes out on top, cost and margin are both 0, and those
+   reports were in the average. Over the 14 of 30 reports where it did not come out on top the margin averaged $0.23.
+   Nothing to fix.
+2. DOES AN OPENING'S VALUE DEPEND ON WHO PLAYS ON? (the outside review's test 5; `train-money-3/continuation.js`,
+   `results/continuation-2026-11-30.txt`; 4,000 deals a hand, every lead forced on the same deals, the leader's later
+   cards and the opponents each played by the installed network or by the careful-teacher network of 26 Nov.)
+   - Overbid 10-card hand, bid 3: a trump lead beats the A♥ in all four combinations: +$0.66 +/-0.19 (both
+     installed), +0.53 +/-0.19 (leader careful-teacher), +0.87 +/-0.20 (opponents careful-teacher), +0.81 +/-0.19
+     (both). Order of the four leads is the same every time: trump, then J♦, A♥, A♣ (J♦ and A♥ swap within the noise).
+     So the advice does not depend on the follow-up. The careful-teacher network also plays the REST of this hand
+     better than the installed one after every lead (+$0.16 +/-0.13 after the trump, +0.29 +/-0.16 after the A♥,
+     +0.56 +/-0.16 after the A♣): its gain on this hand was part lead, part later play.
+   - A-4-3-2 as the whole hand, bid 1: the ace beats the deuce by $2.13 to $2.32 in every combination, and the ace
+     lead makes the bid only 35 to 37% whoever plays on. So the earlier note that "simply leading the ace makes 58%"
+     and the network "plays this hand badly at 36%" is NOT reproduced: 36% is about what the hand is worth with a bid
+     of one. That item is taken off the list of bot weaknesses. (Axiom 4 itself stands: the hand is a zero.)
