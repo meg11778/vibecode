@@ -397,3 +397,16 @@ the most money; "safer" means another bid it looked at was made more often. Tabl
 - Limits: make rates come from 400 sampled deals (+/-5 points each), so "safer by 5" includes some noise and picking
   the highest overstates it; 120 to 390 bids a size; only bids within two of the bot's first guess are compared; bots,
   not people. Three and four players not run.
+
+## 11. How often more than one player busts, by over and under (30 Nov 2026)
+
+`11-multiple-busts/busts.js`: 150,000 random deals a size, five players (3 to 10 cards) and six (3 to 8); bids drawn
+from the bidding network, plain network plays every seat; count the seats that miss. Full tables in `summary.txt`.
+- Two or more busts, five players: under by one 25% (3 cards) rising to about 40% (8 to 10 cards); over by one 27% to
+  38%; under by two 55% to 62%; under by three or more 75% to 82%; over by two or more 74% to 86%. Six players are 2 to
+  5 points higher. Over all deals: 30% at 3 cards, 44% at 5, 52% at 7, 59% at 10 (five players).
+- Three or more busts: about 18% under by one, 25% over by one (overbid tables break more seats at once), 3% to 18%
+  under by two, 20% to 32% further out.
+- Average busts a deal: 1.4 to 1.6 when one off, about 1.8 under by two, about 2.0 to 2.2 beyond. Under-bid busts are
+  seats going over (73 to 100%); over-bid busts are seats falling short (76 to 93%).
+- Limits: bids are draws from the bidding network (more spread than the game's own bidder); plain network play; bots.

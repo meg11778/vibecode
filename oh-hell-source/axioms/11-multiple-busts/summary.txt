@@ -1,0 +1,85 @@
+
+TWO OR MORE BUSTS (share of deals)
+table                    under 3+    under 2    under 1     over 1    over 2+  all deals
+5 players, 3 cards            75%        55%        25%        27%        77%        30%
+5 players, 4 cards            79%        60%        33%        32%        86%        39%
+5 players, 5 cards            80%        61%        36%        34%        85%        44%
+5 players, 6 cards            82%        61%        38%        36%        82%        48%
+5 players, 7 cards            82%        62%        38%        36%        81%        52%
+5 players, 8 cards            82%        62%        40%        37%        77%        55%
+5 players, 9 cards            82%        62%        41%        38%        76%        57%
+5 players, 10 cards           81%        60%        39%        37%        74%        59%
+6 players, 3 cards            82%        61%        25%        31%        77%        32%
+6 players, 4 cards            84%        65%        34%        35%        88%        41%
+6 players, 5 cards            85%        66%        38%        38%        87%        47%
+6 players, 6 cards            86%        67%        40%        39%        84%        52%
+6 players, 7 cards            87%        66%        41%        38%        80%        56%
+6 players, 8 cards            85%        66%        40%        38%        80%        59%
+
+THREE OR MORE BUSTS (share of deals)
+table                    under 3+    under 2    under 1     over 1    over 2+  all deals
+5 players, 3 cards            22%         3%        11%        25%        20%        17%
+5 players, 4 cards            24%         9%        14%        27%        20%        18%
+5 players, 5 cards            25%        12%        16%        27%        20%        19%
+5 players, 6 cards            28%        14%        18%        27%        20%        20%
+5 players, 7 cards            31%        15%        18%        25%        21%        21%
+5 players, 8 cards            32%        16%        18%        25%        20%        22%
+5 players, 9 cards            32%        17%        18%        24%        22%        23%
+5 players, 10 cards           32%        18%        18%        23%        23%        23%
+6 players, 3 cards            33%         4%        12%        29%        23%        20%
+6 players, 4 cards            31%        10%        17%        32%        20%        22%
+6 players, 5 cards            32%        13%        20%        33%        21%        23%
+6 players, 6 cards            35%        16%        21%        32%        21%        24%
+6 players, 7 cards            38%        18%        21%        28%        21%        25%
+6 players, 8 cards            36%        19%        20%        27%        23%        25%
+
+AVERAGE NUMBER OF BUSTS
+table                    under 3+    under 2    under 1     over 1    over 2+  all deals
+5 players, 3 cards           1.98       1.59       1.37       1.53       2.00       1.47
+5 players, 4 cards           2.04       1.70       1.48       1.61       2.11       1.58
+5 players, 5 cards           2.07       1.76       1.53       1.62       2.11       1.64
+5 players, 6 cards           2.12       1.77       1.57       1.65       2.07       1.70
+5 players, 7 cards           2.18       1.80       1.58       1.64       2.07       1.75
+5 players, 8 cards           2.19       1.81       1.60       1.63       2.01       1.80
+5 players, 9 cards           2.20       1.82       1.61       1.64       2.03       1.83
+5 players, 10 cards          2.18       1.81       1.59       1.62       2.01       1.85
+6 players, 3 cards           2.15       1.67       1.37       1.61       2.05       1.53
+6 players, 4 cards           2.17       1.76       1.52       1.69       2.16       1.64
+6 players, 5 cards           2.21       1.83       1.59       1.74       2.16       1.73
+6 players, 6 cards           2.26       1.87       1.63       1.73       2.13       1.79
+6 players, 7 cards           2.31       1.88       1.64       1.69       2.07       1.85
+6 players, 8 cards           2.29       1.89       1.62       1.68       2.09       1.89
+
+SHARE OF DEALS IN EACH SITUATION
+table                    under 3+    under 2    under 1     over 1    over 2+  all deals
+5 players, 3 cards             1%         8%        48%        41%         3%       100%
+5 players, 4 cards             2%        13%        48%        33%         3%       100%
+5 players, 5 cards             7%        18%        47%        26%         2%       100%
+5 players, 6 cards            11%        21%        44%        22%         2%       100%
+5 players, 7 cards            17%        23%        40%        18%         2%       100%
+5 players, 8 cards            23%        24%        36%        15%         2%       100%
+5 players, 9 cards            27%        25%        33%        13%         2%       100%
+5 players, 10 cards           32%        28%        30%         9%         1%       100%
+6 players, 3 cards             0%         7%        44%        45%         4%       100%
+6 players, 4 cards             2%        13%        47%        35%         3%       100%
+6 players, 5 cards             7%        19%        46%        27%         2%       100%
+6 players, 6 cards            11%        22%        44%        20%         2%       100%
+6 players, 7 cards            19%        26%        39%        14%         1%       100%
+6 players, 8 cards            26%        29%        34%        10%         1%       100%
+
+OF THE BUSTS, SHARE THAT WENT OVER THEIR BID
+table                    under 3+    under 2    under 1     over 1    over 2+  all deals
+5 players, 3 cards           100%        96%        81%        18%         8%        53%
+5 players, 4 cards            98%        91%        77%        20%         7%        58%
+5 players, 5 cards            96%        89%        75%        21%         7%        64%
+5 players, 6 cards            95%        88%        74%        22%         8%        67%
+5 players, 7 cards            95%        87%        74%        23%        10%        72%
+5 players, 8 cards            94%        86%        73%        23%        11%        74%
+5 players, 9 cards            93%        84%        73%        24%        13%        76%
+5 players, 10 cards           91%        84%        73%        24%        18%        78%
+6 players, 3 cards           100%        96%        82%        19%        10%        50%
+6 players, 4 cards            99%        91%        77%        21%         7%        57%
+6 players, 5 cards            97%        89%        75%        23%         8%        64%
+6 players, 6 cards            96%        88%        74%        23%         9%        69%
+6 players, 7 cards            95%        87%        73%        23%        10%        75%
+6 players, 8 cards            93%        85%        73%        24%        12%        79%
