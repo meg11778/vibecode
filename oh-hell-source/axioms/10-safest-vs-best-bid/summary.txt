@@ -1,0 +1,19 @@
+"Safer bid" = another bid the simulation looked at that was made more often than the bid it chose (the most money).
+                     decisions  safer    safer by   safer by   when safer by 5+:  costs    by 10+:   costs under  safer bid  safer is  chosen bid  dealer:
+                                bid      5+ points  10+ points  make rate         per deal  costs      $0.50        is lower   zero      makes       5+ safer
+5 players, 3 cards      394     7%        4% ±2       2%        50% -> 61%     $0.34      $0.18        76%       100%     100%       72%        2%
+5 players, 4 cards      322     7%        3% ±2       0%        57% -> 64%     $0.23                   89%       100%      78%       70%        2%
+5 players, 5 cards      275     4%        1% ±1       0%        69% -> 74%     $0.04                  100%       100%      33%       69%        2%   (1 fell back)
+5 players, 6 cards      228     5%        0% ±1       0%        28% -> 33%     $0.11                  100%       100%       0%       69%        0%   (2 fell back)
+5 players, 7 cards      199    16%        6% ±3       1%        58% -> 66%     $0.21      $0.01        91%         9%       0%       66%       14%   (2 fell back)
+5 players, 8 cards      169    14%        7% ±4       1%        58% -> 66%     $0.44      $0.17        55%         9%       0%       66%        6%   (3 fell back)
+5 players, 9 cards      150    27%       11% ±5       3%        62% -> 70%     $0.74      $0.34        35%        24%       0%       68%        0%   (3 fell back)
+5 players, 10 cards     130    26%       13% ±6      10%        60% -> 74%     $0.65      $0.59        47%        24%       0%       67%       19%   (3 fell back)
+6 players, 3 cards      301     4%        3% ±2       1%        51% -> 59%     $0.37      $0.22        56%       100%     100%       76%        3%   (5 fell back)
+6 players, 4 cards      255     6%        3% ±2       0%        58% -> 65%     $0.15      $0.06       100%       100%     100%       72%        3%   (1 fell back)
+6 players, 5 cards      197     5%        1% ±1       0%        60% -> 65%     $0.33                  100%       100%       0%       71%        0%   (6 fell back)
+6 players, 6 cards      171     7%        0% ±0       0%                                                -          -        -        72%        0%   (5 fell back)
+6 players, 7 cards      147    12%        5% ±4       1%        62% -> 69%     $0.12      $0.03        88%        38%       0%       73%        8%   (7 fell back)
+6 players, 8 cards      122    11%        6% ±4       1%        62% -> 69%     $0.36      $0.43        71%        29%       0%       73%        6%   (8 fell back)
+5 players, all sizes   1867    11%        5% ±1       2%        58% -> 67%     $0.45      $0.38        64%        47%      29%       69%        4%   (14 fell back)
+6 players, all sizes   1193     7%        3% ±1       1%        58% -> 65%     $0.26      $0.17        79%        70%      52%       73%        3%   (32 fell back)

@@ -1,0 +1,13 @@
+/* node safest_sum.js s_5x3.jsonl ...   one row per table size, then totals by players */
+const fs = require('fs'), rows = {}; for (const f of process.argv.slice(2)) for (const l of fs.readFileSync(f, 'utf8').trim().split('\n')) { try { const r = JSON.parse(l); (rows[r.P + ',' + r.n] = rows[r.P + ',' + r.n] || []).push(r); } catch (e) {} }
+const pc = (x, k) => k ? (100 * x / k).toFixed(0).padStart(3) + '%' : '  - ', pm = (x, k) => { if (!k) return ''; const p = x / k; return ' ±' + (200 * Math.sqrt(p * (1 - p) / k)).toFixed(0); }, f2 = x => '$' + x.toFixed(2);
+const line = (label, L) => { const D = L.filter(r => r.table && r.table.length > 1), fb = L.length - D.length; let any = 0, s5 = 0, s10 = 0, mk0 = 0, mk1 = 0, cost = 0, lower = 0, zero = 0, cheap = 0, mkAll = 0, c10 = 0, cost10 = 0, dl = 0, dl5 = 0;
+  for (const r of D) { const ch = r.table.find(t => t.bid === r.bid), sf = r.table.reduce((x, y) => y.makes > x.makes ? y : x), gap = sf.makes - ch.makes; mkAll += ch.makes; if (r.dealer) dl++;
+    if (gap >= 1) any++; if (gap >= 5) { s5++; mk0 += ch.makes; mk1 += sf.makes; cost += ch.edge - sf.edge; if (sf.bid < ch.bid) lower++; if (sf.bid === 0) zero++; if (ch.edge - sf.edge < 0.5) cheap++; if (r.dealer) dl5++; } if (gap >= 10) { s10++; cost10 += ch.edge - sf.edge; } }
+  console.log(label.padEnd(22) + String(D.length).padStart(5) + '   ' + pc(any, D.length) + '      ' + (pc(s5, D.length) + pm(s5, D.length)).padEnd(10) + pc(s10, D.length).padStart(6) + '        ' + (s5 ? (mk0 / s5).toFixed(0) + '% -> ' + (mk1 / s5).toFixed(0) + '%' : '').padEnd(13) + (s5 ? f2(cost / s5) : '').padStart(7) + (s10 ? f2(cost10 / s10) : '').padStart(11) + pc(cheap, s5).padStart(11) + pc(lower, s5).padStart(11) + pc(zero, s5).padStart(9) + ((mkAll / D.length).toFixed(0) + '%').padStart(10) + (pc(dl5, dl)).padStart(10) + (fb ? '   (' + fb + ' fell back)' : '')); };
+console.log('"Safer bid" = another bid the simulation looked at that was made more often than the bid it chose (the most money).');
+console.log('                     decisions  safer    safer by   safer by   when safer by 5+:  costs    by 10+:   costs under  safer bid  safer is  chosen bid  dealer:');
+console.log('                                bid      5+ points  10+ points  make rate         per deal  costs      $0.50        is lower   zero      makes       5+ safer');
+const keys = Object.keys(rows).sort((a, b) => a.split(',')[0] - b.split(',')[0] || a.split(',')[1] - b.split(',')[1]);
+for (const k of keys) { const [P, n] = k.split(','); line(P + ' players, ' + n + ' cards', rows[k]); }
+for (const P of [...new Set(keys.map(k => k.split(',')[0]))]) line(P + ' players, all sizes', keys.filter(k => k.startsWith(P + ',')).flatMap(k => rows[k]));

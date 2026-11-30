@@ -376,3 +376,24 @@ players: under / over by one / over by two or more: 2 cards 47 / 41 / 12%; 3 car
 8, -1.87 at 10. Zero bids per deal: 3.1 at 2 cards, falling to about 1.9 from 6 cards up; a deal with no zero bidder is
 3 to 4% from 5 cards up. Matt's hunch: people do not bid zero enough in big rounds, since his table is rarely under by
 two. These are bot bids; whether so much under-bidding is right against people is not tested.
+
+## 10. Safest bid against most profitable bid (30 Nov 2026; for Bust Out)
+
+Matt: how often does the bid that makes the most money differ from the bid most likely to be made? In Bust Out a bust
+also costs the next hand, so the safer bid can be right. Test (`10-safest-vs-best-bid/safest.js`): the game's own bid
+simulation (400 sampled deals a bid; the game uses 150) on random bidding spots, random seat, seats ahead bidding as
+the bots do; 1,867 bids at five players (3 to 10 cards) and 1,193 at six (3 to 8). The bot always takes the bid with
+the most money; "safer" means another bid it looked at was made more often. Table: `summary.txt`.
+
+- Rare overall: a bid safer by 5 points or more exists for 5% +/-1 of bids at five players and 3% +/-1 at six; safer by
+  10 or more for 2% and 1%. The chosen bid is made 69% (five players) and 73% (six) of the time.
+- More common in big rounds: five players 6% (7 cards), 7% (8), 11% (9), 13% +/-6 (10 cards; 10% by 10 points or
+  more); six players 5 to 6% at 7 and 8 cards. At 5 and 6 cards almost never (0 to 1%).
+- The direction flips with the round. At 3 to 6 cards the safer bid is always LOWER and usually zero (the bot bids one
+  for the money where zero would be made more often). From 7 cards up the safer bid is usually HIGHER (three times in
+  four): the bot takes the lower bid for the money.
+- Price of safety where a bid is safer by 5+: about 8 points of make rate (58% to 67%) for $0.45 a deal at five
+  players and $0.26 at six; under $0.50 in 64% and 79% of cases.
+- Limits: make rates come from 400 sampled deals (+/-5 points each), so "safer by 5" includes some noise and picking
+  the highest overstates it; 120 to 390 bids a size; only bids within two of the bot's first guess are compared; bots,
+  not people. Three and four players not run.
