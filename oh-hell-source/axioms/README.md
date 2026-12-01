@@ -410,3 +410,30 @@ from the bidding network, plain network plays every seat; count the seats that m
 - Average busts a deal: 1.4 to 1.6 when one off, about 1.8 under by two, about 2.0 to 2.2 beyond. Under-bid busts are
   seats going over (73 to 100%); over-bid busts are seats falling short (76 to 93%).
 - Limits: bids are draws from the bidding network (more spread than the game's own bidder); plain network play; bots.
+
+## 12. The extra trick in underbid hands: the danger spot, and how the trick gets taken (1 Dec 2026)
+
+Matt's theory: the most dangerous spot is to have all your tricks and be on lead when the hand is underbid and nobody
+has taken an extra trick yet, because the others have every reason to duck your lead. `12-extra-trick/extra.js`: five
+players, 200,000 deals each at 5, 7 and 10 cards, underbid deals only, bids drawn from the bidding network, plain
+network play, every trick tracked and judged from the cards as they lay. Full tables in `summary.txt`.
+
+A. THE SPOT (7 cards; a seat that has exactly made, spare tricks out, nobody over yet). Takes the coming trick, on lead
+against not on lead: 13% / 6% with 5 left, 15% / 7% with 4, 21% / 9% with 3, 33% / 11% with 2, 65% / 9% with 1.
+Finishes over: 37% / 26% with 5 left, 39% / 21% with 3, 45% / 16% with 2. Once someone else is already over the same
+seat on lead is a little safer (takes it 19% against 21% with 3 left, 30% against 33% with 2; at 10 cards 15% against
+20% and 26% against 34%). So the theory holds: on lead, made, nobody over yet is the worst place to be.
+B. THE DUCKING IS REAL. A lead that somebody could beat is left to win 7 to 17% of the time when the leader has made
+and nobody is over yet, against 5 to 7% once someone is over: the others duck about twice as often while a bust is
+still on offer.
+C. NO WAY OUT (made seat on lead, nobody over yet, no card anyone can beat): never with 4 or more tricks left, 1 to 2%
+with 3 left, 11 to 15% with 2 left, 65 to 70% on the last trick.
+D. HOW THE FIRST EXTRA TRICK IS TAKEN (5 / 7 / 10 cards): following, with no card that loses to a side-suit lead 34 /
+36 / 38%; following, had a losing card but took it 17 / 19 / 20%; on lead, a beatable lead ducked by everyone 15 / 17 /
+18%; on lead with no exit 13 / 9 / 6% (under by one: 17 / 15 / 14%); on lead, led a winner though it had an exit 13 /
+10 / 5%; following, forced to win a TRUMP lead 8 / 9 / 13%. So about two times in three the extra trick is eaten on
+somebody else's lead, and one time in three the taker is on lead. On the last trick it is the leader 65 to 70%.
+Not explained: the seats that take the trick when they need not have (led a winner, or won when they could duck):
+deliberate (taking it now beats being stuck later) or bot error, not separated.
+Limits: plain network, not the card-reading bots; "beatable" and "forced" use the true cards, which players cannot
+see; bids are draws from the bidding network; five players only.

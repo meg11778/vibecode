@@ -1,0 +1,123 @@
+
+================ 5 players, 5 cards: 142925 underbid deals of 200000 ================
+
+A. A seat that has exactly made its bid, at the start of a trick, spare tricks still out
+   tricks left |  NOBODY OVER YET, ON LEAD: count  takes it  ends over | not on lead: takes it  ends over ||  SOMEONE ALREADY OVER, on lead: takes it  ends over | not on lead: takes it  ends over
+   5           |                          73404      8.4%      27.9% |                  5.6%      24.8% ||                                     -          -  |                    -          - 
+   4           |                          80168     14.2%      36.3% |                  6.6%      21.5% ||                                     -          -  |                  4.2%      18.5%
+   3           |                          65418     20.1%      37.5% |                  9.0%      19.7% ||                                  18.8%      34.0% |                  5.8%      17.1%
+   2           |                          45342     34.0%      43.6% |                 11.0%      15.9% ||                                  31.1%      41.3% |                  8.6%      15.2%
+   1           |                          19491     65.8%      65.8% |                  8.5%       8.5% ||                                  62.7%      62.7% |                 10.0%      10.0%
+
+B. The made seat on lead, nobody over yet: can it get out?
+   tricks left |  no exit at all | led a beatable card | ... and everyone ducked it | led a winner though it had an exit
+   5           |           0.0%  |             97.5%   |           6.1% of those    |              2.5%
+   4           |           0.1%  |             93.6%   |           8.3% of those    |              6.4%
+   3           |           1.0%  |             88.9%   |          10.1% of those    |             10.1%
+   2           |          10.8%  |             77.7%   |          15.1% of those    |             11.5%
+   1           |          65.8%  |             34.2%   |           0.0% of those    |              0.0%
+
+C. Does a beatable lead get ducked more when the leader has made? (share of beatable leads that the leader ends up winning)
+   tricks left | made, nobody over yet | made, someone already over | still needs tricks | already over
+   5           |                6.1%  |                        -   |              18.0%  |           - 
+   4           |                8.3%  |                        -   |              20.4%  |        14.0%
+   3           |               10.1%  |                      5.7%  |              22.0%  |        17.9%
+   2           |               15.1%  |                      6.4%  |              19.8%  |        16.5%
+   1           |                0.0%  |                      0.0%  |               0.0%  |         0.0%
+
+D. How the FIRST extra trick of the deal is taken
+                                                          all  under by 1 under by 2+      5 left      4 left      3 left      2 left      1 left
+   on lead, no exit (knuckled)                          12.9%       17.1%        4.8%        0.0%        0.2%        1.7%       13.7%       65.8%
+   on lead, beatable lead ducked by everyone            15.2%       14.9%       15.9%       20.5%       20.7%       16.2%       14.9%        0.0%
+   on lead, led a winner though it had an exit          13.1%       12.3%       14.8%        8.7%       17.0%       18.1%       14.6%        0.0%
+   followed, forced to win a TRUMP lead                  7.5%        7.0%        8.3%       13.6%       12.7%        7.7%        2.8%        1.0%
+   followed, forced to win a side-suit lead             34.4%       31.5%       40.0%       56.9%       36.3%       35.4%       27.9%       17.2%
+   followed, could have ducked but took it              16.9%       17.2%       16.2%        0.3%       13.1%       20.9%       26.2%       16.1%
+   ON LEAD, total                                       41.3%       44.3%       35.5%       29.1%       37.9%       36.1%       43.2%       65.8%
+   when it happens (share of deals)                                                         14.9%       21.0%       25.5%       25.0%       13.6%
+
+================ 5 players, 7 cards: 160392 underbid deals of 200000 ================
+
+A. A seat that has exactly made its bid, at the start of a trick, spare tricks still out
+   tricks left |  NOBODY OVER YET, ON LEAD: count  takes it  ends over | not on lead: takes it  ends over ||  SOMEONE ALREADY OVER, on lead: takes it  ends over | not on lead: takes it  ends over
+   7+          |                          72761      8.1%      32.0% |                  4.3%      30.6% ||                                     -          -  |                    -          - 
+   6           |                          53521     10.7%      36.9% |                  5.0%      27.9% ||                                     -          -  |                  5.3%      23.1%
+   5           |                          58684     12.6%      37.1% |                  6.0%      25.7% ||                                  11.4%      30.2% |                  4.7%      21.2%
+   4           |                          55669     14.5%      36.9% |                  7.2%      23.4% ||                                  13.9%      32.2% |                  4.9%      19.7%
+   3           |                          47841     20.5%      38.9% |                  9.2%      20.7% ||                                  18.8%      34.7% |                  6.4%      18.4%
+   2           |                          33476     33.3%      45.1% |                 11.1%      16.3% ||                                  30.2%      42.5% |                  8.8%      16.2%
+   1           |                          15086     64.8%      64.8% |                  8.8%       8.8% ||                                  62.5%      62.5% |                 10.6%      10.6%
+
+B. The made seat on lead, nobody over yet: can it get out?
+   tricks left |  no exit at all | led a beatable card | ... and everyone ducked it | led a winner though it had an exit
+   7+          |           0.0%  |             98.5%   |           6.7% of those    |              1.5%
+   6           |           0.0%  |             96.8%   |           7.8% of those    |              3.2%
+   5           |           0.0%  |             95.6%   |           8.6% of those    |              4.4%
+   4           |           0.1%  |             93.8%   |           8.8% of those    |              6.1%
+   3           |           1.6%  |             89.7%   |          11.3% of those    |              8.7%
+   2           |          12.5%  |             79.2%   |          15.8% of those    |              8.3%
+   1           |          64.8%  |             35.2%   |           0.0% of those    |              0.0%
+
+C. Does a beatable lead get ducked more when the leader has made? (share of beatable leads that the leader ends up winning)
+   tricks left | made, nobody over yet | made, someone already over | still needs tricks | already over
+   7+          |                6.7%  |                        -   |              17.8%  |           - 
+   6           |                7.8%  |                        -   |              19.7%  |         7.6%
+   5           |                8.6%  |                      5.8%  |              20.3%  |        13.6%
+   4           |                8.8%  |                      6.1%  |              21.3%  |        18.8%
+   3           |               11.3%  |                      6.1%  |              22.0%  |        19.5%
+   2           |               15.8%  |                      6.7%  |              17.6%  |        15.8%
+   1           |                0.0%  |                      0.0%  |               0.0%  |         0.0%
+
+D. How the FIRST extra trick of the deal is taken
+                                                          all  under by 1 under by 2+     7+ left      6 left      5 left      4 left      3 left      2 left      1 left
+   on lead, no exit (knuckled)                           9.2%       15.4%        3.1%        0.0%        0.0%        0.0%        0.3%        2.5%       15.3%       64.8%
+   on lead, beatable lead ducked by everyone            17.0%       16.2%       17.8%       28.2%       20.2%       20.0%       17.1%       16.3%       15.3%        0.0%
+   on lead, led a winner though it had an exit           9.8%        9.3%       10.3%        6.2%        8.5%       10.6%       12.6%       14.0%       10.2%        0.0%
+   followed, forced to win a TRUMP lead                  9.1%        7.5%       10.7%       15.1%       15.3%       13.9%       10.7%        6.0%        2.8%        1.4%
+   followed, forced to win a side-suit lead             36.0%       31.9%       40.1%       48.4%       45.0%       40.1%       38.7%       34.5%       27.2%       18.0%
+   followed, could have ducked but took it              18.8%       19.6%       17.9%        2.1%       11.1%       15.3%       20.6%       26.7%       29.3%       15.8%
+   ON LEAD, total                                       36.0%       40.9%       31.2%       34.4%       28.7%       30.6%       30.1%       32.9%       40.7%       64.8%
+   when it happens (share of deals)                                                         10.6%       12.5%       15.1%       16.7%       18.6%       17.1%        9.4%
+
+================ 5 players, 10 cards: 179108 underbid deals of 200000 ================
+
+A. A seat that has exactly made its bid, at the start of a trick, spare tricks still out
+   tricks left |  NOBODY OVER YET, ON LEAD: count  takes it  ends over | not on lead: takes it  ends over ||  SOMEONE ALREADY OVER, on lead: takes it  ends over | not on lead: takes it  ends over
+   7+          |                         161650     10.5%      39.7% |                  4.1%      36.3% ||                                   6.6%      25.2% |                  4.2%      25.6%
+   6           |                          41380     11.8%      36.8% |                  6.5%      30.4% ||                                   7.2%      23.6% |                  4.7%      23.2%
+   5           |                          40943     13.1%      36.2% |                  7.1%      27.3% ||                                   9.1%      24.6% |                  4.8%      21.1%
+   4           |                          37189     14.7%      36.4% |                  8.2%      24.2% ||                                  10.6%      25.0% |                  5.3%      19.2%
+   3           |                          30231     20.0%      39.1% |                 10.2%      20.7% ||                                  15.1%      29.6% |                  6.8%      17.5%
+   2           |                          19942     33.6%      46.4% |                 10.9%      15.4% ||                                  25.9%      39.9% |                  9.2%      15.1%
+   1           |                           9834     69.9%      69.9% |                  7.5%       7.5% ||                                  64.1%      64.1% |                  9.8%       9.8%
+
+B. The made seat on lead, nobody over yet: can it get out?
+   tricks left |  no exit at all | led a beatable card | ... and everyone ducked it | led a winner though it had an exit
+   7+          |           0.0%  |             99.0%   |           9.5% of those    |              1.0%
+   6           |           0.0%  |             97.3%   |           9.3% of those    |              2.7%
+   5           |           0.0%  |             96.3%   |           9.7% of those    |              3.7%
+   4           |           0.3%  |             95.3%   |          10.5% of those    |              4.4%
+   3           |           2.3%  |             91.9%   |          13.0% of those    |              5.8%
+   2           |          14.9%  |             79.9%   |          16.9% of those    |              5.2%
+   1           |          69.9%  |             30.1%   |           0.0% of those    |              0.0%
+
+C. Does a beatable lead get ducked more when the leader has made? (share of beatable leads that the leader ends up winning)
+   tricks left | made, nobody over yet | made, someone already over | still needs tricks | already over
+   7+          |                9.5%  |                      5.1%  |              20.3%  |         8.0%
+   6           |                9.3%  |                      5.0%  |              21.2%  |        15.3%
+   5           |                9.7%  |                      5.6%  |              21.3%  |        18.7%
+   4           |               10.5%  |                      5.8%  |              21.2%  |        20.5%
+   3           |               13.0%  |                      6.4%  |              20.2%  |        19.9%
+   2           |               16.9%  |                      6.8%  |              15.8%  |        15.9%
+   1           |                0.0%  |                      0.0%  |               0.0%  |         0.0%
+
+D. How the FIRST extra trick of the deal is taken
+                                                          all  under by 1 under by 2+     7+ left      6 left      5 left      4 left      3 left      2 left      1 left
+   on lead, no exit (knuckled)                           5.9%       14.1%        1.9%        0.0%        0.0%        0.0%        0.5%        3.2%       17.4%       69.9%
+   on lead, beatable lead ducked by everyone            18.3%       15.7%       19.7%       23.4%       17.3%       17.4%       17.1%       16.7%       15.7%        0.0%
+   on lead, led a winner though it had an exit           4.9%        5.6%        4.5%        2.6%        5.2%        6.9%        7.5%        8.1%        6.0%        0.0%
+   followed, forced to win a TRUMP lead                 12.6%       10.0%       13.9%       16.8%       16.0%       14.9%       11.9%        7.3%        3.6%        1.8%
+   followed, forced to win a side-suit lead             38.2%       34.6%       40.0%       42.9%       43.8%       40.5%       38.2%       34.6%       27.3%       15.9%
+   followed, could have ducked but took it              20.0%       20.1%       20.0%       14.3%       17.7%       20.2%       24.8%       30.1%       30.0%       12.4%
+   ON LEAD, total                                       29.2%       35.3%       26.1%       26.0%       22.5%       24.4%       25.1%       28.0%       39.1%       69.9%
+   when it happens (share of deals)                                                         36.4%       12.1%       12.2%       12.2%       12.1%        9.6%        5.5%
