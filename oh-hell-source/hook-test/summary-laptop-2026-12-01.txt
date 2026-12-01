@@ -1,0 +1,64 @@
+
+=== 4 players, 10 cards: 9080 deals, each bid both ways ===
+OLD picture (bid formula):
+   dealer, as the game is played:      $-0.030 ±0.098   makes 55.9%   (first seat $+0.162 ±0.100)
+   dealer, if it could bid anything:   $+0.215 ±0.094   makes 59.1%
+   price of the hook (the gap):        $+0.245 ±0.058
+   the hook takes the bid it wanted:   21.6% of deals, costing $+1.141 ±0.265 each time
+   bids ahead of the dealer: 6.28 of 10 tricks; already more than 10 before the dealer 0.4%; hand overbid after the dealer 22.7%
+NEW picture (bidding network):
+   dealer, as the game is played:      $-0.173 ±0.098   makes 56.5%   (first seat $+0.234 ±0.099)
+   dealer, if it could bid anything:   $+0.119 ±0.094   makes 60.2%
+   price of the hook (the gap):        $+0.292 ±0.061
+   the hook takes the bid it wanted:   24.7% of deals, costing $+1.179 ±0.244 each time
+   bids ahead of the dealer: 6.67 of 10 tricks; already more than 10 before the dealer 0.4%; hand overbid after the dealer 22.2%
+NEW minus OLD, same deals:
+   dealer as played $-0.143 ±0.107 | dealer if free $-0.096 ±0.103 | price of the hook $+0.047 ±0.072
+
+=== 4 players, 12 cards: 9080 deals, each bid both ways ===
+OLD picture (bid formula):
+   dealer, as the game is played:      $-0.148 ±0.102   makes 55.3%   (first seat $+0.228 ±0.104)
+   dealer, if it could bid anything:   $+0.133 ±0.098   makes 58.9%
+   price of the hook (the gap):        $+0.281 ±0.060
+   the hook takes the bid it wanted:   22.7% of deals, costing $+1.237 ±0.262 each time
+   bids ahead of the dealer: 7.77 of 12 tricks; already more than 12 before the dealer 0.3%; hand overbid after the dealer 23.5%
+NEW picture (bidding network):
+   dealer, as the game is played:      $-0.094 ±0.102   makes 58.1%   (first seat $+0.036 ±0.102)
+   dealer, if it could bid anything:   $+0.241 ±0.097   makes 62.1%
+   price of the hook (the gap):        $+0.334 ±0.066
+   the hook takes the bid it wanted:   27.8% of deals, costing $+1.205 ±0.234 each time
+   bids ahead of the dealer: 8.16 of 12 tricks; already more than 12 before the dealer 0.3%; hand overbid after the dealer 23.0%
+NEW minus OLD, same deals:
+   dealer as played $+0.054 ±0.116 | dealer if free $+0.107 ±0.113 | price of the hook $+0.053 ±0.079
+
+=== 5 players, 10 cards: 18140 deals, each bid both ways ===
+OLD picture (bid formula):
+   dealer, as the game is played:      $-0.182 ±0.072   makes 63.6%   (first seat $+0.127 ±0.073)
+   dealer, if it could bid anything:   $+0.169 ±0.069   makes 66.9%
+   price of the hook (the gap):        $+0.351 ±0.039
+   the hook takes the bid it wanted:   15.6% of deals, costing $+2.249 ±0.236 each time
+   bids ahead of the dealer: 6.26 of 10 tricks; already more than 10 before the dealer 0.4%; hand overbid after the dealer 12.5%
+NEW picture (bidding network):
+   dealer, as the game is played:      $-0.462 ±0.073   makes 63.6%   (first seat $+0.210 ±0.071)
+   dealer, if it could bid anything:   $-0.094 ±0.070   makes 67.1%
+   price of the hook (the gap):        $+0.368 ±0.042
+   the hook takes the bid it wanted:   18.5% of deals, costing $+1.990 ±0.217 each time
+   bids ahead of the dealer: 7.19 of 10 tricks; already more than 10 before the dealer 1.0%; hand overbid after the dealer 23.3%
+NEW minus OLD, same deals:
+   dealer as played $-0.280 ±0.084 | dealer if free $-0.263 ±0.081 | price of the hook $+0.017 ±0.049
+
+=== 6 players, 8 cards: 18140 deals, each bid both ways ===
+OLD picture (bid formula):
+   dealer, as the game is played:      $-0.274 ±0.069   makes 66.9%   (first seat $+0.256 ±0.066)
+   dealer, if it could bid anything:   $+0.019 ±0.066   makes 69.7%
+   price of the hook (the gap):        $+0.293 ±0.038
+   the hook takes the bid it wanted:   13.6% of deals, costing $+2.163 ±0.266 each time
+   bids ahead of the dealer: 4.89 of 8 tricks; already more than 8 before the dealer 0.7%; hand overbid after the dealer 10.8%
+NEW picture (bidding network):
+   dealer, as the game is played:      $-0.501 ±0.070   makes 67.0%   (first seat $+0.296 ±0.065)
+   dealer, if it could bid anything:   $-0.432 ±0.069   makes 67.8%
+   price of the hook (the gap):        $+0.070 ±0.021
+   the hook takes the bid it wanted:   5.1% of deals, costing $+1.352 ±0.398 each time
+   bids ahead of the dealer: 5.80 of 8 tricks; already more than 8 before the dealer 2.3%; hand overbid after the dealer 23.3%
+NEW minus OLD, same deals:
+   dealer as played $-0.227 ±0.080 | dealer if free $-0.450 ±0.080 | price of the hook $-0.224 ±0.041

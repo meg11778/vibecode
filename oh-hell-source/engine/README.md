@@ -1177,3 +1177,24 @@ picture: dealer's money as played and if free, the gap (price of the hook), how 
 and what that costs, bids ahead of the dealer, overbid share; and new minus old on the same deals. Limits: the seats
 ahead bid as in the real game, so this prices the hook at those auctions, not a game without a hook; card play is
 the plain network. Not run yet.
+
+## 1 December 2026: the hook test (laptop, 54,440 deals): the dealer's fall is NOT the hook. Puzzle closed
+
+`hook-test/results-laptop-2026-12-01.jsonl`, `summary-laptop-2026-12-01.txt`. Every deal bid with the old picture
+(formula) and the new (network); the dealer's legal bid and its bid with no hook both played on the real deal.
+- The puzzle reproduces: dealer as played, new minus old, -$0.280 +/-0.084 at 5p10 and -$0.227 +/-0.080 at 6p8;
+  4p10 -0.143 +/-0.107, 4p12 +0.054 +/-0.116. Overbid hands 12.5% -> 23.3% (5p10), 10.8% -> 23.3% (6p8).
+- The price of the hook did not rise: +$0.017 +/-0.049 at 5p10 (0.351 -> 0.368), and it FELL at 6p8 (0.293 -> 0.070,
+  -$0.224 +/-0.041). What fell is the dealer's value with the hook taken away: -$0.263 +/-0.081 (5p10) and -$0.450
+  +/-0.080 (6p8). So the dealer's hands are worth less whatever it may bid.
+- Why: the seats ahead bid nearly a trick more between them (6.26 -> 7.19 of 10; 4.89 -> 5.80 of 8), and they gain.
+  The dealer makes its bid exactly as often (63.6% both ways at 5p10; 66.9% and 67.0% at 6p8); its money falls
+  because money is points less the table average and the others score more. The first seat gains +$0.08 (5p10) and
+  +$0.04 (6p8); the same for each seat ahead would sum to the dealer's loss (4 x 0.07 = 0.28; 5 x 0.045 = 0.23).
+  A shift of money between seats when everyone bids better for itself, not an error in anyone's bid.
+- THE PRICE OF THE HOOK, new bidding: $0.29 +/-0.06 a hand (4p10), $0.33 +/-0.07 (4p12), $0.37 +/-0.04 (5p10),
+  $0.07 +/-0.02 (6p8). It takes the bid the dealer wanted in 25% / 28% / 18.5% / 5% of deals and costs $1.18 / $1.21 /
+  $1.99 / $1.35 each time. With no hook the dealer would be about even or ahead at four players (+$0.12, +$0.24)
+  and still behind at five and six (-$0.09, -$0.43).
+Limits: the seats ahead bid as in the real game (this is the hook's price at those auctions, not a game without a
+hook); plain-network card play; the seats between first and dealer were not recorded one by one.
