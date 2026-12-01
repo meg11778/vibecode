@@ -458,3 +458,9 @@ zero, plain network play, money +/-$0.13). Full table: `summary.txt`.
   $0.4). The game's bidder is the simulation, which should catch this; not checked.
 - Limits: the plain network is known to play a bid of one with a guarded ace poorly (axiom 4), which flatters zero on
   the ace hands; bots, not people; one seat, one auction, one round.
+
+Trump ladder (same spot, 6,000 deals a hand, the trumps shown plus the lowest side cards; `trump_ladder_summary.txt`).
+Zero minus the best other bid. Lone trump: 2 +$9.52, 7 +$8.55, 9 +$6.78, 10 +$5.59, J +$3.80, Q +$1.29 (zero made 52%),
+K -$2.29, A -$8.16. With the 2 as a second trump: 5-2 +$5.47, 9-2 +$3.40, 10-2 +$2.05, J-2 +$0.78, Q-2 -$1.20, K-2 -$3.68.
+Two middle trumps: 7-6 +$2.81, 8-7 +$1.51, 9-8 +$0.40, 10-7 +$0.19 (level), J-7 -$0.62, 10-9 -$1.00, Q-7 -$1.79, J-10 -$2.50.
+So the highest zero is a lone queen; with two trumps the line runs through J-2, 10-7 and 9-8.

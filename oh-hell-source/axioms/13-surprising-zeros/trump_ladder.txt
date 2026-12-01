@@ -1,0 +1,24 @@
+2S 4H 3H 2H 3D 2D 2C   # lone trump
+5S 4H 3H 2H 3D 2D 2C   # lone trump
+7S 4H 3H 2H 3D 2D 2C   # lone trump
+9S 4H 3H 2H 3D 2D 2C   # lone trump
+TS 4H 3H 2H 3D 2D 2C   # lone trump
+JS 4H 3H 2H 3D 2D 2C   # lone trump
+QS 4H 3H 2H 3D 2D 2C   # lone trump
+KS 4H 3H 2H 3D 2D 2C   # lone trump
+AS 4H 3H 2H 3D 2D 2C   # lone trump
+5S 2S 4H 3H 2H 3D 2C   # two trumps, low second
+7S 2S 4H 3H 2H 3D 2C   # two trumps, low second
+9S 2S 4H 3H 2H 3D 2C   # two trumps, low second
+TS 2S 4H 3H 2H 3D 2C   # two trumps, low second
+JS 2S 4H 3H 2H 3D 2C   # two trumps, low second
+QS 2S 4H 3H 2H 3D 2C   # two trumps, low second
+KS 2S 4H 3H 2H 3D 2C   # two trumps, low second
+7S 6S 4H 3H 2H 3D 2C   # two trumps
+8S 7S 4H 3H 2H 3D 2C   # two trumps
+9S 8S 4H 3H 2H 3D 2C   # two trumps
+TS 7S 4H 3H 2H 3D 2C   # two trumps
+TS 9S 4H 3H 2H 3D 2C   # two trumps
+JS TS 4H 3H 2H 3D 2C   # two trumps
+JS 7S 4H 3H 2H 3D 2C   # two trumps
+QS 7S 4H 3H 2H 3D 2C   # two trumps
