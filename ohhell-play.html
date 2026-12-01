@@ -3164,6 +3164,43 @@ function bidNetBid(P,n,turned,pos,hand,prior){ const p=bidNetProbs(P,n,turned,po
    Uses the engine's globals; touches nothing on the page. */
 /* "net": the bidding network models the other bidders where it covers the table; "formula": the bid formula does. */
 let SIMBID_MODEL="net";      // since 17 Nov 2026: measured better at every table size tried (bid-network/bidder-test)
+/* Deals that fit the bids ahead, by walking (1 Dec 2026, Matt Glassman's project). NOT IN USE until a money run says
+   so (SIMBID_CHAIN is false).
+   The simulation below draws whole deals and weighs each by how well it explains every bid already made. With four or
+   five bids ahead almost all the weight lands on a handful of deals: the dealer's simulation at 6 players 8 cards
+   rested on about 55 deals' worth, and half the time on fewer than 25, when it gives up and takes the bidding
+   network's plain bid. (Found from Matt's objection that a dealer with no hook cannot be worse off than the seat
+   before it: it was, because it was bidding half blind.) But the weight is a product of one factor for each seat that
+   has bid. So this keeps one whole deal and changes it a swap at a time, keeping each swap with a chance equal to the
+   ratio of those seats' factors: the same walk as the card reading's readChain. Every deal it returns counts fully. */
+let SIMBID_CHAIN=false;
+function simChainDeals(hand, pool, n, P, pos, prior, turned, K, rng){
+  const N=pool.length, nC=3, steps=Math.max(900, Math.round(SIMBID_CHAIN_STEPS*K/nC)), warm=Math.round(steps*0.3), per=Math.ceil(K/nC), picks=[];
+  const memo=[]; for(let s=0;s<pos;s++) memo.push(new Map());
+  const fac=(s,cards)=>{ const key=cards.slice().sort((a,b)=>a-b).join("."); let v=memo[s].get(key); if(v===undefined){ v=Math.log(0.98*bidNetProbs(P,n,turned,s,cards,prior.slice(0,s))[prior[s]] + 0.02/(n+1)); memo[s].set(key,v); } return v; };
+  for(let ch=0; ch<nC && picks.length<K; ch++){
+    const cards=pool.slice(); for(let i=N-1;i>0;i--){ const j=(rng()*(i+1))|0, t=cards[i]; cards[i]=cards[j]; cards[j]=t; }
+    // places 0..n-1 belong to the first other seat, the next n to the second, and so on; what is left over is undealt
+    const seatOf=[]; for(let s=0;s<P;s++) if(s!==pos) seatOf.push(s);
+    const owner=i=>{ const k=(i/n)|0; return k<seatOf.length ? seatOf[k] : -1; };
+    const handOf=s=>{ const k=seatOf.indexOf(s); return cards.slice(k*n,k*n+n); };
+    const lf=new Float64Array(P); for(let s=0;s<pos;s++) lf[s]=fac(s,handOf(s));
+    const want=Math.min(per,K-picks.length), every=Math.max(1,Math.floor((steps-warm)/want)); let taken=0;
+    for(let t=0;t<steps && taken<want;t++){
+      const i=(rng()*N)|0, j=(rng()*N)|0, a=owner(i), b=owner(j);
+      if(a!==b){
+        const x=cards[i]; cards[i]=cards[j]; cards[j]=x;
+        const na = a>=0 && a<pos ? fac(a,handOf(a)) : 0, nb = b>=0 && b<pos ? fac(b,handOf(b)) : 0;
+        const d=(a>=0 && a<pos ? na-lf[a] : 0)+(b>=0 && b<pos ? nb-lf[b] : 0);
+        if(d>=0 || rng()<Math.exp(d)){ if(a>=0 && a<pos) lf[a]=na; if(b>=0 && b<pos) lf[b]=nb; }
+        else { const y=cards[i]; cards[i]=cards[j]; cards[j]=y; }
+      }
+      if(t>=warm && (t-warm)%every===every-1){ const hands=new Array(P); for(let s=0;s<P;s++) hands[s] = s===pos ? hand : handOf(s); picks.push(hands); taken++; }
+    }
+  }
+  return picks.length===K ? picks : null;
+}
+let SIMBID_CHAIN_STEPS=60;
 function simulateBid(hand, trump, turned, n, P, pos, prior, model, seed, opt){
   opt = opt || {};
   const K = opt.samples || 150, WIN = opt.window == null ? 2 : opt.window, MAXDRAW = opt.maxDraws || 6000;
@@ -3183,7 +3220,8 @@ function simulateBid(hand, trump, turned, n, P, pos, prior, model, seed, opt){
   // 1. candidate deals and their weights
   const need = (P-1)*n, deals = [], wts = [];
   let wSum = 0, wSum2 = 0;
-  const target = pos===0 ? K : MAXDRAW;
+  const chainPicks = useNet && pos>0 && (opt.chain!=null ? opt.chain : SIMBID_CHAIN) ? simChainDeals(hand, pool, n, P, pos, prior, turned, K, rng) : null;
+  const target = chainPicks ? 0 : pos===0 ? K : MAXDRAW;
   for(let d=0; d<target; d++){
     for(let i=0;i<need;i++){ const j=i+((rng()*(pool.length-i))|0); const t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
     const hands = new Array(P); let k=0;
@@ -3198,11 +3236,11 @@ function simulateBid(hand, trump, turned, n, P, pos, prior, model, seed, opt){
     // enough distinct, well-weighted deals to draw K from
     if(pos>0 && d%200===199 && wSum2>0 && (wSum*wSum)/wSum2 >= 3*K) break;
   }
-  const ess = wSum2>0 ? (wSum*wSum)/wSum2 : 0;
+  const ess = chainPicks ? K : wSum2>0 ? (wSum*wSum)/wSum2 : 0;
   if(ess < 25) return { bid:fallback, by:fbBy, why:"the bids so far do not fit the bid model", ess:+ess.toFixed(1) };
 
   // 2. draw K deals in proportion to weight (systematic resampling)
-  const picks = []; { let acc=0, i=0; const stepW=wSum/K, u0=rng()*stepW;
+  const picks = chainPicks || []; if(!chainPicks){ let acc=0, i=0; const stepW=wSum/K, u0=rng()*stepW;
     for(let k=0;k<K;k++){ const x=u0+k*stepW; while(i<wts.length-1 && acc+wts[i]<x){ acc+=wts[i]; i++; } picks.push(deals[i]); } }
 
   // 3. play every candidate out on each drawn deal
@@ -3246,7 +3284,7 @@ function simulateBid(hand, trump, turned, n, P, pos, prior, model, seed, opt){
   if(mi>=0){ const cost=(sum[best]-sum[mi])/K; let d2=0;
     for(let k=0;k<K;k++){ const d=vals[best][k]-vals[mi][k]-cost; d2+=d*d; }
     cmp={ bid:opt.cmp, cost:+cost.toFixed(2), se:+Math.sqrt(d2/K/(K-1)).toFixed(2) }; }
-  return { cmp, bid:cands[best], by:"simulation", samples:K, drawn:deals.length, ess:Math.round(ess),
+  return { cmp, bid:cands[best], by:"simulation", samples:K, drawn:deals.length, ess:Math.round(ess), chain:!!chainPicks,
            table:cands.map((b,ci)=>({ bid:b, edge:+(sum[ci]/K).toFixed(2), makes:Math.round(100*made[ci]/K) })) };
 }
 

@@ -1198,3 +1198,26 @@ the plain network. Not run yet.
   and still behind at five and six (-$0.09, -$0.43).
 Limits: the seats ahead bid as in the real game (this is the hook's price at those auctions, not a game without a
 hook); plain-network card play; the seats between first and dealer were not recorded one by one.
+
+## 1 December 2026 (later): CORRECTION to the hook-test reading. The dealer's bid simulation is nearly blind late in the auction
+
+Matt's objection to this morning's entry: a dealer with no hook has more information than any seat, so it cannot be
+the worst-off seat (it came out -$0.09 at 5p10 and -$0.43 at 6p8 with no hook). He is right, and "a shift between
+seats, not an error" was wrong.
+MEASURED (25 deals a size, `hook-test` with logging): how many deals' worth of weight each seat's bid simulation
+rests on, and how often it gives up (under 25) and takes the bidding network's plain bid:
+- 6p8, new picture: seats 1 to 3 rest on 150 / 474 / 460; seat 4 on 249; seat 5 on 104 (gives up 12%); the DEALER on
+  55, and gives up 52% of the time. Old picture: dealer 43, gives up 32%.
+- 5p10, new: seat 4 on 138 (gives up 4%); DEALER on 53, gives up 20%. Old: dealer 145, gives up 8%.
+So the later a seat bids, the thinner its sample, and the network picture (sharper weights) made the dealer's worse.
+When it gives up, the hooked dealer takes the bidding network's bid, which axiom 6 showed is a poor guide at the hook.
+This is the weight collapse the card reading had, in the bidding. It probably accounts for much of the dealer's fall
+under the new bidding and for the "no hook" dealer being negative; how much is not yet measured.
+FIX BUILT, SWITCHED OFF (`SIMBID_CHAIN=false` in `simbid_block.js`): `simChainDeals` keeps a whole deal and changes it
+a swap at a time, kept by the ratio of the bidding network's probabilities for the seats that have bid (the same walk
+as `readChain`); every deal returned counts. Check against a 400,000-deal weighted sample at 14 dealer positions
+(5p10; only positions where that sample was solid, so the easy ones): typical error in a bid's gap to the best
+$0.25 for the walk, $0.44 for today's simulation; both chose the yardstick's best bid 13 times in 14. About the same
+time a bid (0.6 s in node). MONEY TEST packaged: `bid-walk-test/` (`ohhell-bidwalk.zip`): every seat as today, every
+seat walking, only the dealer walking; every seat's bid, tricks and money; 5p10, 6p8, 4p10, 6p6, 5p8, 4p7.
+The seat-value maps and every bidding result since 17 Nov were measured with this weakness in the late seats.
