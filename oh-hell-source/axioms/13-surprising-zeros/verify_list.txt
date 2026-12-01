@@ -1,0 +1,49 @@
+AH 3H 2H AD AC 6C 4C    # three side aces; network zero 0.66
+AH AD 4D 2D AC 7C 4C    # three side aces; network zero 0.64
+AH 7H 4H AD 9D AC 6C    # three side aces; network zero 0.5
+AH QH 7H AD KD QD 7D    # two side aces, most points; network zero 0.94
+AH KH QH 3H AD 8D QC    # two side aces, most points; network zero 0.54
+AH JH 6H AC KC QC 3C    # two side aces, most points; network zero 0.94
+AD KD QD 6D AC JC 9C    # two side aces, most points; network zero 0.93
+AH KH JH 7H AD QD 7D    # two side aces, most points; network zero 0.92
+AH KH 9H 7H AD KD 7D    # two side aces, most points; network zero 0.9
+AH KH TH 4H AD KD TD    # two side aces, most points; network zero 0.84
+AH 9H 6H 5H AC 8C 7C    # two side aces, surest zero; network zero 1
+AH 8H 3H 7D AC 5C 2C    # two side aces, surest zero; network zero 1
+AD 9D 5D AC KC 7C 2C    # two side aces, surest zero; network zero 1
+AH TH 7H 6H AD 8D 3D    # two side aces, surest zero; network zero 1
+AH 8H 7H AD 6D 5D 4C    # two side aces, surest zero; network zero 1
+KS 6H 3H 6D 2D 8C 4C    # trump king; network zero 0.84
+KS 3H 2H 5D 4D 5C 2C    # trump king; network zero 0.81
+KS 7H 6H 7D 6D 7C 6C    # trump king; network zero 0.79
+KS 3H 2H 7D 3D 8C 4C    # trump king; network zero 0.78
+KS 6H 5H 2H 4D 7C 2C    # trump king; network zero 0.73
+KS 7H 3H 6D 4D 8C 5C    # trump king; network zero 0.73
+QS 9H 2H 9D 7D 8C 6C    # trump queen; network zero 1
+QS 6H TD 2D 9C 6C 2C    # trump queen; network zero 1
+QS 6H 2H 6D 4D 2D 9C    # trump queen; network zero 1
+QS JH 4H 3H 7D 6D 3C    # trump queen; network zero 1
+QS 2S 4H 2H 6D 8C 5C    # trump queen with a second trump; network zero 0.71
+QS 2S 4H 8D 7D 5D 6C    # trump queen with a second trump; network zero 0.67
+QS 2S 5H 4H 8D 3D 6C    # trump queen with a second trump; network zero 0.59
+QS 3S 5H 2H 5D TC 3C    # trump queen with a second trump; network zero 0.58
+JS 2S 2H 2D 7C 6C 2C    # two trumps, jack high; network zero 0.98
+JS 2S 6H 4H 8D 4D 6C    # two trumps, jack high; network zero 0.98
+JS 2S 2H 2D 5C 3C 2C    # two trumps, jack high; network zero 0.97
+JS 2S 5H 3H 5D 3D 7C    # two trumps, jack high; network zero 0.97
+KH QD AC KC QC 7C 2C    # most high-card points; network zero 0.9
+KH KD JD AC KC 7C 2C    # aces and kings; network zero 0.5
+KH AD KD QD JD 3D JC    # aces and kings; network zero 0.83
+AH KH QH 7H KD TD QC    # aces and kings; network zero 0.71
+AH KH QH 6H KD QD 8C    # aces and kings; network zero 0.61
+4S 3S 2S 3H 2H 2D 2C    # three low trumps (hand-made)
+5S 3S 2S 4H 3H 3D 3C    # three low trumps (hand-made)
+6S 4S 2S 5H 2H 4D 2C    # three low trumps (hand-made)
+5S 4S 3S 2S 2H 2D 2C    # four low trumps (hand-made)
+3S 2S 4H 3H 2H 3D 2C    # two low trumps (hand-made)
+7S 2S 5H 3H 4D 2D 3C    # two trumps, seven high (hand-made)
+AH 4H 3H 2H AD 3D 2D    # two guarded aces (hand-made)
+AH 3H 2H AD 3D 2D 2C    # two guarded aces (hand-made)
+AH 2H AD 2D AC 3C 2C    # three aces with deuces (hand-made)
+AH KH 3H 2H 4D 3D 2C    # ace-king with small ones (hand-made)
+2S AH 4H 3H 2H 3D 2C    # one trump and a guarded ace (hand-made)

@@ -437,3 +437,24 @@ Not explained: the seats that take the trick when they need not have (led a winn
 deliberate (taking it now beats being stuck later) or bot error, not separated.
 Limits: plain network, not the card-reading bots; "beatable" and "forced" use the true cards, which players cannot
 see; bids are draws from the bidding network; five players only.
+
+## 13. Surprising zero bids (1 Dec 2026; five players, 7 cards, spades trump, second to bid after a zero)
+
+Matt wants hands many players take for a one bid that are really zeros. `13-surprising-zeros/zeros.js`: a search of
+150,000 random hands for strong-looking hands the bidding network bids zero, plus hand-made shapes; 49 hands then played
+out at bids 0, 1 and 2 on the same 4,000 deals each (first seat's hand kept in proportion to its chance of bidding
+zero, plain network play, money +/-$0.13). Full table: `summary.txt`.
+- CLEAR ZEROS that look like more (zero's make rate, and its margin over the next best bid):
+  two low trumps with low side cards (S 3-2, 89%, +$5.89; S 7-2, 86%, +$5.06); one low trump and A-4-3-2 (100%, +$3.28);
+  no trump, A-K-3-2 and small cards (98%, +$3.71); two side aces each with two or three small cards under them
+  (A-4-3-2 and A-3-2: 100%, +$1.88; A-3-2, A-3-2, 2: 99%, +$1.68; A-8-3, A-5-2: 94%, +$1.43); two aces with middling
+  guards (A-9-6-5 and A-8-7: 84%, +$1.83; A-10-7-6 and A-8-3: 84%, +$1.37; A-8-7, A-6-5: 79%, +$0.97); no trump with
+  A-9-5 and A-K-7-2 (93%, +$2.21); even A-K-9-7 and A-K-7 with no trump is better at zero (64% against 57%, +$1.17).
+- CLOSE: J-2 of trumps with low cards (zero and one made about equally, 60 to 66%; zero $0.5 to $0.8 better).
+- NOT ZEROS: three low trumps (one: 62% against 37% for zero, $1.4 to $1.7 better); four low trumps (two); a lone trump
+  king (one, by $2.2 to $2.5) or Q-x of trumps (one, by $1.1 to $1.8); three side aces with short guards (two or one).
+- FOR THE ENGINE CONVERSATION: the bidding network on its own bids zero with a lone trump king about 92% of the time
+  here, where zero makes only 24 to 33% and one is $2.2 to $2.5 better; a lone trump queen similar but smaller ($0.2 to
+  $0.4). The game's bidder is the simulation, which should catch this; not checked.
+- Limits: the plain network is known to play a bid of one with a guarded ace poorly (axiom 4), which flatters zero on
+  the ace hands; bots, not people; one seat, one auction, one round.
