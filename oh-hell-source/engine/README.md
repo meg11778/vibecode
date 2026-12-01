@@ -1221,3 +1221,26 @@ $0.25 for the walk, $0.44 for today's simulation; both chose the yardstick's bes
 time a bid (0.6 s in node). MONEY TEST packaged: `bid-walk-test/` (`ohhell-bidwalk.zip`): every seat as today, every
 seat walking, only the dealer walking; every seat's bid, tricks and money; 5p10, 6p8, 4p10, 6p6, 5p8, 4p7.
 The seat-value maps and every bidding result since 17 Nov were measured with this weakness in the late seats.
+
+### 1 Dec 2026 (afternoon): walking-bid test, two partial readings; first-lead test built
+
+Walking-bid test (`bid-walk-test/`), partial at 1,700 batches (about 5,670 deals a size; full file still to come):
+- Today's bid simulation gives up on 10.3% of bids at 6p8, 4.5% at 6p6, 4.3% at 5p10, 2.3% at 5p8, under 0.3% at 4
+  players. The walking sampler: 0%, and 10-30% faster.
+- Only the dealer walking, dealer's change: -$0.009 ±0.072 (4p10), +$0.041 ±0.056 (4p7), +$0.057 ±0.070 (5p10),
+  +$0.006 ±0.063 (5p8), +$0.054 ±0.047 (6p6), -$0.003 ±0.063 (6p8); pooled +$0.024 ±0.025 (34,000 deals).
+  At 1,023 batches the pooled figure was +$0.038 ±0.032: it shrank with more deals.
+- Every seat walking: no seat's change clear of zero; dealer pooled -$0.004 ±0.048.
+- The dealer's deficit is untouched: about -$0.4 to -$0.5 (5p10), -$0.24 (5p8), -$0.5 (6p6), -$0.7 (6p8); makes
+  its bid 6-8 points less often than other seats. So thin samples were a real flaw worth about two cents, and do
+  NOT explain the dealer's deficit. The earlier guess that they would was wrong.
+- Clue only (selected hands, not a cause): dealer bidding above the barred number (20-22% of deals) makes 57-59%
+  and nets -$1.4 (5p10) / -$2.1 (6p8); below it, -$0.34 / -$0.39, missing by taking too many 27-31%.
+- `SIMBID_CHAIN` stays false until the full file is in.
+
+First-lead test (`lead-test/`: `lead.js`, `overnight.js`, `summary.js`): separates bidding last from playing last to
+the first trick. Each deal: T = today's game; L[k] = no hook, seat k+1 (bidding order) leads the first trick. The
+first leader is changed inside both play-out routines, so each bidder's simulation knows it; checked that lead k
+equals lead 0 with seats rotated (0 mismatches in 1,360 play-outs). All bids use the walking sampler. Not covered:
+the bidding network's picture of the other seats still assumes the usual lead and a hooked dealer. Sizes 5p10, 6p8,
+6p6, 4p10; seeds 88000000+k. Package `ohhell-leadtest.zip` sent to Matt.
