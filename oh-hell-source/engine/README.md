@@ -1266,3 +1266,20 @@ the bidding network's picture of the other seats still assumes the usual lead an
   not walk, dealer never makes the barred bid, `{chain:false}` gives the old way back).
 - NOT re-measured after the switch: seat-value maps, the hook's price, the calculator (`ohhell.html` has its own
   simulation and is unchanged). The reports' bid verdicts use the same simulation, so they change with it.
+
+### 2 Dec 2026 (morning): first-lead test, partial (1,060 batches, about 2,650 deals a size) - the dealer's deficit IS the hook
+
+- With no hook and the usual lead, the last bidder is not behind: +$0.18 ±0.17 (4p10), -$0.01 ±0.18 (5p10),
+  +$0.21 ±0.15 (6p6), +$0.13 ±0.17 (6p8). Its change from today's game on the same deals (seats ahead bid
+  identically in 100% of deals): +$0.19 ±0.11, +$0.36 ±0.13, +$0.75 ±0.13, +$0.70 ±0.13. That is the price of the
+  hook, and it accounts for the whole dealer deficit (6p8: -$0.57 today = +$0.13 - $0.70).
+- CORRECTION to the 1 Dec hook test: its price at 6p8 ($0.07) was an artefact of the half-blind dealer. There the
+  hook changed the dealer's bid in only 5.1% of deals; with the walking sampler it is 24%, worth $2.9 each time
+  (dealer makes 52% hooked against 79% free in those deals). The 4p10 and 5p10 prices hold ($0.29, $0.37 then).
+- By when you bid (no hook, averaged over every first-trick place): last bidder +$0.21 ±0.12 (4p10), +$0.02 ±0.11
+  (5p10), +$0.14 ±0.10 (6p6), +$0.10 ±0.11 (6p8); other seats within ±0.10 of zero. Matt's argument holds: an
+  unhooked last bidder does at least as well as the seats before it.
+- By where you play to the first trick: leading +$0.11 to +$0.16 (clear at every size); second to play -$0.10 ±0.05
+  at six players; the rest near zero. A real but smaller effect, and the dealer never leads.
+- Partial run; full file to come. Caveat as built: the bidding network's picture of the other seats assumes the
+  usual lead and a hooked dealer.
