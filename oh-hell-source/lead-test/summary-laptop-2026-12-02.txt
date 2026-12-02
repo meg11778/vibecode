@@ -1,0 +1,124 @@
+
+=== 4 players, 10 cards: 5870 deals, each bid and played 5 ways ===
+TODAY'S GAME (dealer hooked, first bidder leads): money a deal by seat
+   bids 1 (first)  $+0.219 ±0.123   makes 59.5%
+   bids 2         $-0.082 ±0.123   makes 56.5%
+   bids 3         $-0.069 ±0.122   makes 56.8%
+   bids 4 (last)  $-0.068 ±0.122   makes 57.1%
+NO HOOK, usual lead: last bidder $+0.118 ±0.118   (its change from today, same deals: $+0.186 ±0.073)
+NO HOOK, money a deal by WHEN YOU BID (down) and WHERE YOU PLAY TO THE FIRST TRICK (across):
+                  plays 1 (leads)   plays 2           plays 3           plays 4 (last)    
+   bids 1 (first) $+0.137 ±0.120    $-0.127 ±0.119    $-0.049 ±0.119    $-0.061 ±0.119    
+   bids 2        $+0.126 ±0.118    $-0.118 ±0.119    $-0.255 ±0.120    $-0.053 ±0.119    
+   bids 3        $+0.035 ±0.118    $-0.137 ±0.118    $-0.137 ±0.119    $-0.071 ±0.119    
+   bids 4 (last) $+0.452 ±0.116    $+0.067 ±0.118    $+0.071 ±0.119    $+0.118 ±0.118    
+BY WHEN YOU BID, averaged over every place in the first trick:
+   bids 1 (first)  $-0.025 ±0.081   makes 58.6%
+   bids 2         $-0.075 ±0.081   makes 58.3%
+   bids 3         $-0.077 ±0.080   makes 58.9%
+   bids 4 (last)  $+0.177 ±0.079   makes 61.1%
+BY WHERE YOU PLAY TO THE FIRST TRICK, averaged over every place in the bidding:
+   plays 1 (leads)  $+0.188 ±0.051   makes 61.4%
+   plays 2          $-0.079 ±0.050   makes 58.7%
+   plays 3          $-0.092 ±0.051   makes 58.2%
+   plays 4 (last)   $-0.017 ±0.050   makes 58.6%
+THE LAST BIDDER, same deals: leading the first trick minus playing last to it: $+0.334 ±0.143
+(bid simulations that gave up: 0.00%)
+
+=== 6 players, 6 cards: 5880 deals, each bid and played 7 ways ===
+TODAY'S GAME (dealer hooked, first bidder leads): money a deal by seat
+   bids 1 (first)  $+0.236 ±0.104   makes 73.2%
+   bids 2         $-0.017 ±0.106   makes 70.8%
+   bids 3         $-0.075 ±0.108   makes 70.1%
+   bids 4         $+0.208 ±0.105   makes 73.0%
+   bids 5         $+0.194 ±0.105   makes 72.8%
+   bids 6 (last)  $-0.547 ±0.115   makes 65.7%
+NO HOOK, usual lead: last bidder $+0.165 ±0.102   (its change from today, same deals: $+0.712 ±0.087)
+NO HOOK, money a deal by WHEN YOU BID (down) and WHERE YOU PLAY TO THE FIRST TRICK (across):
+                  plays 1 (leads)   plays 2           plays 3           plays 4           plays 5           plays 6 (last)    
+   bids 1 (first) $+0.121 ±0.102    $-0.173 ±0.105    $-0.100 ±0.104    $-0.046 ±0.104    $-0.109 ±0.104    $-0.107 ±0.105    
+   bids 2        $+0.134 ±0.102    $-0.145 ±0.104    $-0.174 ±0.105    $-0.082 ±0.104    $-0.132 ±0.104    $-0.004 ±0.103    
+   bids 3        $+0.098 ±0.103    $-0.179 ±0.106    $-0.188 ±0.106    $-0.057 ±0.105    $-0.100 ±0.105    $+0.021 ±0.104    
+   bids 4        $+0.186 ±0.102    $-0.081 ±0.104    $+0.042 ±0.103    $+0.016 ±0.104    $+0.025 ±0.103    $+0.052 ±0.103    
+   bids 5        $+0.213 ±0.101    $-0.076 ±0.105    $-0.007 ±0.104    $-0.005 ±0.103    $+0.030 ±0.104    $+0.097 ±0.103    
+   bids 6 (last) $+0.281 ±0.100    $+0.016 ±0.104    $+0.047 ±0.103    $+0.103 ±0.102    $+0.115 ±0.102    $+0.165 ±0.102    
+BY WHEN YOU BID, averaged over every place in the first trick:
+   bids 1 (first)  $-0.069 ±0.070   makes 71.6%
+   bids 2         $-0.067 ±0.070   makes 71.9%
+   bids 3         $-0.067 ±0.072   makes 71.8%
+   bids 4         $+0.040 ±0.070   makes 73.0%
+   bids 5         $+0.042 ±0.069   makes 73.0%
+   bids 6 (last)  $+0.121 ±0.068   makes 73.7%
+BY WHERE YOU PLAY TO THE FIRST TRICK, averaged over every place in the bidding:
+   plays 1 (leads)  $+0.172 ±0.034   makes 74.4%
+   plays 2          $-0.106 ±0.034   makes 71.5%
+   plays 3          $-0.063 ±0.034   makes 71.9%
+   plays 4          $-0.012 ±0.034   makes 72.4%
+   plays 5          $-0.028 ±0.034   makes 72.2%
+   plays 6 (last)   $+0.037 ±0.034   makes 72.7%
+THE LAST BIDDER, same deals: leading the first trick minus playing last to it: $+0.116 ±0.118
+(bid simulations that gave up: 0.00%)
+
+=== 5 players, 10 cards: 5880 deals, each bid and played 6 ways ===
+TODAY'S GAME (dealer hooked, first bidder leads): money a deal by seat
+   bids 1 (first)  $+0.251 ±0.123   makes 68.8%
+   bids 2         $-0.065 ±0.128   makes 65.7%
+   bids 3         $+0.126 ±0.127   makes 67.0%
+   bids 4         $+0.111 ±0.125   makes 67.1%
+   bids 5 (last)  $-0.424 ±0.126   makes 64.5%
+NO HOOK, usual lead: last bidder $+0.021 ±0.121   (its change from today, same deals: $+0.445 ±0.086)
+NO HOOK, money a deal by WHEN YOU BID (down) and WHERE YOU PLAY TO THE FIRST TRICK (across):
+                  plays 1 (leads)   plays 2           plays 3           plays 4           plays 5 (last)    
+   bids 1 (first) $+0.107 ±0.120    $-0.026 ±0.122    $-0.045 ±0.121    $-0.134 ±0.122    $-0.029 ±0.123    
+   bids 2        $+0.079 ±0.122    $-0.127 ±0.123    $-0.137 ±0.123    $-0.072 ±0.122    $-0.044 ±0.122    
+   bids 3        $+0.192 ±0.121    $-0.155 ±0.123    $-0.001 ±0.123    $+0.048 ±0.123    $+0.043 ±0.122    
+   bids 4        $+0.110 ±0.121    $-0.081 ±0.120    $-0.029 ±0.121    $-0.001 ±0.122    $-0.112 ±0.122    
+   bids 5 (last) $+0.227 ±0.119    $-0.036 ±0.120    $+0.068 ±0.120    $+0.134 ±0.120    $+0.021 ±0.121    
+BY WHEN YOU BID, averaged over every place in the first trick:
+   bids 1 (first)  $-0.025 ±0.078   makes 68.3%
+   bids 2         $-0.060 ±0.079   makes 67.8%
+   bids 3         $+0.025 ±0.080   makes 68.4%
+   bids 4         $-0.023 ±0.078   makes 68.4%
+   bids 5 (last)  $+0.083 ±0.076   makes 69.5%
+BY WHERE YOU PLAY TO THE FIRST TRICK, averaged over every place in the bidding:
+   plays 1 (leads)  $+0.143 ±0.046   makes 70.1%
+   plays 2          $-0.085 ±0.047   makes 68.0%
+   plays 3          $-0.029 ±0.047   makes 68.2%
+   plays 4          $-0.005 ±0.047   makes 68.2%
+   plays 5 (last)   $-0.024 ±0.047   makes 67.9%
+THE LAST BIDDER, same deals: leading the first trick minus playing last to it: $+0.205 ±0.148
+(bid simulations that gave up: 0.00%)
+
+=== 6 players, 8 cards: 5880 deals, each bid and played 7 ways ===
+TODAY'S GAME (dealer hooked, first bidder leads): money a deal by seat
+   bids 1 (first)  $+0.300 ±0.114   makes 73.8%
+   bids 2         $+0.049 ±0.115   makes 71.1%
+   bids 3         $+0.063 ±0.116   makes 71.3%
+   bids 4         $+0.051 ±0.117   makes 71.5%
+   bids 5         $+0.026 ±0.116   makes 70.9%
+   bids 6 (last)  $-0.490 ±0.121   makes 67.5%
+NO HOOK, usual lead: last bidder $+0.194 ±0.111   (its change from today, same deals: $+0.684 ±0.089)
+NO HOOK, money a deal by WHEN YOU BID (down) and WHERE YOU PLAY TO THE FIRST TRICK (across):
+                  plays 1 (leads)   plays 2           plays 3           plays 4           plays 5           plays 6 (last)    
+   bids 1 (first) $+0.172 ±0.111    $-0.192 ±0.115    $-0.213 ±0.115    $-0.093 ±0.114    $+0.020 ±0.113    $-0.051 ±0.114    
+   bids 2        $+0.139 ±0.111    $-0.096 ±0.113    $-0.129 ±0.115    $-0.024 ±0.112    $-0.065 ±0.113    $-0.075 ±0.114    
+   bids 3        $+0.151 ±0.111    $-0.118 ±0.115    $-0.100 ±0.113    $-0.090 ±0.113    $+0.058 ±0.111    $-0.037 ±0.113    
+   bids 4        $+0.149 ±0.110    $-0.082 ±0.113    $-0.046 ±0.113    $-0.062 ±0.114    $+0.088 ±0.112    $+0.001 ±0.113    
+   bids 5        $+0.140 ±0.110    $-0.021 ±0.112    $-0.131 ±0.114    $+0.013 ±0.113    $-0.108 ±0.114    $+0.046 ±0.112    
+   bids 6 (last) $+0.277 ±0.111    $+0.038 ±0.111    $+0.067 ±0.112    $+0.118 ±0.112    $+0.063 ±0.112    $+0.194 ±0.111    
+BY WHEN YOU BID, averaged over every place in the first trick:
+   bids 1 (first)  $-0.060 ±0.074   makes 71.8%
+   bids 2         $-0.042 ±0.073   makes 71.9%
+   bids 3         $-0.023 ±0.071   makes 72.2%
+   bids 4         $+0.008 ±0.073   makes 72.8%
+   bids 5         $-0.010 ±0.072   makes 72.5%
+   bids 6 (last)  $+0.126 ±0.071   makes 73.7%
+BY WHERE YOU PLAY TO THE FIRST TRICK, averaged over every place in the bidding:
+   plays 1 (leads)  $+0.172 ±0.038   makes 74.5%
+   plays 2          $-0.079 ±0.039   makes 71.8%
+   plays 3          $-0.092 ±0.039   makes 71.6%
+   plays 4          $-0.023 ±0.039   makes 72.2%
+   plays 5          $+0.009 ±0.038   makes 72.4%
+   plays 6 (last)   $+0.013 ±0.039   makes 72.3%
+THE LAST BIDDER, same deals: leading the first trick minus playing last to it: $+0.083 ±0.133
+(bid simulations that gave up: 0.00%)

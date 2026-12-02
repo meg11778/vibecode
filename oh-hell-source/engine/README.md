@@ -1300,3 +1300,21 @@ expected with what happened. Sizes 6p6 and 6p8 (twice as often), 5p10, 4p10, 5p8
 its own choice against always-under and always-over on the same deals; what the other side would have made when it
 chose over, and when under; real over-minus-under by how strongly the simulation preferred one. Package
 `ohhell-hookeddealer.zip` sent to Matt.
+
+### 2 Dec 2026 (afternoon): first-lead test, FINAL (2,351 batches, about 5,880 deals a size, no duplicates)
+
+`lead-test/results-laptop-2026-12-02.jsonl`, `summary-laptop-2026-12-02.txt`. DEALER PUZZLE ANSWERED: it is the hook.
+- Price of the hook (no hook minus today, same deals, seats ahead bidding identically): $0.19 ±0.07 (4p10),
+  $0.45 ±0.09 (5p10), $0.71 ±0.09 (6p6), $0.68 ±0.09 (6p8). Dealer today: -$0.07, -$0.42, -$0.55, -$0.49.
+  Unhooked last bidder, usual lead: +$0.12 ±0.12, +$0.02 ±0.12, +$0.17 ±0.10, +$0.19 ±0.11.
+- The hook takes the wanted bid in 25-27% of deals at every size; cost each time $0.75 ±0.30, $1.62 ±0.30,
+  $2.70 ±0.31, $2.68 ±0.33. In those deals the dealer makes 51/58/46/53% hooked against 63/74/78/80% free.
+- By when you bid, no hook, averaged over first-trick places: the last bidder is the best seat: +$0.18 ±0.08 (4p10),
+  +$0.08 ±0.08 (5p10), +$0.12 ±0.07 (6p6), +$0.13 ±0.07 (6p8); all other seats within $0.08 of zero.
+- By where you play to the first trick: leading +$0.19 ±0.05, +$0.14 ±0.05, +$0.17 ±0.03, +$0.17 ±0.04; second
+  -$0.08 to -$0.11; third -$0.03 to -$0.09; later places within $0.04 of zero.
+- When barred the dealer goes one over 41/51/59/62%; cost when over $1.13, $2.74, $3.52, $3.67, when under $0.49,
+  $0.45, $1.52, $1.12 (different hands; the hooked-dealer test, now running, plays both sides of each).
+- SUPERSEDED: the 1 Dec hook test's 6p8 price ($0.07) and everything built on "the unhooked dealer's value fell".
+- Limits: prices the hook at today's auctions (other seats still bid expecting a hooked dealer and the usual lead);
+  bots against bots only.
