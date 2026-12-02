@@ -1244,3 +1244,25 @@ first leader is changed inside both play-out routines, so each bidder's simulati
 equals lead 0 with seats rotated (0 mismatches in 1,360 play-outs). All bids use the walking sampler. Not covered:
 the bidding network's picture of the other seats still assumes the usual lead and a hooked dealer. Sizes 5p10, 6p8,
 6p6, 4p10; seeds 88000000+k. Package `ohhell-leadtest.zip` sent to Matt.
+
+### 2 Dec 2026: walking-bid test, full run (64,460 deals) - walking bid sampler SWITCHED ON
+
+`bid-walk-test/results-laptop-2026-12-01.jsonl` (3,223 batches, no duplicates; about 10,740 deals a size),
+`summary-laptop-2026-12-01.txt`.
+- Give-ups (today's simulation takes the plain network bid): 10.4% of bids at 6p8, 4.5% at 6p6, 4.3% at 5p10, 2.3% at
+  5p8, 0.1-0.3% at 4 players; another 3-21% rested on under 100 deals' worth. Walking: 0% and 0%, and quicker
+  (6p6 0.63 s against 0.91 s a bid; 5p10 1.00 against 1.10).
+- Only the dealer walking, dealer's change a deal: -$0.019 ±0.051 (4p10), +$0.040 ±0.040 (4p7), +$0.059 ±0.052
+  (5p10), +$0.023 ±0.045 (5p8), +$0.043 ±0.036 (6p6), +$0.020 ±0.046 (6p8). Pooled +$0.028 ±0.019; five and six
+  players +$0.036 ±0.023.
+- Every seat walking: dealer pooled +$0.003 ±0.035. The seat before the dealer gains at the two biggest sizes
+  (+$0.105 ±0.090 at 5p10, +$0.101 ±0.081 at 6p8) but not at 5p8 or 6p6; 30 seat-by-size comparisons, so two just
+  clear of zero is not evidence by itself. Nothing clearly worse.
+- The dealer's deficit is unchanged: -$0.46/-0.49 (5p10), -$0.31/-0.29 (5p8), -$0.50/-0.49 (6p6), -$0.62/-0.67
+  (6p8) as today/walking; makes its bid 6-8 points less often than the other seats. Four players: -$0.04 to -$0.18.
+- DECISION: `SIMBID_CHAIN=true` in `simbid_block.js`, published. Reasons: removes a known failure, quicker, small
+  measured gain for the dealer, nothing worse. It is a tidy-up worth two to four cents to the dealer, not the answer
+  to the dealer puzzle. Test `browser-tests/bid_walk.js` (walks with bids ahead, never gives up, first bidder does
+  not walk, dealer never makes the barred bid, `{chain:false}` gives the old way back).
+- NOT re-measured after the switch: seat-value maps, the hook's price, the calculator (`ohhell.html` has its own
+  simulation and is unchanged). The reports' bid verdicts use the same simulation, so they change with it.

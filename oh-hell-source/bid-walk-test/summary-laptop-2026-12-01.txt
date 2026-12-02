@@ -1,0 +1,66 @@
+
+=== 4 players, 10 cards: 10760 deals, each bid three ways ===
+today's simulation: gave up and took the plain network bid 0.3% of bids, rested on under 100 deals' worth in another 4.5%; 0.82 s a bid.   walking: 0.0% and 0.0%; 0.76 s a bid
+hands overbid: today 22.3%, walking 22.6%.   bids that differ between the two: 25.4%
+EVERY SEAT WALKING against every seat as today (money a hand; the seats sum to zero in each):
+   seat 1 (first)   today $+0.174 ±0.090  makes 58.9%   walking $+0.186 ±0.090  makes 58.9%   change $+0.012 ±0.083
+   seat 2          today $-0.137 ±0.091  makes 55.9%   walking $-0.113 ±0.091  makes 56.2%   change $+0.023 ±0.087
+   seat 3          today $-0.000 ±0.091  makes 56.8%   walking $-0.014 ±0.091  makes 56.6%   change $-0.014 ±0.087
+   seat 4 (dealer) today $-0.037 ±0.091  makes 57.1%   walking $-0.058 ±0.091  makes 56.9%   change $-0.021 ±0.088
+ONLY THE DEALER WALKING (seats ahead as today): dealer $-0.056 ±0.091  makes 57.0%   change from today $-0.019 ±0.051   (its bid differs in 20.1% of deals)
+
+=== 4 players, 7 cards: 10780 deals, each bid three ways ===
+today's simulation: gave up and took the plain network bid 0.1% of bids, rested on under 100 deals' worth in another 3.1%; 0.59 s a bid.   walking: 0.0% and 0.0%; 0.48 s a bid
+hands overbid: today 24.7%, walking 24.5%.   bids that differ between the two: 20.1%
+EVERY SEAT WALKING against every seat as today (money a hand; the seats sum to zero in each):
+   seat 1 (first)   today $+0.146 ±0.084  makes 59.6%   walking $+0.131 ±0.085  makes 59.4%   change $-0.015 ±0.069
+   seat 2          today $-0.040 ±0.085  makes 57.4%   walking $-0.060 ±0.084  makes 57.0%   change $-0.020 ±0.073
+   seat 3          today $+0.076 ±0.086  makes 58.6%   walking $+0.028 ±0.085  makes 57.9%   change $-0.048 ±0.073
+   seat 4 (dealer) today $-0.182 ±0.088  makes 56.3%   walking $-0.099 ±0.087  makes 57.0%   change $+0.083 ±0.076
+ONLY THE DEALER WALKING (seats ahead as today): dealer $-0.142 ±0.088  makes 56.8%   change from today $+0.040 ±0.040   (its bid differs in 13.2% of deals)
+
+=== 5 players, 10 cards: 10720 deals, each bid three ways ===
+today's simulation: gave up and took the plain network bid 4.3% of bids, rested on under 100 deals' worth in another 18.0%; 1.10 s a bid.   walking: 0.0% and 0.0%; 1.00 s a bid
+hands overbid: today 23.8%, walking 22.6%.   bids that differ between the two: 21.9%
+EVERY SEAT WALKING against every seat as today (money a hand; the seats sum to zero in each):
+   seat 1 (first)   today $+0.236 ±0.092  makes 67.9%   walking $+0.276 ±0.092  makes 68.4%   change $+0.040 ±0.087
+   seat 2          today $+0.085 ±0.094  makes 66.4%   walking $+0.025 ±0.094  makes 66.0%   change $-0.060 ±0.091
+   seat 3          today $+0.034 ±0.094  makes 66.0%   walking $-0.021 ±0.094  makes 65.4%   change $-0.055 ±0.092
+   seat 4          today $+0.105 ±0.094  makes 66.4%   walking $+0.210 ±0.093  makes 67.4%   change $+0.105 ±0.090
+   seat 5 (dealer) today $-0.460 ±0.095  makes 63.6%   walking $-0.491 ±0.095  makes 63.7%   change $-0.031 ±0.096
+ONLY THE DEALER WALKING (seats ahead as today): dealer $-0.401 ±0.095  makes 64.4%   change from today $+0.059 ±0.052   (its bid differs in 18.9% of deals)
+
+=== 5 players, 8 cards: 10740 deals, each bid three ways ===
+today's simulation: gave up and took the plain network bid 2.3% of bids, rested on under 100 deals' worth in another 15.6%; 0.92 s a bid.   walking: 0.0% and 0.0%; 0.75 s a bid
+hands overbid: today 21.3%, walking 20.3%.   bids that differ between the two: 19.1%
+EVERY SEAT WALKING against every seat as today (money a hand; the seats sum to zero in each):
+   seat 1 (first)   today $+0.266 ±0.085  makes 68.0%   walking $+0.198 ±0.086  makes 67.4%   change $-0.068 ±0.077
+   seat 2          today $-0.101 ±0.087  makes 64.4%   walking $-0.099 ±0.087  makes 64.3%   change $+0.003 ±0.080
+   seat 3          today $-0.034 ±0.088  makes 64.8%   walking $-0.005 ±0.088  makes 65.1%   change $+0.029 ±0.082
+   seat 4          today $+0.181 ±0.086  makes 66.9%   walking $+0.195 ±0.086  makes 66.9%   change $+0.014 ±0.080
+   seat 5 (dealer) today $-0.313 ±0.090  makes 63.2%   walking $-0.290 ±0.089  makes 63.4%   change $+0.023 ±0.087
+ONLY THE DEALER WALKING (seats ahead as today): dealer $-0.290 ±0.089  makes 63.5%   change from today $+0.023 ±0.045   (its bid differs in 15.6% of deals)
+
+=== 6 players, 6 cards: 10740 deals, each bid three ways ===
+today's simulation: gave up and took the plain network bid 4.5% of bids, rested on under 100 deals' worth in another 18.5%; 0.91 s a bid.   walking: 0.0% and 0.0%; 0.63 s a bid
+hands overbid: today 24.2%, walking 23.5%.   bids that differ between the two: 13.0%
+EVERY SEAT WALKING against every seat as today (money a hand; the seats sum to zero in each):
+   seat 1 (first)   today $+0.116 ±0.078  makes 72.2%   walking $+0.174 ±0.077  makes 72.8%   change $+0.059 ±0.061
+   seat 2          today $+0.011 ±0.079  makes 70.9%   walking $-0.027 ±0.080  makes 70.7%   change $-0.038 ±0.066
+   seat 3          today $+0.065 ±0.079  makes 71.7%   walking $+0.062 ±0.078  makes 71.7%   change $-0.003 ±0.066
+   seat 4          today $+0.125 ±0.078  makes 72.2%   walking $+0.135 ±0.078  makes 72.3%   change $+0.011 ±0.067
+   seat 5          today $+0.181 ±0.078  makes 72.6%   walking $+0.144 ±0.078  makes 72.2%   change $-0.037 ±0.067
+   seat 6 (dealer) today $-0.497 ±0.084  makes 66.3%   walking $-0.489 ±0.085  makes 66.4%   change $+0.008 ±0.075
+ONLY THE DEALER WALKING (seats ahead as today): dealer $-0.454 ±0.084  makes 66.9%   change from today $+0.043 ±0.036   (its bid differs in 9.8% of deals)
+
+=== 6 players, 8 cards: 10720 deals, each bid three ways ===
+today's simulation: gave up and took the plain network bid 10.4% of bids, rested on under 100 deals' worth in another 20.9%; 1.11 s a bid.   walking: 0.0% and 0.0%; 0.92 s a bid
+hands overbid: today 22.6%, walking 21.2%.   bids that differ between the two: 17.1%
+EVERY SEAT WALKING against every seat as today (money a hand; the seats sum to zero in each):
+   seat 1 (first)   today $+0.304 ±0.083  makes 73.9%   walking $+0.296 ±0.083  makes 73.9%   change $-0.007 ±0.077
+   seat 2          today $-0.069 ±0.086  makes 70.1%   walking $-0.060 ±0.086  makes 70.2%   change $+0.009 ±0.082
+   seat 3          today $+0.081 ±0.086  makes 71.3%   walking $+0.026 ±0.086  makes 70.8%   change $-0.055 ±0.080
+   seat 4          today $+0.124 ±0.086  makes 72.0%   walking $+0.125 ±0.086  makes 71.9%   change $+0.001 ±0.080
+   seat 5          today $+0.177 ±0.085  makes 72.4%   walking $+0.278 ±0.085  makes 73.2%   change $+0.101 ±0.081
+   seat 6 (dealer) today $-0.618 ±0.091  makes 66.2%   walking $-0.666 ±0.090  makes 65.9%   change $-0.048 ±0.090
+ONLY THE DEALER WALKING (seats ahead as today): dealer $-0.598 ±0.090  makes 66.4%   change from today $+0.020 ±0.046   (its bid differs in 15.7% of deals)

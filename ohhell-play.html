@@ -3164,8 +3164,10 @@ function bidNetBid(P,n,turned,pos,hand,prior){ const p=bidNetProbs(P,n,turned,po
    Uses the engine's globals; touches nothing on the page. */
 /* "net": the bidding network models the other bidders where it covers the table; "formula": the bid formula does. */
 let SIMBID_MODEL="net";      // since 17 Nov 2026: measured better at every table size tried (bid-network/bidder-test)
-/* Deals that fit the bids ahead, by walking (1 Dec 2026, Matt Glassman's project). NOT IN USE until a money run says
-   so (SIMBID_CHAIN is false).
+/* Deals that fit the bids ahead, by walking (1 Dec 2026, Matt Glassman's project). IN USE since 2 Dec 2026
+   (SIMBID_CHAIN is true) after a money run of 64,460 deals: the old way gave up on up to 10% of bids (6 players
+   8 cards), this never does and is 10 to 30% quicker; the dealer gains $0.028 +/-0.019 a deal with it, nothing is
+   clearly worse. It does NOT explain the dealer's deficit at five and six players, which is unchanged.
    The simulation below draws whole deals and weighs each by how well it explains every bid already made. With four or
    five bids ahead almost all the weight lands on a handful of deals: the dealer's simulation at 6 players 8 cards
    rested on about 55 deals' worth, and half the time on fewer than 25, when it gives up and takes the bidding
@@ -3173,7 +3175,7 @@ let SIMBID_MODEL="net";      // since 17 Nov 2026: measured better at every tabl
    before it: it was, because it was bidding half blind.) But the weight is a product of one factor for each seat that
    has bid. So this keeps one whole deal and changes it a swap at a time, keeping each swap with a chance equal to the
    ratio of those seats' factors: the same walk as the card reading's readChain. Every deal it returns counts fully. */
-let SIMBID_CHAIN=false;
+let SIMBID_CHAIN=true;
 function simChainDeals(hand, pool, n, P, pos, prior, turned, K, rng){
   const N=pool.length, nC=3, steps=Math.max(900, Math.round(SIMBID_CHAIN_STEPS*K/nC)), warm=Math.round(steps*0.3), per=Math.ceil(K/nC), picks=[];
   const memo=[]; for(let s=0;s<pos;s++) memo.push(new Map());
