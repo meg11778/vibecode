@@ -1283,3 +1283,20 @@ the bidding network's picture of the other seats still assumes the usual lead an
   at six players; the rest near zero. A real but smaller effect, and the dealer never leads.
 - Partial run; full file to come. Caveat as built: the bidding network's picture of the other seats assumes the
   usual lead and a hooked dealer.
+
+### 2 Dec 2026 (midday): first-lead test at 1,820 batches; hooked-dealer test built
+
+First-lead test, about 4,550 deals a size (still partial): price of the hook $0.21 ±0.08 (4p10), $0.42 ±0.10 (5p10),
+$0.74 ±0.10 (6p6), $0.66 ±0.10 (6p8); unhooked last bidder +$0.13 ±0.13, +$0.02 ±0.14, +$0.19 ±0.12, +$0.20 ±0.13.
+The hook takes the wanted bid in 25-27% of deals at every size, costing $0.84, $1.53, $2.81, $2.61 each time.
+Leading the first trick +$0.13 to +$0.19; playing second or third -$0.07 to -$0.11.
+When barred the bots' dealer goes one over 41% (4p10), 49% (5p10), 61% (6p6, 6p8); cost when over $1.26, $2.71,
+$3.54, $3.73, when under $0.55, $0.39, $1.69, $0.90. Not evidence of a wrong choice (different hands).
+
+Hooked-dealer test (`hooked-dealer-test/`: `hooked.js`, `overnight.js`, `summary.js`): on every deal the dealer's
+legal and free bids are found; the real cards are then played with the dealer bidding one under the barred number,
+one over, the barred number, and its own choice. Also kept: the dealer's simulation table, to compare what it
+expected with what happened. Sizes 6p6 and 6p8 (twice as often), 5p10, 4p10, 5p8, 6p5; seeds 89000000+k. Reads out:
+its own choice against always-under and always-over on the same deals; what the other side would have made when it
+chose over, and when under; real over-minus-under by how strongly the simulation preferred one. Package
+`ohhell-hookeddealer.zip` sent to Matt.
