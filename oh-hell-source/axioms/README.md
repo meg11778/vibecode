@@ -480,3 +480,11 @@ best bid for 53% of them (one 39%, two 7%, three 1%). 36 hands across the bands 
 - A zero here is worth at most about $1.20 and breaks even at about 80% made; below that the best bid only limits the
   loss. The next best bid (one, nearly always) is $0.4 to $5.9 worse.
 - Limits: plain network play; bots; the first seat's zero is modelled by the bidding network.
+
+Same spot, best bid ONE (`summary_one_5p3.txt`; 34 screened hands verified at 20,000 deals, 33 stayed one bids).
+One made / worth: AS 3H 2C 97% +$3.61; AS 8C 3C 91% +$3.14; KS 7C 2C 85% +$2.48; AS 5H 9D 81% +$2.39; JS 2S 4D 79%
++$1.89; KS 7H 6D 75% +$1.64; 10S 4S 4D 73% +$1.43; KS 5H JC 69% +$1.21; 3S 2S 2C 64% +$0.39; 10S 8C 6C 60% +$0.10;
+AS KD JD 55% +$0.47; 4S 2S QC 54% -$0.47; 5H KD AC 48% -$1.14; 9H AD AC 45% -$1.30; KH KD 7C 42% -$1.66;
+QH AD AC 39% -$1.76. A near-lock one is worth three times the locked zero ($3.61 against $1.22). Break-even is about
+58% made for small-trump hands and lower with the trump ace (which usually goes over when it misses). The best bid is
+not always the safest: with KH KD 7C zero is made 48% against 42% for one, yet one loses $0.47 less.
