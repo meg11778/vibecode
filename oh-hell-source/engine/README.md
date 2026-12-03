@@ -1318,3 +1318,24 @@ chose over, and when under; real over-minus-under by how strongly the simulation
 - SUPERSEDED: the 1 Dec hook test's 6p8 price ($0.07) and everything built on "the unhooked dealer's value fell".
 - Limits: prices the hook at today's auctions (other seats still bid expecting a hooked dealer and the usual lead);
   bots against bots only.
+
+### 3 Dec 2026: hooked-dealer test (4,771 batches, 95,420 deals, no duplicates) - the dealer picks the right side; the cost is losing ZERO
+
+`hooked-dealer-test/results-laptop-2026-12-03.jsonl`, `summary-laptop-2026-12-03.txt`.
+- Price of the hook, six sizes: $0.29 ±0.05 (4p10), $0.45 ±0.06 (5p8), $0.56 ±0.06 (5p10), $0.80 ±0.07 (6p5),
+  $0.69 ±0.05 (6p6), $0.65 ±0.04 (6p8); it takes the wanted bid in 25-31% of deals.
+- THE DEALER'S CHOICE OF SIDE IS RIGHT. Where both one under and one over are possible, its own choice beats always
+  under by $0.31 ±0.15 (4p10), $0.44 (5p8), $0.45 (5p10), $0.90 (6p5), $0.75 ±0.12 (6p6), $0.65 ±0.13 (6p8), and
+  always over by $0.91 to $1.20. When it chose over, under would have been $1.0 to $2.6 worse; when under, over $1.3
+  to $1.9 worse. Its simulation's expectations match the real cards within about $0.2 for the bid it makes (the side
+  it rejects when going under turns out $0.4-0.5 better than expected, not enough to change the choice). Close
+  calls (rated within $0.50) show no usable bias, all sizes pooled: +$0.34 ±0.37 and +$0.52 ±0.38 for over.
+- It goes UNDER about two times in three (65-68%) when it has the choice. The "61% over at six players" in the
+  first-lead reading was mostly deals where ZERO was barred and one is the only neighbour.
+- WHERE THE MONEY GOES: barred from zero in 3.3% of deals (4p10), 7.1% (5p8), 8.7% (5p10), 12.4% (6p5), 10.5%
+  (6p6), 10.2% (6p8), costing $3.8 to $4.8 each time (zero would make 76-88%; the forced one makes 55/52/60/36/40/50%)
+  = $0.13, $0.29, $0.42, $0.52, $0.46, $0.49 a deal. Barred from one or more: 15-22% of deals at $0.7 to $1.6 each =
+  $0.14 to $0.29 a deal. So at five and six players two thirds to three quarters of the hook's price is losing zero.
+- No change to the game: nothing to fix in the dealer's bidding. Untested: whether a dealer forced off zero could
+  PLAY the hand better than the plain network (it makes its forced one only 36-50% at six players); whether the seat
+  before the dealer gains by bidding to leave zero barred. Bots against bots only.

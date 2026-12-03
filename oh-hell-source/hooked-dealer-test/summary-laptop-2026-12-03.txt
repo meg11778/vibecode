@@ -1,0 +1,156 @@
+
+=== 6 players, 5 cards: 11920 deals; the hook takes the wanted bid in 3638 (30.5%) ===
+What the hook costs on those deals (wanted bid minus the bid made, real cards): $+2.629 ±0.203   = $+0.802 ±0.066 over all deals
+  BARRED FROM ZERO: 12.4% of deals, cost each time $+4.159 ±0.296 = $0.515 a deal; zero would make 87.6%, the forced bid makes 35.5%
+  BARRED FROM ONE OR MORE: 18.1% of deals, cost each time $+1.584 ±0.266 = $0.287 a deal; the wanted bid would make 68.1%, the bid made makes 48.6%
+Where both one under and one over are possible (2155 deals): the dealer goes over 35.2%, under 64.5%, further away 0.3%
+  THE SAME DEALS PLAYED EVERY WAY, dealer's money and how often it makes:
+     its own choice   $-1.857 ±0.192   makes 48.7%
+     always one under $-2.753 ±0.173   makes 38.9%
+     always one over  $-3.056 ±0.206   makes 32.6%
+     the barred bid   $-0.280 ±0.171   makes 68.1%
+  always under minus its own choice: $-0.896 ±0.156      always over minus its own choice: $-1.199 ±0.216
+  when it chose OVER  (759): under would have been $-2.579 ±0.416 better.   Over made 47.0%, under would have made 18.8%
+  when it chose UNDER (1389): over would have been  $-1.854 ±0.330 better.   Under made 49.7%, over would have made 24.8%
+  EXPECTED AGAINST REAL when it chose over: its bid: expected $-1.74 and 45% made, real $-1.62 and 47.0%;   the other side: expected $-3.90 and 21%, real $-4.19 and 18.9%
+  EXPECTED AGAINST REAL when it chose under: its bid: expected $-1.82 and 51% made, real $-1.99 and 49.7%;   the other side: expected $-4.04 and 22%, real $-3.84 and 24.8%
+  BY HOW MUCH BETTER ITS SIMULATION RATED OVER THAN UNDER (real over minus real under on those deals):
+     rated under by $2 or more      785 deals   real $-2.783 ±0.416
+     rated under by $1 to $2        328 deals   real $-1.243 ±0.701
+     rated under by $0.5 to $1      135 deals   real $+0.040 ±1.047
+     rated under by $0 to $0.5      140 deals   real $+0.126 ±1.095
+     rated over by $0 to $0.5       121 deals   real $+0.628 ±1.114
+     rated over by $0.5 to $1        99 deals   real $+1.579 ±1.135
+     rated over by $1 to $2         165 deals   real $+1.901 ±0.881
+     rated over by $2 or more       374 deals   real $+3.736 ±0.559
+(bid simulations that gave up: 0)
+
+=== 4 players, 10 cards: 11920 deals; the hook takes the wanted bid in 2971 (24.9%) ===
+What the hook costs on those deals (wanted bid minus the bid made, real cards): $+1.163 ±0.216   = $+0.290 ±0.054 over all deals
+  BARRED FROM ZERO: 3.3% of deals, cost each time $+3.817 ±0.675 = $0.125 a deal; zero would make 76.0%, the forced bid makes 54.5%
+  BARRED FROM ONE OR MORE: 21.6% of deals, cost each time $+0.761 ±0.222 = $0.165 a deal; the wanted bid would make 63.9%, the bid made makes 50.3%
+Where both one under and one over are possible (2580 deals): the dealer goes over 30.3%, under 66.8%, further away 2.9%
+  THE SAME DEALS PLAYED EVERY WAY, dealer's money and how often it makes:
+     its own choice   $-1.191 ±0.186   makes 50.3%
+     always one under $-1.497 ±0.179   makes 48.0%
+     always one over  $-2.198 ±0.198   makes 35.2%
+     the barred bid   $-0.430 ±0.154   makes 63.9%
+  always under minus its own choice: $-0.306 ±0.145      always over minus its own choice: $-1.007 ±0.209
+  when it chose OVER  (781): under would have been $-0.987 ±0.458 better.   Over made 49.6%, under would have made 41.6%
+  when it chose UNDER (1723): over would have been  $-1.411 ±0.303 better.   Under made 51.2%, over would have made 29.4%
+  EXPECTED AGAINST REAL when it chose over: its bid: expected $-0.96 and 49% made, real $-1.08 and 48.9%;   the other side: expected $-2.07 and 39%, real $-2.06 and 40.7%
+  EXPECTED AGAINST REAL when it chose under: its bid: expected $-1.18 and 51% made, real $-1.30 and 51.4%;   the other side: expected $-2.64 and 31%, real $-2.72 and 29.5%
+  BY HOW MUCH BETTER ITS SIMULATION RATED OVER THAN UNDER (real over minus real under on those deals):
+     rated under by $2 or more      494 deals   real $-2.435 ±0.533
+     rated under by $1 to $2        589 deals   real $-1.690 ±0.525
+     rated under by $0.5 to $1      311 deals   real $-0.709 ±0.682
+     rated under by $0 to $0.5      298 deals   real $-0.009 ±0.762
+     rated over by $0 to $0.5       224 deals   real $+0.093 ±0.877
+     rated over by $0.5 to $1       184 deals   real $+0.228 ±0.958
+     rated over by $1 to $2         232 deals   real $+1.345 ±0.802
+     rated over by $2 or more       112 deals   real $+3.379 ±1.103
+(bid simulations that gave up: 0)
+
+=== 6 players, 6 cards: 23860 deals; the hook takes the wanted bid in 6476 (27.1%) ===
+What the hook costs on those deals (wanted bid minus the bid made, real cards): $+2.554 ±0.155   = $+0.693 ±0.045 over all deals
+  BARRED FROM ZERO: 10.5% of deals, cost each time $+4.382 ±0.238 = $0.458 a deal; zero would make 87.9%, the forced bid makes 40.3%
+  BARRED FROM ONE OR MORE: 16.7% of deals, cost each time $+1.410 ±0.195 = $0.235 a deal; the wanted bid would make 69.6%, the bid made makes 50.4%
+Where both one under and one over are possible (3980 deals): the dealer goes over 34.8%, under 64.7%, further away 0.5%
+  THE SAME DEALS PLAYED EVERY WAY, dealer's money and how often it makes:
+     its own choice   $-1.788 ±0.148   makes 50.3%
+     always one under $-2.535 ±0.137   makes 42.1%
+     always one over  $-2.849 ±0.158   makes 36.9%
+     the barred bid   $-0.378 ±0.125   makes 69.6%
+  always under minus its own choice: $-0.747 ±0.122      always over minus its own choice: $-1.060 ±0.168
+  when it chose OVER  (1384): under would have been $-2.184 ±0.335 better.   Over made 49.1%, under would have made 25.0%
+  when it chose UNDER (2576): over would have been  $-1.623 ±0.256 better.   Under made 51.2%, over would have made 30.6%
+  EXPECTED AGAINST REAL when it chose over: its bid: expected $-1.86 and 47% made, real $-1.67 and 49.0%;   the other side: expected $-3.86 and 24%, real $-3.85 and 25.0%
+  EXPECTED AGAINST REAL when it chose under: its bid: expected $-1.73 and 52% made, real $-1.85 and 51.1%;   the other side: expected $-3.84 and 27%, real $-3.47 and 30.6%
+  BY HOW MUCH BETTER ITS SIMULATION RATED OVER THAN UNDER (real over minus real under on those deals):
+     rated under by $2 or more     1382 deals   real $-2.662 ±0.339
+     rated under by $1 to $2        658 deals   real $-0.967 ±0.516
+     rated under by $0.5 to $1      285 deals   real $-0.270 ±0.757
+     rated under by $0 to $0.5      249 deals   real $+0.852 ±0.806
+     rated over by $0 to $0.5       226 deals   real $+0.611 ±0.904
+     rated over by $0.5 to $1       224 deals   real $+0.374 ±0.875
+     rated over by $1 to $2         362 deals   real $+2.005 ±0.635
+     rated over by $2 or more       570 deals   real $+3.632 ±0.472
+(bid simulations that gave up: 0)
+
+=== 5 players, 8 cards: 11920 deals; the hook takes the wanted bid in 2918 (24.5%) ===
+What the hook costs on those deals (wanted bid minus the bid made, real cards): $+1.844 ±0.228   = $+0.451 ±0.058 over all deals
+  BARRED FROM ZERO: 7.1% of deals, cost each time $+4.038 ±0.435 = $0.287 a deal; zero would make 83.3%, the forced bid makes 51.8%
+  BARRED FROM ONE OR MORE: 17.4% of deals, cost each time $+0.948 ±0.257 = $0.165 a deal; the wanted bid would make 68.5%, the bid made makes 53.5%
+Where both one under and one over are possible (2072 deals): the dealer goes over 31.6%, under 66.7%, further away 1.6%
+  THE SAME DEALS PLAYED EVERY WAY, dealer's money and how often it makes:
+     its own choice   $-1.493 ±0.207   makes 53.5%
+     always one under $-1.927 ±0.199   makes 48.4%
+     always one over  $-2.465 ±0.221   makes 40.2%
+     the barred bid   $-0.545 ±0.169   makes 68.5%
+  always under minus its own choice: $-0.435 ±0.166      always over minus its own choice: $-0.972 ±0.243
+  when it chose OVER  (655): under would have been $-1.467 ±0.506 better.   Over made 50.7%, under would have made 33.1%
+  when it chose UNDER (1383): over would have been  $-1.436 ±0.357 better.   Under made 55.2%, over would have made 35.4%
+  EXPECTED AGAINST REAL when it chose over: its bid: expected $-1.51 and 51% made, real $-1.62 and 50.9%;   the other side: expected $-3.13 and 32%, real $-3.09 and 32.9%
+  EXPECTED AGAINST REAL when it chose under: its bid: expected $-1.45 and 54% made, real $-1.43 and 55.2%;   the other side: expected $-3.22 and 32%, real $-2.85 and 35.5%
+  BY HOW MUCH BETTER ITS SIMULATION RATED OVER THAN UNDER (real over minus real under on those deals):
+     rated under by $2 or more      557 deals   real $-2.444 ±0.542
+     rated under by $1 to $2        430 deals   real $-1.140 ±0.653
+     rated under by $0.5 to $1      205 deals   real $-0.339 ±0.918
+     rated under by $0 to $0.5      183 deals   real $-0.234 ±0.981
+     rated over by $0 to $0.5       146 deals   real $+0.015 ±1.096
+     rated over by $0.5 to $1       117 deals   real $+1.058 ±1.201
+     rated over by $1 to $2         178 deals   real $+1.355 ±0.993
+     rated over by $2 or more       205 deals   real $+2.850 ±0.815
+(bid simulations that gave up: 0)
+
+=== 5 players, 10 cards: 11940 deals; the hook takes the wanted bid in 3381 (28.3%) ===
+What the hook costs on those deals (wanted bid minus the bid made, real cards): $+1.959 ±0.214   = $+0.555 ±0.063 over all deals
+  BARRED FROM ZERO: 8.7% of deals, cost each time $+4.798 ±0.400 = $0.416 a deal; zero would make 85.9%, the forced bid makes 59.5%
+  BARRED FROM ONE OR MORE: 19.6% of deals, cost each time $+0.706 ±0.235 = $0.139 a deal; the wanted bid would make 70.3%, the bid made makes 56.9%
+Where both one under and one over are possible (2346 deals): the dealer goes over 29.8%, under 65.8%, further away 4.5%
+  THE SAME DEALS PLAYED EVERY WAY, dealer's money and how often it makes:
+     its own choice   $-1.518 ±0.197   makes 56.9%
+     always one under $-1.970 ±0.191   makes 54.3%
+     always one over  $-2.427 ±0.213   makes 43.7%
+     the barred bid   $-0.812 ±0.159   makes 70.3%
+  always under minus its own choice: $-0.452 ±0.157      always over minus its own choice: $-0.908 ±0.233
+  when it chose OVER  (698): under would have been $-1.529 ±0.482 better.   Over made 53.3%, under would have made 41.7%
+  when it chose UNDER (1543): over would have been  $-1.280 ±0.341 better.   Under made 59.6%, over would have made 40.2%
+  EXPECTED AGAINST REAL when it chose over: its bid: expected $-1.68 and 52% made, real $-1.63 and 53.0%;   the other side: expected $-3.04 and 41%, real $-3.24 and 40.4%
+  EXPECTED AGAINST REAL when it chose under: its bid: expected $-1.57 and 58% made, real $-1.46 and 59.2%;   the other side: expected $-3.24 and 35%, real $-2.72 and 40.2%
+  BY HOW MUCH BETTER ITS SIMULATION RATED OVER THAN UNDER (real over minus real under on those deals):
+     rated under by $2 or more      545 deals   real $-2.842 ±0.535
+     rated under by $1 to $2        453 deals   real $-0.962 ±0.631
+     rated under by $0.5 to $1      248 deals   real $-0.423 ±0.860
+     rated under by $0 to $0.5      215 deals   real $+1.186 ±0.942
+     rated over by $0 to $0.5       186 deals   real $+0.597 ±0.952
+     rated over by $0.5 to $1       153 deals   real $+0.307 ±1.001
+     rated over by $1 to $2         191 deals   real $+1.832 ±0.937
+     rated over by $2 or more       146 deals   real $+3.856 ±0.931
+(bid simulations that gave up: 0)
+
+=== 6 players, 8 cards: 23860 deals; the hook takes the wanted bid in 6030 (25.3%) ===
+What the hook costs on those deals (wanted bid minus the bid made, real cards): $+2.574 ±0.163   = $+0.651 ±0.043 over all deals
+  BARRED FROM ZERO: 10.2% of deals, cost each time $+4.769 ±0.259 = $0.485 a deal; zero would make 87.2%, the forced bid makes 49.7%
+  BARRED FROM ONE OR MORE: 15.1% of deals, cost each time $+1.097 ±0.194 = $0.166 a deal; the wanted bid would make 71.6%, the bid made makes 55.8%
+Where both one under and one over are possible (3604 deals): the dealer goes over 31.2%, under 67.6%, further away 1.3%
+  THE SAME DEALS PLAYED EVERY WAY, dealer's money and how often it makes:
+     its own choice   $-1.758 ±0.159   makes 55.8%
+     always one under $-2.407 ±0.154   makes 48.9%
+     always one over  $-2.809 ±0.170   makes 42.0%
+     the barred bid   $-0.661 ±0.131   makes 71.6%
+  always under minus its own choice: $-0.649 ±0.127      always over minus its own choice: $-1.051 ±0.186
+  when it chose OVER  (1123): under would have been $-2.052 ±0.387 better.   Over made 54.8%, under would have made 32.4%
+  when it chose UNDER (2435): over would have been  $-1.483 ±0.271 better.   Under made 56.3%, over would have made 36.6%
+  EXPECTED AGAINST REAL when it chose over: its bid: expected $-1.93 and 52% made, real $-1.78 and 54.7%;   the other side: expected $-3.77 and 31%, real $-3.82 and 32.3%
+  EXPECTED AGAINST REAL when it chose under: its bid: expected $-1.73 and 57% made, real $-1.78 and 56.3%;   the other side: expected $-3.72 and 33%, real $-3.23 and 36.7%
+  BY HOW MUCH BETTER ITS SIMULATION RATED OVER THAN UNDER (real over minus real under on those deals):
+     rated under by $2 or more     1177 deals   real $-2.740 ±0.371
+     rated under by $1 to $2        705 deals   real $-0.358 ±0.497
+     rated under by $0.5 to $1      295 deals   real $-0.298 ±0.790
+     rated under by $0 to $0.5      241 deals   real $+0.201 ±0.914
+     rated over by $0 to $0.5       250 deals   real $+0.989 ±0.804
+     rated over by $0.5 to $1       192 deals   real $+0.872 ±1.014
+     rated over by $1 to $2         267 deals   real $+1.675 ±0.804
+     rated over by $2 or more       408 deals   real $+3.426 ±0.596
+(bid simulations that gave up: 0)
