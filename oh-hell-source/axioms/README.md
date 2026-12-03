@@ -464,3 +464,19 @@ Zero minus the best other bid. Lone trump: 2 +$9.52, 7 +$8.55, 9 +$6.78, 10 +$5.
 K -$2.29, A -$8.16. With the 2 as a second trump: 5-2 +$5.47, 9-2 +$3.40, 10-2 +$2.05, J-2 +$0.78, Q-2 -$1.20, K-2 -$3.68.
 Two middle trumps: 7-6 +$2.81, 8-7 +$1.51, 9-8 +$0.40, 10-7 +$0.19 (level), J-7 -$0.62, 10-9 -$1.00, Q-7 -$1.79, J-10 -$2.50.
 So the highest zero is a lone queen; with two trumps the line runs through J-2, 10-7 and 9-8.
+
+## 14. Bid gradients: one best bid, many make rates (2 Dec 2026; for the book)
+
+Matt wants sets of hands that share a situation and a best bid but make it 95 / 85 / 75 / 65 / 55% of the time, with
+their dollar value, to show that a best bid can be worth a lot or only cut a loss. `14-bid-gradients/gradient.js`
+(any players, round size, first bid; `RANDOM=k` screens random hands, a file verifies a list). First set: five players,
+3 cards, spades trump, second to bid after a zero, best bid ZERO. Screen: 1,800 random hands at 600 deals; zero was the
+best bid for 53% of them (one 39%, two 7%, three 1%). 36 hands across the bands verified at 20,000 deals each
+(`summary_zero_5p3.txt`; money +/-$0.02 to $0.05); all 36 stayed zeros.
+- Zero made / worth: 5C 4C 2C 100% +$1.22; KH 4H 5C 95% +$0.91; AH KH 5H 93% +$0.77; KH 7H 4C 90% +$0.55;
+  2S AC 3C 87% +$0.46; QH QD 2D 85% +$0.26; 2S 8D 7D 80% +$0.03; KD AC 3C 80% $0.00; 5S 10H 5H 75% -$0.24;
+  AH 6H AD 74% -$0.40; 6H AD JD 70% -$0.70; AD KD 2C 64% -$1.02; 5S 8H 9C 61% -$1.17; AH KD JD 57% -$1.44;
+  QH QD 6C 56% -$1.61; QH 9D JC 52% -$1.90.
+- A zero here is worth at most about $1.20 and breaks even at about 80% made; below that the best bid only limits the
+  loss. The next best bid (one, nearly always) is $0.4 to $5.9 worse.
+- Limits: plain network play; bots; the first seat's zero is modelled by the bidding network.
