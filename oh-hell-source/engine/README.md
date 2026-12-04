@@ -1339,3 +1339,17 @@ chose over, and when under; real over-minus-under by how strongly the simulation
 - No change to the game: nothing to fix in the dealer's bidding. Untested: whether a dealer forced off zero could
   PLAY the hand better than the plain network (it makes its forced one only 36-50% at six players); whether the seat
   before the dealer gains by bidding to leave zero barred. Bots against bots only.
+
+### 3 Dec 2026 (evening): lost-zero tests built (`lost-zero-test/`), package `ohhell-lostzero.zip` sent
+
+Two follow-ups to the hooked-dealer result, run together by `overnight.js` (sizes 6p6, 6p8, 5p10, 5p8, 4p10; seeds
+90000000+k; `summary.js` reads both):
+1. `forced.js`: can the dealer play its way out of a lost zero? Each deal bid as the game bids, then played with the
+   dealer by the plain network and by the published card reading (others plain). Deals sorted Z (hook barred zero),
+   O (barred another wanted bid), N (did not bite); reading played on all Z and O and one N in four. Question: is
+   reading worth more on Z than on N (it is worth about $0.29 a deal to a seat in general)?
+2. `squeeze.js`: does the seat before the dealer gain by leaving zero barred? Every bid in that seat's simulation
+   table is tried for real (dealer replies with its own simulation, plain-network play-out). Reads out: the
+   zero-barring bid against its own choice, by how much worse the simulation rated it; and real minus expected by
+   what each bid leaves barred (whether the look-ahead through the bidding network is honest about the dealer).
+Trial run of 108 deals in the workspace only (scripts work; no result).
