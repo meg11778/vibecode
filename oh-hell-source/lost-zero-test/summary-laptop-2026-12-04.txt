@@ -1,0 +1,93 @@
+################ 1. CAN THE DEALER PLAY ITS WAY OUT OF A LOST ZERO? (dealer by card reading against dealer by plain network, same deals)
+
+=== 6 players, 6 cards: 6360 deals ===
+   hook barred ZERO         10.5% of deals;   667 played both ways: plain $-3.739 ±0.379 makes 40.5%   reading $-3.572 ±0.382 makes 42.4%   READING GAINS $+0.167 ±0.172
+   hook barred another bid  16.4% of deals;  1041 played both ways: plain $-1.601 ±0.289 makes 51.2%   reading $-1.208 ±0.286 makes 55.5%   READING GAINS $+0.392 ±0.199
+   hook did not bite        73.1% of deals;  1155 played both ways: plain $+0.083 ±0.240 makes 71.9%   reading $+0.428 ±0.230 makes 75.4%   READING GAINS $+0.344 ±0.148
+
+=== 4 players, 10 cards: 6340 deals ===
+   hook barred ZERO          3.4% of deals;   214 played both ways: plain $-2.016 ±0.673 makes 58.4%   reading $-1.770 ±0.669 makes 58.9%   READING GAINS $+0.246 ±0.477
+   hook barred another bid  22.1% of deals;  1400 played both ways: plain $-1.199 ±0.251 makes 49.1%   reading $-0.219 ±0.246 makes 59.6%   READING GAINS $+0.980 ±0.248
+   hook did not bite        74.5% of deals;  1203 played both ways: plain $+0.190 ±0.268 makes 57.6%   reading $+0.924 ±0.261 makes 66.3%   READING GAINS $+0.735 ±0.252
+
+=== 5 players, 8 cards: 6340 deals ===
+   hook barred ZERO          7.4% of deals;   471 played both ways: plain $-2.423 ±0.456 makes 55.4%   reading $-2.215 ±0.451 makes 57.7%   READING GAINS $+0.208 ±0.303
+   hook barred another bid  17.2% of deals;  1090 played both ways: plain $-1.575 ±0.286 makes 52.1%   reading $-0.950 ±0.278 makes 58.4%   READING GAINS $+0.625 ±0.261
+   hook did not bite        75.4% of deals;  1188 played both ways: plain $+0.149 ±0.255 makes 65.9%   reading $+0.784 ±0.245 makes 72.2%   READING GAINS $+0.635 ±0.219
+
+=== 6 players, 8 cards: 6360 deals ===
+   hook barred ZERO          9.7% of deals;   618 played both ways: plain $-3.773 ±0.408 makes 47.2%   reading $-3.480 ±0.411 makes 50.3%   READING GAINS $+0.292 ±0.235
+   hook barred another bid  16.3% of deals;  1039 played both ways: plain $-1.643 ±0.291 makes 56.0%   reading $-1.097 ±0.281 makes 61.9%   READING GAINS $+0.546 ±0.255
+   hook did not bite        73.9% of deals;  1164 played both ways: plain $+0.056 ±0.263 makes 71.0%   reading $+0.637 ±0.246 makes 76.9%   READING GAINS $+0.581 ±0.205
+
+=== 5 players, 10 cards: 6320 deals ===
+   hook barred ZERO          8.7% of deals;   548 played both ways: plain $-2.712 ±0.448 makes 58.2%   reading $-2.139 ±0.435 makes 63.5%   READING GAINS $+0.573 ±0.351
+   hook barred another bid  19.4% of deals;  1226 played both ways: plain $-1.488 ±0.269 makes 56.9%   reading $-0.382 ±0.255 makes 67.9%   READING GAINS $+1.106 ±0.266
+   hook did not bite        71.9% of deals;  1147 played both ways: plain $+0.133 ±0.279 makes 67.4%   reading $+1.125 ±0.257 makes 76.3%   READING GAINS $+0.991 ±0.254
+
+################ 2. DOES THE SEAT BEFORE THE DEALER GAIN BY TAKING THE DEALER'S ZERO AWAY?
+
+=== 6 players, 6 cards: 6360 deals ===
+   its own choice: expected $+0.331 ±0.033, real $+0.169 ±0.101   (it leaves zero barred in 13.7% of deals)
+   deals where another bid in its table would leave zero barred: 3480 (54.7%).  That bid minus its own choice, real money: $-3.938 ±0.203   (the dealer then: $-0.647 ±0.213)
+   by how much worse its simulation rated the zero-barring bid:
+      $0 to $0.5       105 deals   expected $-0.235 ±0.025   real $-0.557 ±1.258
+      $0.5 to $1       138 deals   expected $-0.731 ±0.024   real $-1.522 ±1.125
+      $1 to $2         346 deals   expected $-1.533 ±0.027   real $-0.832 ±0.717
+      $2 to $4        1050 deals   expected $-3.094 ±0.034   real $-2.673 ±0.376
+      $4 or more      1841 deals   expected $-5.860 ±0.061   real $-5.617 ±0.240
+   when it DID leave zero barred (869): bidding one less instead, real money $-2.710 ±0.499
+   when it DID leave zero barred (869): bidding one more instead, real money $-3.932 ±0.407
+   real minus expected, every bid tried, by what it leaves barred for the dealer: zero $+0.114 ±0.120 (4349);  one $+0.036 ±0.111 (5342);  two or more $-0.080 ±0.073 (10677);  nothing $-0.126 ±0.116 (3675)
+
+=== 4 players, 10 cards: 6360 deals ===
+   its own choice: expected $+0.296 ±0.039, real $-0.005 ±0.118   (it leaves zero barred in 5.5% of deals)
+   deals where another bid in its table would leave zero barred: 1695 (26.7%).  That bid minus its own choice, real money: $-2.498 ±0.296   (the dealer then: $+0.469 ±0.307)
+   by how much worse its simulation rated the zero-barring bid:
+      $0 to $0.5       109 deals   expected $-0.253 ±0.027   real $+0.392 ±1.110
+      $0.5 to $1       130 deals   expected $-0.763 ±0.026   real $-1.079 ±1.164
+      $1 to $2         372 deals   expected $-1.523 ±0.029   real $-1.625 ±0.641
+      $2 to $4         794 deals   expected $-2.907 ±0.038   real $-2.823 ±0.416
+      $4 or more       290 deals   expected $-5.173 ±0.155   real $-4.450 ±0.677
+   when it DID leave zero barred (350): bidding one less instead, real money $-1.454 ±0.677
+   when it DID leave zero barred (350): bidding one more instead, real money $-2.507 ±0.646
+   real minus expected, every bid tried, by what it leaves barred for the dealer: zero $-0.053 ±0.188 (2045);  one $+0.005 ±0.154 (3314);  two or more $-0.120 ±0.057 (21719);  nothing $-0.343 ±0.223 (1377)
+
+=== 5 players, 8 cards: 6360 deals ===
+   its own choice: expected $+0.330 ±0.037, real $+0.110 ±0.112   (it leaves zero barred in 9.4% of deals)
+   deals where another bid in its table would leave zero barred: 2406 (37.8%).  That bid minus its own choice, real money: $-3.369 ±0.255   (the dealer then: $-0.205 ±0.262)
+   by how much worse its simulation rated the zero-barring bid:
+      $0 to $0.5       134 deals   expected $-0.261 ±0.025   real $+0.206 ±1.112
+      $0.5 to $1       157 deals   expected $-0.741 ±0.023   real $-0.092 ±1.067
+      $1 to $2         354 deals   expected $-1.505 ±0.030   real $-1.450 ±0.648
+      $2 to $4         892 deals   expected $-3.023 ±0.038   real $-2.852 ±0.398
+      $4 or more       869 deals   expected $-5.745 ±0.102   real $-5.825 ±0.378
+   when it DID leave zero barred (595): bidding one less instead, real money $-2.647 ±0.528
+   when it DID leave zero barred (595): bidding one more instead, real money $-3.350 ±0.516
+   real minus expected, every bid tried, by what it leaves barred for the dealer: zero $+0.022 ±0.153 (3001);  one $-0.066 ±0.130 (4358);  two or more $-0.137 ±0.065 (15980);  nothing $-0.160 ±0.167 (2345)
+
+=== 6 players, 8 cards: 6340 deals ===
+   its own choice: expected $+0.436 ±0.039, real $+0.219 ±0.110   (it leaves zero barred in 12.4% of deals)
+   deals where another bid in its table would leave zero barred: 2705 (42.7%).  That bid minus its own choice, real money: $-3.809 ±0.248   (the dealer then: $-1.071 ±0.255)
+   by how much worse its simulation rated the zero-barring bid:
+      $0 to $0.5       108 deals   expected $-0.242 ±0.026   real $+0.346 ±1.143
+      $0.5 to $1       126 deals   expected $-0.752 ±0.025   real $-0.394 ±1.094
+      $1 to $2         292 deals   expected $-1.499 ±0.032   real $-1.044 ±0.798
+      $2 to $4         900 deals   expected $-3.046 ±0.037   real $-2.768 ±0.413
+      $4 or more      1279 deals   expected $-6.171 ±0.097   real $-5.860 ±0.331
+   when it DID leave zero barred (789): bidding one less instead, real money $-2.367 ±0.495
+   when it DID leave zero barred (789): bidding one more instead, real money $-4.071 ±0.420
+   real minus expected, every bid tried, by what it leaves barred for the dealer: zero $+0.129 ±0.144 (3494);  one $-0.079 ±0.126 (4613);  two or more $-0.182 ±0.070 (13485);  nothing $-0.002 ±0.153 (2799)
+
+=== 5 players, 10 cards: 6340 deals ===
+   its own choice: expected $+0.440 ±0.042, real $+0.112 ±0.121   (it leaves zero barred in 10.1% of deals)
+   deals where another bid in its table would leave zero barred: 2030 (32.0%).  That bid minus its own choice, real money: $-3.391 ±0.289   (the dealer then: $-0.303 ±0.302)
+   by how much worse its simulation rated the zero-barring bid:
+      $0 to $0.5       148 deals   expected $-0.255 ±0.023   real $-0.155 ±0.947
+      $0.5 to $1       137 deals   expected $-0.765 ±0.024   real $-1.474 ±1.155
+      $1 to $2         344 deals   expected $-1.483 ±0.029   real $-2.256 ±0.668
+      $2 to $4         774 deals   expected $-2.960 ±0.040   real $-2.643 ±0.460
+      $4 or more       627 deals   expected $-6.053 ±0.150   real $-6.118 ±0.481
+   when it DID leave zero barred (642): bidding one less instead, real money $-1.951 ±0.512
+   when it DID leave zero barred (642): bidding one more instead, real money $-3.165 ±0.500
+   real minus expected, every bid tried, by what it leaves barred for the dealer: zero $-0.214 ±0.167 (2672);  one $-0.110 ±0.141 (3807);  two or more $-0.326 ±0.065 (17718);  nothing $-0.060 ±0.181 (2110)

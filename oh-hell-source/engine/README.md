@@ -1353,3 +1353,24 @@ Two follow-ups to the hooked-dealer result, run together by `overnight.js` (size
    zero-barring bid against its own choice, by how much worse the simulation rated it; and real minus expected by
    what each bid leaves barred (whether the look-ahead through the bidding network is honest about the dealer).
 Trial run of 108 deals in the workspace only (scripts work; no result).
+
+### 4 Dec 2026: lost-zero tests, FINAL (3,174 batches, no duplicates; 31,720 + 31,760 deals)
+
+`lost-zero-test/results-laptop-2026-12-04.jsonl`, `summary-laptop-2026-12-04.txt`.
+1. PLAY AFTER A LOST ZERO (dealer by card reading minus dealer by plain network, same deals, all sizes pooled):
+   hook barred zero +$0.30 ±0.13 (2,518 deals; makes 50.3% -> 53.2%); barred another wanted bid +$0.76 ±0.11
+   (5,796; 52.9% -> 60.8%); hook did not bite +$0.66 ±0.10 (5,857; 66.7% -> 73.4%). By players, barred zero against
+   no bite: 4p +0.25 ±0.48 / +0.74 ±0.25; 5p +0.40 ±0.24 / +0.81 ±0.17; 6p +0.23 ±0.14 / +0.46 ±0.13.
+   So better play recovers about 30 cents of a loss of about $4, less than half what it gains on an ordinary hand:
+   the lost zero is mostly the hand, not the play. (Reading is worth more to the dealer here than the $0.29 a deal
+   measured for a seat in general on 23 Nov; different deals and sizes, not followed up.)
+2. THE SEAT BEFORE THE DEALER: switching to the bid that leaves zero barred costs it $2.50 ±0.30 (4p10), $3.37
+   (5p8), $3.39 (5p10), $3.94 (6p6), $3.81 (6p8) a deal on the deals where its table offers one. It leaves zero
+   barred by its own choice in 5.5 / 9.4 / 10.1 / 13.7 / 12.4% of deals, and one less or one more would then have
+   been $1.5 to $4.1 worse. Close calls (simulation rated the zero-barring bid within $0.50; 604 deals, 1.9%): real
+   +$0.04 ±0.50, no lean. Real minus expected by what the bid leaves barred: within about $0.2 everywhere except a
+   general optimism of $0.1 to $0.3 (its own choice: expected +$0.30 to +$0.44, real -$0.01 to +$0.22), the usual
+   price of picking the top of a noisy table.
+CONCLUSION: nothing to change. The hook thread is closed: the dealer's deficit is the hook; most of it is the lost
+zero; the dealer picks the right side when it has a choice; better play recovers little; the seat before the dealer
+should not bend its bid to inflict it. Bots against bots; "play" means the bots' two ways of playing.
