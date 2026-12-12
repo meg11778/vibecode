@@ -1395,3 +1395,44 @@ Checked so far BY READING THE CODE ONLY (its reproduction script has not been ru
   the best seat without the hook" is supported at 4 and 6 players, not at 5p10 (+$0.02 ±0.12 at the usual lead);
   (d) error bars inside one report treat resampled layouts as independent and are not calibrated intervals.
 - Nothing changed in the game yet.
+
+### 12 Dec 2026 (afternoon): second review, items 1 and 2 - impossible deals fixed (reports now, bots after a money run); answer key repaired
+
+ITEM 1, REPRODUCED with my own test (`browser-tests/void_rules.js`; the reviewer's script was not run). Position of
+the reviewer's kind: 4 players, 13 cards, no trump, bids 8-2-2-2, South has won five tricks and holds seven diamonds
+and the club 6; 64 layouts are possible. On the published page: the starting deal broke a void in 1,943 of 2,000
+calls and the finished deal in 1,376; the game's read was built on ONE impossible layout and priced diamond 5 against
+club 6 at -$5.00 (three of four seat rotations) where all 64 layouts give +$3.31 to +$4.97; the report's read priced
+it at $0.00 to $2.50.
+CAUSE: `dealFirstFit` gave up on voids at its 13th attempt. In big rounds with no undealt pile its first-come
+attempts fail often, not rarely: about one decision in five at 4p13, 5p10 and 6p8 got a different read once the
+start was made legal (94 of 496, 62 of 299, 40 of 264; mostly the walking read starting from another deal). The
+walk repairs the start as it goes, so finished impossible layouts are rare (none in 23,778 calls on 300 random
+13-card deals), but the starts were not even.
+FIX (`play_template.html`): `dealCounts` (how many cards of each suit each seat takes in some deal that fits; a small
+flow problem) gives the last attempt a deal that fits; `suitBounds` (least and most of each suit a seat can hold)
+lets `readExact` list only hands that can be part of a whole deal (19,314 hands by the old count, 80 by the new one
+here) and retry that way when exact drawing keeps clashing. After: no impossible deal; game read $3.11 to $5.00
+against $3.31 to $4.97 over all layouts; report read $3.20 to $4.95; the deal is even over the 64 layouts (largest
+departure 2.6 standard errors). All behind `READ.legal`.
+PUBLISHED: reports always use it (`assessHand` sets `READ.legal` for its reads). The bots' own play is UNCHANGED
+(`READ.legal:false`; checked: with the switch off the new page gives the same layouts as the old at every one of
+280 decisions), because it changes a fifth of big-round reads and my rule holds such changes for a money run.
+Package `ohhell-legaldeal.zip` (`read-money-test/v4/`: A today, B `{legal:true}`; 4p13, 5p10, 6p8, 4p12, 4p10, 5p8,
+6p6, 4p7; seeds 91000000+). The report's version number was not raised, so saved reports are not redone
+automatically. Not done: the same repair in the parked training code (`train-money-3/br.js`).
+Tests run: void_rules, deal_rules, t21, t34, t35, t36, exact_late, seat_read, assertions (58).
+
+ITEM 2, `exact-endgame/key.js`:
+- `opt.listAll ?? 6000` (zero now means zero). CHECK really draws, fails loudly if it does not, and records how,
+  how many draws and its best choice. First real cross-check, 70 late 4p7 decisions, 27 listed in full and checked
+  by 8,000 exact draws each: 23 gaps compared, standardised differences mean 0.01, spread 0.93 (1 expected), two
+  beyond 2, none beyond 3; the best choice differed once. The listing and the drawing agree.
+- Pruning is OFF by default (`PRUNE=1e-6` restores it). On the 27 decisions listed in full both ways no value
+  changed ($0.0000); on 50 drawn decisions the largest change was $0.014, inside the drawing noise. So the old
+  results are unlikely to have been moved by it, on a small sample. With pruning off fewer positions fit under
+  LISTALL, so more are drawn.
+- Distinct layouts are counted by their cards. Positions left out are counted by reason and printed to the error
+  stream (`too many hands to list`, `no hand fits a seat`, `no whole deal fits`, `draws kept clashing`).
+- NOT redone: the laptop key run of 28 Nov under the repaired key; the report thresholds; coverage of omitted
+  positions in that run.

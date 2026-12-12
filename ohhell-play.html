@@ -3847,6 +3847,42 @@ function dealHidden(unseen, lens, voids, Pn, rand, me){
   for(let i=0;i<N;i++) if(owner[i]>=0) out[owner[i]].push(card[i]);
   return out;
 }
+/* How many cards of each suit each holder takes in some deal that fits (12 Dec 2026, Matt Glassman's project).
+   cnt[suit]: unseen cards of that suit. caps[h]: cards holder h must take (the seats, then the undealt pile).
+   barred[h][suit]: true where holder h has shown out of that suit. Returns x[suit][h], or null if no deal fits.
+   Optional fix=[suit,h,v]: holder h must take exactly v cards of that suit (used to find the least and most it can).
+   A small flow problem: suits on one side, holders on the other, cards pushed along until none can move. */
+function dealCounts(cnt, caps, barred, fix){
+  const H=caps.length, left=cnt.slice(), room=caps.slice(), x=[0,1,2,3].map(()=>new Array(H).fill(0));
+  const open=(su,h)=> !barred[h][su] && !(fix && fix[0]===su && fix[1]===h);
+  if(fix){ const [su,h,v]=fix; if(barred[h][su] ? v>0 : (v>left[su] || v>room[h])) return null; left[su]-=v; room[h]-=v; }
+  // send one more card from a suit that has some left to a holder with room, re-routing earlier cards if needed
+  const push=(su,seenH)=>{ for(let h=0;h<H;h++){ if(!open(su,h) || seenH[h]) continue; seenH[h]=1;
+      if(room[h]>0){ room[h]--; x[su][h]++; return true; }
+      for(let s2=0;s2<4;s2++) if(s2!==su && x[s2][h]>0 && push(s2,seenH)){ x[s2][h]--; x[su][h]++; return true; } }
+    return false; };
+  for(let su=0;su<4;su++) while(left[su]>0){ if(!push(su,new Uint8Array(H))) return null; left[su]--; }
+  for(let h=0;h<H;h++) if(room[h]!==0) return null;
+  if(fix) x[fix[0]][fix[1]]+=fix[2];
+  return x;
+}
+/* The least and most cards of each suit each other seat can hold in any deal that fits: lo[q][suit], hi[q][suit].
+   null if no deal fits. Used to list only the hands a seat could really hold. */
+function suitBounds(unseen, lens, voids, Pn, me){
+  const others=[]; for(let p=0;p<Pn;p++) if(p!==me) others.push(p);
+  const cnt=[0,0,0,0]; for(const c of unseen) cnt[suitOf(c)]++;
+  let need=0; for(const p of others) need+=lens[p];
+  const caps=others.map(p=>lens[p]).concat([unseen.length-need]), barred=others.map(p=>voids[p]).concat([[false,false,false,false]]);
+  if(caps[caps.length-1]<0 || !dealCounts(cnt,caps,barred)) return null;
+  const lo=[], hi=[];
+  others.forEach((q,h)=>{ lo[q]=[0,0,0,0]; hi[q]=[0,0,0,0];
+    for(let su=0;su<4;su++){ const top=Math.min(cnt[su],lens[q]); let a=0, b=top;
+      if(voids[q][su]){ lo[q][su]=hi[q][su]=0; continue; }
+      while(a<top && !dealCounts(cnt,caps,barred,[su,h,a])) a++;
+      while(b>a && !dealCounts(cnt,caps,barred,[su,h,b])) b--;
+      lo[q][su]=a; hi[q][su]=b; } });
+  return { lo, hi };
+}
 function dealFirstFit(unseen, lens, voids, Pn, rand, me){
   me=me||0;
   const order=[]; for(let p=0;p<Pn;p++) if(p!==me) order.push(p);
@@ -3855,7 +3891,20 @@ function dealFirstFit(unseen, lens, voids, Pn, rand, me){
     const pool=unseen.slice();
     for(let i=pool.length-1;i>0;i--){ const j=(rand()*(i+1))|0; const t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
     const out=new Array(Pn); let ok=true;
-    if(attempt===12){ let k=0; for(const p of order){ out[p]=pool.slice(k,k+lens[p]); k+=lens[p]; } return out; }
+    if(attempt===12 && !READ.legal){ let k=0; for(const p of order){ out[p]=pool.slice(k,k+lens[p]); k+=lens[p]; } return out; }   // the old way, kept until the money run is in (READ.legal)
+    if(attempt===12){
+      // Twelve first-come attempts failed, so the position is tight (few deals fit). Before 12 Dec 2026 this line gave
+      // up and dealt without regard to voids, and an impossible deal went on to be priced (second outside review: a
+      // 13-card hand with 64 possible layouts, where the read then put a $4.86 gap at $0). Now: work out how many
+      // cards of each suit each seat takes in SOME deal that fits (dealCounts), and hand the shuffled cards out so.
+      const others=order, cnt=[0,0,0,0]; for(const c of pool) cnt[suitOf(c)]++;
+      let need=0; for(const p of others) need+=lens[p];
+      const x=dealCounts(cnt, others.map(p=>lens[p]).concat([pool.length-need]), others.map(p=>voids[p]).concat([[false,false,false,false]]));
+      if(!x) throw new Error("no deal fits the voids: the position is inconsistent");
+      const bySuit=[[],[],[],[]]; for(const c of pool) bySuit[suitOf(c)].push(c);
+      others.forEach((p,h)=>{ out[p]=[]; for(let su=0;su<4;su++) for(let k=0;k<x[su][h];k++) out[p].push(bySuit[su].pop()); });
+      return out;
+    }
     for(const p of order){
       const take=[];
       for(let i=0;i<pool.length && take.length<lens[p];i++) if(pool[i]>=0 && !voids[p][suitOf(pool[i])]){ take.push(pool[i]); pool[i]=-1; }
@@ -3929,7 +3978,7 @@ function playOut(A, st, hands, first, useNet, me){
         led, winCard, winner, playedInTrick, trick, hist:[{seat,card}] } */
 /* strict:true since 21 Nov 2026: the bots read only from imagined layouts that fit the bids (no fill-up with layouts that ignore them).
    One reading seat against the plain network, 4,320 deals on Matt Glassman's laptop: +$0.115 +/-0.092 a deal over fill-up, about 1.2 times the time. */
-const READ={ K:30, MF:12, beta:2, eps:0.02, bid:"net", sig:1, noPlay:false, strict:true, tries:30, tieNet:true, budget:2880, kMax:300, prec:1, deal:"fair", rounds:4, z:2, touch:true, anyTouch:true, exact:16000, seat:true, seatDraw:6, seatKeep:1, seatFull:0.7, seatMix:0.9, chain:true, chainSteps:10, chainN:3, chainWarm:0.3 };   // sig: width of the bid fit as a multiple of the bid model's own (below 1 is a tighter fit); noPlay: ignore the cards played (tests only)
+const READ={ K:30, MF:12, beta:2, eps:0.02, bid:"net", sig:1, noPlay:false, strict:true, tries:30, tieNet:true, budget:2880, kMax:300, prec:1, deal:"fair", rounds:4, z:2, touch:true, anyTouch:true, exact:16000, seat:true, seatDraw:6, seatKeep:1, seatFull:0.7, seatMix:0.9, chain:true, chainSteps:10, chainN:3, chainWarm:0.3, legal:false };   // legal: deals and exact lists built to fit the voids even in tight positions (12 Dec 2026; off for the bots until the money run, always on in reports). sig: width of the bid fit as a multiple of the bid model's own (below 1 is a tighter fit); noPlay: ignore the cards played (tests only)
 function readBidLik(mu,n,banned,obs){ const sig=sigLik(n,PROFILE_DEFAULT)*READ.sig; let p=0;
   for(const bd of bands(n,banned)){ if(bd.bid!==obs) continue; p += Phi(bd.hi>=n ? Infinity : (bd.hi-mu)/sig) - Phi(bd.lo<=0 ? -Infinity : (bd.lo-mu)/sig); }
   return Math.max(p,1e-12); }   // bid "exact": keep only layouts on which the bid formula makes exactly each bid (for tests against formula bidders)
@@ -3954,10 +4003,38 @@ function readExact(S, rand, K){
     const choose=(a,b)=>{ if(b<0||b>a) return 0; let r=1; for(let i=1;i<=b;i++) r=r*(a-b+i)/i; return r; };
     const pools=[]; let total=0;
     for(let q=0;q<Pn;q++){ if(q===me) continue; const pool=unseen.filter(c=>!S.voids[q][suitOf(c)]); pools[q]=pool; total+=choose(pool.length,S.lens[q]); }
-    if(total>READ.exact) return null;
+    // Too many hands when each seat is counted on its own. But in a tight position most of them cannot be part of
+    // any whole deal: a suit only one seat can still hold must all be in that seat's hand, and so on. So count again
+    // with each seat held to the least and most of each suit it can have in a deal that fits (12 Dec 2026, second
+    // outside review: 19,314 hands by the first count, 80 by this one, 64 possible layouts).
+    let B=null;
+    if(total>READ.exact || S._exactTight){
+      if(!READ.legal) return null;
+      if(!S.voids.some((v,q)=>q!==me && v.some(Boolean))) return null;
+      B=suitBounds(unseen, S.lens, S.voids, Pn, me); if(!B) return null;
+      total=0;
+      for(let q=0;q<Pn;q++){ if(q===me) continue;
+        const cs=[0,0,0,0]; for(const c of pools[q]) cs[suitOf(c)]++;
+        let ways=new Array(S.lens[q]+1).fill(0); ways[0]=1;                      // ways[j]: hands of j cards from the suits so far
+        for(let su=0;su<4;su++){ const nx=new Array(S.lens[q]+1).fill(0);
+          for(let j=0;j<=S.lens[q];j++) if(ways[j]) for(let t=B.lo[q][su]; t<=B.hi[q][su] && j+t<=S.lens[q]; t++) nx[j+t]+=ways[j]*choose(cs[su],t);
+          ways=nx; }
+        total+=ways[S.lens[q]]; }
+      if(total>READ.exact) return null;
+    }
     const built=[];
     for(let q=0;q<Pn;q++){ if(q===me) continue;
-      const k=S.lens[q], pool=pools[q], hands=[]; { const cur=[]; (function rec(i){ if(cur.length===k){ hands.push(cur.slice()); return; } for(let j=i;j<=pool.length-(k-cur.length);j++){ cur.push(pool[j]); rec(j+1); cur.pop(); } })(0); }
+      const k=S.lens[q], pool=pools[q], hands=[];
+      if(!B){ const cur=[]; (function rec(i){ if(cur.length===k){ hands.push(cur.slice()); return; } for(let j=i;j<=pool.length-(k-cur.length);j++){ cur.push(pool[j]); rec(j+1); cur.pop(); } })(0); }
+      else {                                                                     // suit by suit, within the least and most of each
+        const by=[[],[],[],[]]; for(const c of pool) by[suitOf(c)].push(c);
+        const cur=[]; (function suit(su){
+          if(su===4){ if(cur.length===k) hands.push(cur.slice().sort((a,b)=>a-b)); return; }
+          let least=0, most=0; for(let s2=su+1;s2<4;s2++){ least+=B.lo[q][s2]; most+=B.hi[q][s2]; }
+          for(let t=B.lo[q][su]; t<=B.hi[q][su] && t<=by[su].length; t++){ const rest=k-cur.length-t; if(rest<least || rest>most) continue;
+            (function pick(i,left){ if(left===0){ suit(su+1); return; } for(let j=i;j<=by[su].length-left;j++){ cur.push(by[su][j]); pick(j+1,left-1); cur.pop(); } })(0,t); }
+        })(0);
+      }
       const playedQ=[]; for(const e of S.hist) if(e.seat===q) playedQ.push(e.card);
       const pos=S.order.indexOf(q), ahead=S.order.slice(0,pos).map(x=>S.bids[x]), cum=new Float64Array(hands.length); let sum=0;
       for(let x=0;x<hands.length;x++){
@@ -3997,7 +4074,11 @@ function readExact(S, rand, K){
   if(!tabs) return null;
   const picks=[], used=new Uint8Array(52); let tries=0;
   while(picks.length<K){
-    if(++tries>K*300) return null;                       // the seats' likely hands overlap too much to draw this way
+    if(++tries>K*300){                                   // the seats' likely hands overlap too much to draw this way
+      // ...unless most of the listed hands could never be part of a whole deal: list again, each seat held to the
+      // suits it must and can hold, and try once more (12 Dec 2026)
+      if(READ.legal && !S._exactTight && S.voids.some((v,q)=>q!==me && v.some(Boolean))){ S._exactTight=true; S._exact=undefined; return readExact(S, rand, K); }
+      return null; }
     used.fill(0); const hands=new Array(Pn); let clash=false;
     for(const t of tabs){ const u=rand()*t.sum; let lo=0, hi=t.cum.length-1; while(lo<hi){ const m=(lo+hi)>>1; if(t.cum[m]<=u) lo=m+1; else hi=m; }
       const h=t.hands[lo]; for(const c of h) if(used[c]){ clash=true; break; } if(clash) break; for(const c of h) used[c]=1; hands[t.q]=h.slice(); }
@@ -4481,6 +4562,7 @@ function assessHand(r, onProgress, onDone, o){
         if(single) groups=[[D.card]];
         // with the network playing, the layouts are read from the play so far as well as from the bids
         let L;
+        const legalWas=READ.legal; READ.legal=true;     // reports never price a deal that breaks a void (12 Dec 2026)
         if(useNet){
           const S={ Pn:A.Pn, n:A.n, trump:A.trump, turned:A.turned, bids:A.bids, order:A.order, hand:D.st.hand, seen:D.st.seen, voids:D.st.voids, lens:D.st.lens, turn:me, hist:D.st.hist };
           // Only layouts that fit the bids (21 Nov 2026). When the search ran out, the rest used to be filled with layouts
@@ -4492,6 +4574,7 @@ function assessHand(r, onProgress, onDone, o){
           if(L.ess<ASSESS.thin){ const f=Math.min(4, Math.floor(1500/Math.max(1,performance.now()-tr))); if(f>=2) L=readLayouts(S, A.rng, K*4*f, K); }
           READ.strict=strictWas; READ.exact=exactWas;
         } else L=assessLayouts(A,D.st,K);
+        READ.legal=legalWas;
         cur={ single, groups, picks:L.picks, fit:L.fit, ess: L.ess==null ? K : Math.min(K,L.ess), k:0, vals:groups.map(()=>new Float32Array(K)), made:groups.map(()=>0) };
       }
       const hands=cur.picks[cur.k].slice(); hands[me]=D.st.hand;

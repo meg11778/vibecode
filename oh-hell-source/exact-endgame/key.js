@@ -72,29 +72,35 @@ function seatTable(S, q, unseen) {
 
 /* The key for one decision. Returns each choice's value, and how it was found. */
 function answerKey(S, groups, rng, opt) {
+  answerKey.why = '';
   const me = S.turn, Pn = S.Pn, mine = new Set(S.hand), unseen = []; for (let c = 0; c < 52; c++) if (!S.seen[c] && !mine.has(c) && c !== S.turned) unseen.push(c);
   const others = []; for (let q = 0; q < Pn; q++) if (q !== me) others.push(q);
   // too many possible hands to list in reasonable time: leave this decision out (MAXHANDS, default 400,000 over the seats)
-  { const choose = (x, y) => { if (y < 0 || y > x) return 0; let r = 1; for (let i = 1; i <= y; i++) r = r * (x - y + i) / i; return r; }; let tot = 0; for (const q of others) tot += choose(unseen.filter(c => !S.voids[q][suitOf(c)]).length, S.lens[q]); if (tot > +(process.env.MAXHANDS || 400000)) return null; }
+  { const choose = (x, y) => { if (y < 0 || y > x) return 0; let r = 1; for (let i = 1; i <= y; i++) r = r * (x - y + i) / i; return r; }; let tot = 0; for (const q of others) tot += choose(unseen.filter(c => !S.voids[q][suitOf(c)]).length, S.lens[q]); if (tot > +(process.env.MAXHANDS || 400000)) { answerKey.why = 'too many hands to list'; return null; } }
   const tabs = others.map(q => S.lens[q] > 0 ? seatTable(S, q, unseen) : { hands: [[]], f: Float64Array.from([1]) });
-  // drop hands that carry next to nothing (under a millionth of that seat's best), then cumulative tables
-  for (const t of tabs) { let mx = 0; for (const v of t.f) if (v > mx) mx = v; if (!(mx > 0)) return null; const keep = []; for (let x = 0; x < t.hands.length; x++) if (t.f[x] > mx * 1e-6) keep.push(x); t.hands = keep.map(x => t.hands[x]); t.f = Float64Array.from(keep.map(x => t.f[x])); t.cum = new Float64Array(t.f.length); let s = 0; for (let x = 0; x < t.f.length; x++) { s += t.f[x]; t.cum[x] = s; } t.sum = s; }
+  // Hands a seat cannot hold (weight zero) are dropped, then cumulative tables. Until 12 Dec 2026 hands under a
+  // millionth of that seat's best were dropped too, BEFORE checking that the seats' hands share no card. The second
+  // outside review showed why that is unsafe: a hand that looks negligible for one seat can be the only one that fits
+  // beside the other seats' likely hands, and then carries real weight in the whole deal. PRUNE (or opt.prune) puts
+  // the old cut back, to measure what it did: PRUNE=1e-6.
+  const cut = opt.prune ?? +(process.env.PRUNE || 0);
+  for (const t of tabs) { let mx = 0; for (const v of t.f) if (v > mx) mx = v; if (!(mx > 0)) { answerKey.why = 'no hand fits a seat'; return null; } const keep = []; for (let x = 0; x < t.hands.length; x++) if (t.f[x] > mx * cut) keep.push(x); t.hands = keep.map(x => t.hands[x]); t.f = Float64Array.from(keep.map(x => t.f[x])); t.cum = new Float64Array(t.f.length); let s = 0; for (let x = 0; x < t.f.length; x++) { s += t.f[x]; t.cum[x] = s; } t.sum = s; }
   const A = { Pn, n: S.n, trump: S.trump, turned: S.turned, bids: S.bids }, st = { won: S.won, seen: S.seen, voids: S.voids, trick: S.trick, led: S.led, winCard: S.winCard, winner: S.winner, playedInTrick: S.playedInTrick };
   const G = groups.length, sum = new Float64Array(G), sw2 = { w: 0, w2: 0 }, per = groups.map(() => []), wts = [];
   const price = (hs, w) => { const hands = new Array(Pn); others.forEach((q, k) => { hands[q] = hs[k]; }); hands[me] = S.hand; for (let g = 0; g < G; g++) { const v = playOut(A, st, hands, groups[g][0], true, me); sum[g] += w * v; per[g].push(v); } wts.push(w); sw2.w += w; sw2.w2 += w * w; };
   const total = tabs.reduce((x, t) => x * t.hands.length, 1); let how;
-  if (total <= (opt.listAll || 6000)) {                                   // few enough: every layout, with its weight
+  if (total <= (opt.listAll ?? 6000)) {                                   // few enough: every layout, with its weight
     how = 'all'; const used = new Uint8Array(52);
     (function rec(k, hs, w) { if (k === tabs.length) { price(hs, w); return; } const t = tabs[k];
       for (let x = 0; x < t.hands.length; x++) { const h = t.hands[x]; let clash = false; for (const c of h) if (used[c]) { clash = true; break; } if (clash) continue; for (const c of h) used[c] = 1; hs.push(h); rec(k + 1, hs, w * t.f[x] / t.sum); hs.pop(); for (const c of h) used[c] = 0; } })(0, [], 1);
-    if (!wts.length) return null;
+    if (!wts.length) { answerKey.why = 'no whole deal fits'; return null; }
   } else {                                                                // exact draws: each seat from its own table, thrown away on a shared card
     how = 'drawn'; const N = opt.draws || 3000, used = new Uint8Array(52); let got = 0, tries = 0;
     const pick = t => { const u = rng() * t.sum; let lo = 0, hi = t.cum.length - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (t.cum[m] < u) lo = m + 1; else hi = m; } return t.hands[lo]; };
     while (got < N && tries < N * 400) { tries++; used.fill(0); const hs = []; let clash = false;
       for (const t of tabs) { const h = pick(t); for (const c of h) if (used[c]) clash = true; if (clash) break; for (const c of h) used[c] = 1; hs.push(h); }
       if (clash) continue; price(hs, 1); got++; }
-    if (got < N / 2) return null;
+    if (got < N / 2) { answerKey.why = 'draws kept clashing'; return null; }
   }
   const W = sw2.w, val = Array.from(sum, v => v / W), n = wts.length, ess = W * W / sw2.w2;
   // standard error of each choice's gap to the best (zero when every layout was listed)
@@ -110,13 +116,13 @@ function reportPrice(S, groups, rng) {
   const L = readLayouts(S, rng, K * 4, K), ess = Math.min(K, L.ess); READ.exact = was; const _e = 0, vals = groups.map(() => new Float32Array(K));
   for (let k = 0; k < K; k++) { const hands = L.picks[k].slice(); hands[me] = S.hand; for (let g = 0; g < groups.length; g++) vals[g][k] = playOut(A, st, hands, groups[g][0], true, me); }
   const mean = vals.map(v => { let t = 0; for (let k = 0; k < K; k++) t += v[k]; return t / K; });
-  return { mean, ess, vals, K, uniq: new Set(L.picks).size };
+  return { mean, ess, vals, K, uniq: new Set(L.picks.map(h => h.map((x, q) => q === me ? '' : x.slice().sort((a, b) => a - b).join('.')).join('|'))).size };
 }
 
 if (require.main === module) {
   const [P, n, deals, seed] = process.argv.slice(2, 6).map(Number), maxLeft = +(process.argv[6] || 3), readSeeds = +(process.argv[7] || 30), repSeeds = +(process.argv[8] || 10);
   const REUSE = process.env.REUSE ? new Map(fs.readFileSync(process.env.REUSE, 'utf8').trim().split('\n').map(l => { const r = JSON.parse(l); return [r.P + '/' + r.n + '/' + r.seed + '/' + r.d, r]; })) : null;
-  const rng = mulberry32(seed), order = [...Array(P).keys()];
+  const rng = mulberry32(seed), order = [...Array(P).keys()], skipped = {}; let keyed = 0;
   for (let d = 0; d < deals; d++) {
     const deck = [...Array(52).keys()]; for (let i = 51; i > 0; i--) { const j = (rng() * (i + 1)) | 0; const t = deck[i]; deck[i] = deck[j]; deck[j] = t; }
     const h = []; for (let q = 0; q < P; q++) h.push(deck.slice(q * n, (q + 1) * n).sort((x, y) => x - y));
@@ -145,7 +151,8 @@ if (require.main === module) {
     // REUSE=<earlier results file>: take the key from there (the slow part) and only run the reader and report again
     let key; if (REUSE) { const old = REUSE.get(P + '/' + n + '/' + seed + '/' + d); if (!old || old.hand.join() !== S.hand.map(cardStr).join() || old.groups.length !== groups.length) continue; key = old.key; }
     else key = answerKey(S, groups, mulberry32(seed * 131 + d), { listAll: +(process.env.LISTALL || 6000), draws: +(process.env.DRAWS || 3000) });
-    if (!key) continue;
+    if (!key) { skipped[answerKey.why || 'not in the earlier file'] = (skipped[answerKey.why || 'not in the earlier file'] || 0) + 1; continue; }
+    keyed++;
     const gi = groups.findIndex(g => g.includes(pickD.played)), regret = g => key.val[key.best] - key.val[g];
     // the live reader, many seeds
     const reads = [], tR = Date.now(); for (let r = 0; r < readSeeds; r++) { const S1 = Object.assign({}, S), rr = readChoose(S1, mulberry32(seed * 7919 + d * 101 + r)); reads.push({ g: groups.findIndex(g => g.includes(rr.card)), rounds: rr.rounds, ess: +rr.ess.toFixed(1) }); }
@@ -157,9 +164,14 @@ if (require.main === module) {
     // what each choice actually earns on the deal as it really lay (same continuation): the yardstick no model can argue with
     const A0 = { Pn: P, n, trump, turned, bids }, st0 = { won: S.won, seen: S.seen, voids: S.voids, trick: S.trick, led: S.led, winCard: S.winCard, winner: S.winner, playedInTrick: S.playedInTrick };
     const truthVal = groups.map(g => +playOut(A0, st0, pickD.truth.map(x => x.slice()), g[0], true, S.turn).toFixed(3));
-    let chk; if (process.env.CHECK && key.how === 'all') { const k2 = answerKey(S, groups, mulberry32(seed * 977 + d), { listAll: 0, draws: 20000 }); chk = { val: k2.val.map(v => +v.toFixed(4)), gapSe: k2.gapSe.map(v => +v.toFixed(4)) }; }
+    // CHECK=1: the same position priced a second way, by exact draws in place of listing every layout. (Until 12 Dec 2026
+    // this passed listAll: 0 to a line that read `opt.listAll || 6000`, so it listed again and checked nothing.)
+    let chk; if (process.env.CHECK && key.how === 'all') { const k2 = answerKey(S, groups, mulberry32(seed * 977 + d), { listAll: 0, draws: +(process.env.CHECKDRAWS || 20000) });
+      if (!k2) chk = { failed: answerKey.why }; else { if (k2.how !== 'drawn') throw new Error('CHECK did not draw'); chk = { how: k2.how, draws: k2.layouts, best: k2.best, val: k2.val.map(v => +v.toFixed(4)), gapSe: k2.gapSe.map(v => +v.toFixed(4)) }; } }
     console.log(JSON.stringify({ P, n, d, seed, hidden: Math.max(...S.lens.map((x, q) => q === S.turn ? 0 : x)), seat: S.turn, left: S.lens, hand: S.hand.map(cardStr), groups: groups.map(g => g.map(cardStr)), played: gi, bids, won: S.won,
       key: { val: key.val.map(v => +v.toFixed(4)), best: key.best, gapSe: key.gapSe.map(v => +v.toFixed(4)), how: key.how, layouts: key.layouts, ess: +key.ess.toFixed(1), total: key.total }, playedRegret: +regret(gi).toFixed(4), truthVal, chk, readMs, reads, reps }));
   }
+  // what was left out, and why (to the error stream, so the results file stays one decision a line)
+  console.error(JSON.stringify({ P, n, seed, keyed, skipped }));
 }
 module.exports = { answerKey, seatTable, reportPrice, M };
