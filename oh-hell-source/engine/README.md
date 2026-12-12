@@ -1436,3 +1436,23 @@ ITEM 2, `exact-endgame/key.js`:
   stream (`too many hands to list`, `no hand fits a seat`, `no whole deal fits`, `draws kept clashing`).
 - NOT redone: the laptop key run of 28 Nov under the repaired key; the report thresholds; coverage of omitted
   positions in that run.
+
+### 12 Dec 2026 (evening): second review, item 3 - pricing one decision for print (`book-protocol/`)
+
+`book-protocol/price.js` (+ `README.txt`; package `ohhell-bookprice.zip` with the page, `handtext.js` and `key.js`
+beside it). Input: the game's "Copy as text" of a hand, a seat, and a trick (or the seat's bid).
+- `--discover`: every choice (equivalent cards together) over 8 runs with their own seeds, to pick the pair.
+- `--a X --b Y` / `--bid A --vs B`: 24 complete independent runs (fresh seed, fresh layouts, fixed budget of 640
+  tried / 160 kept a run for plays, 150 deals for bids, no clock-dependent second read, `READ.legal` on); one number
+  a run (the mean paired difference); answer = mean ± t(23) x spread / root 24. Verdict against a $0.25 line: clear,
+  level, better-but-maybe-small, or cannot separate (which is said to be different from level).
+- Cross-checks printed when they apply: the same 24 runs with a four times longer walk; every possible layout
+  listed, or 20,000 exact draws, through the repaired answer key. A disagreement is flagged "do not print".
+- Saves a JSON beside the hand with the runs, seeds, routes and the page's sha256.
+Tried: Matt's 5p3 trump-lead hand, 3♦ against the 2♣ played: +$1.25 ±0.15 (exact draws +$1.15 ±0.07); thirteen
+seeds gave +$1.03 to +$1.32 and every interval contained the exact figure (about $1.18). 5p8 opening A♦ against 2♠:
+discovery had A♦ -$0.38 ±0.25, the named-pair pricing -$0.07 ±0.17 (longer walk -$0.03 ±0.15): the flattering
+effect of choosing and pricing on the same runs, in one example. About 16 to 35 seconds a pricing in the workspace.
+NOT done: coverage of the interval measured over many positions; a second continuation model (the careful network)
+as a sensitivity arm; simultaneous intervals for "best of all" claims; the 20 book hands plus 20 controls the
+review suggests.
