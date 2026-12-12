@@ -1374,3 +1374,24 @@ Trial run of 108 deals in the workspace only (scripts work; no result).
 CONCLUSION: nothing to change. The hook thread is closed: the dealer's deficit is the hook; most of it is the lost
 zero; the dealer picks the right side when it has a choice; better play recovers little; the seat before the dealer
 should not bend its bid to inflict it. Bots against bots; "play" means the bots' two ways of playing.
+
+### 12 Dec 2026: second outside review received (`outside-review/second-review-2026-12-12.md`)
+
+Checked so far BY READING THE CODE ONLY (its reproduction script has not been run here yet):
+- CONFIRMED: `dealFirstFit` (play_template.html) gives up on voids on its 13th attempt and returns a deal that
+  ignores them; `dealHidden`'s walk then only checks the cards it moves, so an impossible layout can reach pricing.
+  The review's fixture (4p13 no trump, 64 legal layouts, a $4.86 gap both budgets price at $0) and its rate in
+  natural play (5 of 158,652 direct calls at 4p13) are the reviewer's figures, not yet reproduced.
+- CONFIRMED: `exact-endgame/key.js` line 160: CHECK passes `listAll: 0`, and line 86 reads `opt.listAll || 6000`, so
+  the cross-check enumerated again instead of drawing. Line 81 drops hands under a millionth of the seat's best
+  weight before checking that hands are disjoint (the game's `readExact` does not). Line 113 counts distinct layouts
+  by array identity.
+- CONFIRMED: `bidnet_block.js` always masks the dealer's barred bid, so in the hook tests the "free" dealer's menu
+  was centred on a hooked bid; the reviewer counts the barred number missing from the free table in about 10% of
+  in-range deals. If anything this understates the hook's price.
+- ACCEPTED as wording corrections to my own conclusions: (a) "reading recovers 30 cents of a lost zero" compared
+  different groups of hands; the right test is forced-bid gain minus free-zero gain on the same deals (not run);
+  (b) "the dealer picks the right side" shows useful discrimination, not an optimal threshold; (c) "bidding last is
+  the best seat without the hook" is supported at 4 and 6 players, not at 5p10 (+$0.02 ±0.12 at the usual lead);
+  (d) error bars inside one report treat resampled layouts as independent and are not calibrated intervals.
+- Nothing changed in the game yet.
