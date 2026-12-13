@@ -1,0 +1,27 @@
+4 players 7 cards  (1920 deals)
+  A today                 over the plain network +0.439 ±0.157 | 1175 ms a choice
+  B deals always fit the voidsminus A +0.000 ±0.000 | 1.0 times the time
+4 players 10 cards  (1950 deals)
+  A today                 over the plain network +0.746 ±0.215 | 1829 ms a choice
+  B deals always fit the voidsminus A +0.000 ±0.000 | 1.0 times the time
+4 players 12 cards  (1950 deals)
+  A today                 over the plain network +1.382 ±0.224 | 2452 ms a choice
+  B deals always fit the voidsminus A -0.003 ±0.038 | 1.0 times the time
+4 players 13 cards  (1950 deals)
+  A today                 over the plain network +1.158 ±0.239 | 2992 ms a choice
+  B deals always fit the voidsminus A +0.015 ±0.065 | 1.1 times the time
+5 players 8 cards  (1950 deals)
+  A today                 over the plain network +0.343 ±0.172 | 1562 ms a choice
+  B deals always fit the voidsminus A +0.000 ±0.000 | 1.0 times the time
+5 players 10 cards  (1950 deals)
+  A today                 over the plain network +1.024 ±0.205 | 2541 ms a choice
+  B deals always fit the voidsminus A -0.007 ±0.046 | 1.1 times the time
+6 players 6 cards  (1950 deals)
+  A today                 over the plain network +0.242 ±0.128 | 1548 ms a choice
+  B deals always fit the voidsminus A +0.000 ±0.000 | 1.0 times the time
+6 players 8 cards  (1950 deals)
+  A today                 over the plain network +0.528 ±0.167 | 1982 ms a choice
+  B deals always fit the voidsminus A +0.010 ±0.027 | 1.1 times the time
+ALL SIZES  (15570 deals)
+  A today                 over the plain network +0.733 ±0.068 | 2160 ms a choice
+  B deals always fit the voidsminus A +0.002 ±0.012 | 1.0 times the time

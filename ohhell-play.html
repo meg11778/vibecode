@@ -3891,7 +3891,7 @@ function dealFirstFit(unseen, lens, voids, Pn, rand, me){
     const pool=unseen.slice();
     for(let i=pool.length-1;i>0;i--){ const j=(rand()*(i+1))|0; const t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
     const out=new Array(Pn); let ok=true;
-    if(attempt===12 && !READ.legal){ let k=0; for(const p of order){ out[p]=pool.slice(k,k+lens[p]); k+=lens[p]; } return out; }   // the old way, kept until the money run is in (READ.legal)
+    if(attempt===12 && !READ.legal){ let k=0; for(const p of order){ out[p]=pool.slice(k,k+lens[p]); k+=lens[p]; } return out; }   // the old way, kept for comparison (READ.legal:false)
     if(attempt===12){
       // Twelve first-come attempts failed, so the position is tight (few deals fit). Before 12 Dec 2026 this line gave
       // up and dealt without regard to voids, and an impossible deal went on to be priced (second outside review: a
@@ -3978,7 +3978,7 @@ function playOut(A, st, hands, first, useNet, me){
         led, winCard, winner, playedInTrick, trick, hist:[{seat,card}] } */
 /* strict:true since 21 Nov 2026: the bots read only from imagined layouts that fit the bids (no fill-up with layouts that ignore them).
    One reading seat against the plain network, 4,320 deals on Matt Glassman's laptop: +$0.115 +/-0.092 a deal over fill-up, about 1.2 times the time. */
-const READ={ K:30, MF:12, beta:2, eps:0.02, bid:"net", sig:1, noPlay:false, strict:true, tries:30, tieNet:true, budget:2880, kMax:300, prec:1, deal:"fair", rounds:4, z:2, touch:true, anyTouch:true, exact:16000, seat:true, seatDraw:6, seatKeep:1, seatFull:0.7, seatMix:0.9, chain:true, chainSteps:10, chainN:3, chainWarm:0.3, legal:false };   // legal: deals and exact lists built to fit the voids even in tight positions (12 Dec 2026; off for the bots until the money run, always on in reports). sig: width of the bid fit as a multiple of the bid model's own (below 1 is a tighter fit); noPlay: ignore the cards played (tests only)
+const READ={ K:30, MF:12, beta:2, eps:0.02, bid:"net", sig:1, noPlay:false, strict:true, tries:30, tieNet:true, budget:2880, kMax:300, prec:1, deal:"fair", rounds:4, z:2, touch:true, anyTouch:true, exact:16000, seat:true, seatDraw:6, seatKeep:1, seatFull:0.7, seatMix:0.9, chain:true, chainSteps:10, chainN:3, chainWarm:0.3, legal:true };   // legal: deals and exact lists built to fit the voids even in tight positions (12 Dec 2026; on for the bots since 13 Dec after a money run of 15,570 deals: +$0.004 ±0.023 a deal where it changes anything, 4 to 9% slower in the biggest rounds). sig: width of the bid fit as a multiple of the bid model's own (below 1 is a tighter fit); noPlay: ignore the cards played (tests only)
 function readBidLik(mu,n,banned,obs){ const sig=sigLik(n,PROFILE_DEFAULT)*READ.sig; let p=0;
   for(const bd of bands(n,banned)){ if(bd.bid!==obs) continue; p += Phi(bd.hi>=n ? Infinity : (bd.hi-mu)/sig) - Phi(bd.lo<=0 ? -Infinity : (bd.lo-mu)/sig); }
   return Math.max(p,1e-12); }   // bid "exact": keep only layouts on which the bid formula makes exactly each bid (for tests against formula bidders)

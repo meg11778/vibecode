@@ -20,7 +20,7 @@ let ins = true; const body = page.slice(a, b).filter(l => { const t = l.trim(); 
 const stubs = 'const document={getElementById:()=>({}),querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){}} , window={}, localStorage={getItem:()=>null,setItem(){}}; const $=()=>({});\n';
 const tmp = path.join(os.tmpdir(), '_ohhell_void_' + process.pid + '.js'); fs.writeFileSync(tmp, stubs + body + '\nmodule.exports={suitOf,legalCards,beatsCard,readLayouts,mulberry32,dealFirstFit,dealHidden,bidNetProbs,seatPlayLL,playOut,netChoose,READ,ASSESS};\n})();');
 let M; try { M = require(tmp); } finally { fs.unlinkSync(tmp); }
-M.READ.legal = true;      // the fix under test (off for the bots until the money run of 12 Dec 2026; always on in reports)
+if (!M.READ.legal) throw new Error('READ.legal should be on as published (since 13 Dec 2026)');
 let fail = 0; const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fail++; };
 const C = x => { const su = 'SHDC'.indexOf(x.slice(-1)), v = { J: 11, Q: 12, K: 13, A: 14 }[x.slice(0, -1)] || +x.slice(0, -1); return su * 13 + v - 2; };
 // the five tricks, South leading each; cards in seat order South, West, North, East

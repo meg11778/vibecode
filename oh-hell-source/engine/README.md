@@ -1456,3 +1456,17 @@ effect of choosing and pricing on the same runs, in one example. About 16 to 35 
 NOT done: coverage of the interval measured over many positions; a second continuation model (the careful network)
 as a sensitivity arm; simultaneous intervals for "best of all" claims; the 20 book hands plus 20 controls the
 review suggests.
+
+### 13 Dec 2026: money run for the legal-deal fix (15,570 deals, 519 batches, no duplicates) - SWITCHED ON for the bots
+
+`read-money-test/v4/results-laptop-2026-12-13.jsonl`, `summary-laptop-2026-12-13.txt`. One reading bot, same deals,
+today (A) against `READ.legal` on (B):
+- B minus A: 4p12 -$0.003 ±0.038, 4p13 +$0.015 ±0.065, 5p10 -$0.007 ±0.046, 6p8 +$0.010 ±0.027; those four pooled
+  +$0.004 ±0.023 (7,800 deals); all eight sizes +$0.002 ±0.012. The deal came out differently in 2.1 to 7.2% of
+  deals at those four sizes.
+- Exactly zero difference in every deal at 4p7, 4p10, 5p8 and 6p6 (7,770 deals), as the workspace check predicted.
+- Time: 4 to 9% more per decision at the four big sizes, none elsewhere.
+- For reference, this run's reading bot against a plain-network seat: +$0.73 ±0.07 a deal over these sizes.
+DECISION: `READ.legal:true` published. Money-neutral, removes impossible layouts and uneven starts, small cost in
+time in the biggest rounds. Tests rerun: void_rules, deal_rules, bid_walk, t21, t35, exact_late, seat_read,
+assertions (58).
