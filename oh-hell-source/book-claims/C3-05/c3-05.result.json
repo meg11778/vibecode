@@ -1,0 +1,555 @@
+{
+ "config": {
+  "claim": "C3-05",
+  "players": 5,
+  "cards": 9,
+  "trump": "S",
+  "hand": [
+   "AH",
+   "4H",
+   "3H",
+   "2H",
+   "AC",
+   "4C",
+   "3C",
+   "2C",
+   "2D"
+  ],
+  "bids": [
+   0,
+   1,
+   2
+  ],
+  "seats": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "deals": 20000,
+  "seed": 1
+ },
+ "seats": [
+  {
+   "seat": 1,
+   "deals": 20000,
+   "bids": [
+    {
+     "bid": 0,
+     "deals": 20000,
+     "barred": 0,
+     "makePct": 99.8,
+     "makeHalf": 0.06,
+     "points": 13.974,
+     "pointsHalf": 0.008,
+     "money": 4.351,
+     "moneyHalf": 0.026,
+     "tableOverPct": 17.3,
+     "makeWhenUnder": 99.8,
+     "makeWhenOver": 99.8,
+     "tricks": [
+      19960,
+      37,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "bid": 1,
+     "deals": 20000,
+     "barred": 0,
+     "makePct": 95.22,
+     "makeHalf": 0.3,
+     "points": 10.476,
+     "pointsHalf": 0.032,
+     "money": 1.377,
+     "moneyHalf": 0.037,
+     "tableOverPct": 41.1,
+     "makeWhenUnder": 97.3,
+     "makeWhenOver": 92.3,
+     "tricks": [
+      931,
+      19043,
+      26,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "bid": 2,
+     "deals": 20000,
+     "barred": 0,
+     "makePct": 60.51,
+     "makeHalf": 0.68,
+     "points": 7.621,
+     "pointsHalf": 0.075,
+     "money": -1.014,
+     "moneyHalf": 0.069,
+     "tableOverPct": 59.3,
+     "makeWhenUnder": 71.6,
+     "makeWhenOver": 52.9,
+     "tricks": [
+      728,
+      7161,
+      12102,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "paired": [
+    {
+     "pair": "0-1",
+     "deals": 20000,
+     "moneyDiff": 2.974,
+     "half": 0.042
+    },
+    {
+     "pair": "0-2",
+     "deals": 20000,
+     "moneyDiff": 5.365,
+     "half": 0.071
+    },
+    {
+     "pair": "1-2",
+     "deals": 20000,
+     "moneyDiff": 2.391,
+     "half": 0.07
+    }
+   ]
+  },
+  {
+   "seat": 2,
+   "deals": 20000,
+   "bids": [
+    {
+     "bid": 0,
+     "deals": 20000,
+     "barred": 0,
+     "makePct": 99.81,
+     "makeHalf": 0.06,
+     "points": 13.976,
+     "pointsHalf": 0.008,
+     "money": 4.218,
+     "moneyHalf": 0.025,
+     "tableOverPct": 18.5,
+     "makeWhenUnder": 99.8,
+     "makeWhenOver": 99.9,
+     "tricks": [
+      19963,
+      36,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "bid": 1,
+     "deals": 20000,
+     "barred": 0,
+     "makePct": 95.28,
+     "makeHalf": 0.29,
+     "points": 10.495,
+     "pointsHalf": 0.032,
+     "money": 1.362,
+     "moneyHalf": 0.036,
+     "tableOverPct": 39.5,
+     "makeWhenUnder": 97.2,
+     "makeWhenOver": 92.4,
+     "tricks": [
+      807,
+      19056,
+      131,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "bid": 2,
+     "deals": 20000,
+     "barred": 0,
+     "makePct": 61.09,
+     "makeHalf": 0.68,
+     "points": 7.684,
+     "pointsHalf": 0.075,
+     "money": -1.059,
+     "moneyHalf": 0.068,
+     "tableOverPct": 57.6,
+     "makeWhenUnder": 71.1,
+     "makeWhenOver": 53.7,
+     "tricks": [
+      746,
+      7017,
+      12218,
+      19,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "paired": [
+    {
+     "pair": "0-1",
+     "deals": 20000,
+     "moneyDiff": 2.856,
+     "half": 0.041
+    },
+    {
+     "pair": "0-2",
+     "deals": 20000,
+     "moneyDiff": 5.277,
+     "half": 0.07
+    },
+    {
+     "pair": "1-2",
+     "deals": 20000,
+     "moneyDiff": 2.421,
+     "half": 0.07
+    }
+   ]
+  },
+  {
+   "seat": 3,
+   "deals": 20000,
+   "bids": [
+    {
+     "bid": 0,
+     "deals": 20000,
+     "barred": 0,
+     "makePct": 99.83,
+     "makeHalf": 0.06,
+     "points": 13.979,
+     "pointsHalf": 0.007,
+     "money": 4.238,
+     "moneyHalf": 0.025,
+     "tableOverPct": 16.8,
+     "makeWhenUnder": 99.8,
+     "makeWhenOver": 99.9,
+     "tricks": [
+      19967,
+      31,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "bid": 1,
+     "deals": 20000,
+     "barred": 0,
+     "makePct": 95.54,
+     "makeHalf": 0.29,
+     "points": 10.526,
+     "pointsHalf": 0.03,
+     "money": 1.44,
+     "moneyHalf": 0.036,
+     "tableOverPct": 37.3,
+     "makeWhenUnder": 97.3,
+     "makeWhenOver": 92.5,
+     "tricks": [
+      731,
+      19108,
+      153,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "bid": 2,
+     "deals": 20000,
+     "barred": 0,
+     "makePct": 61.45,
+     "makeHalf": 0.67,
+     "points": 7.727,
+     "pointsHalf": 0.075,
+     "money": -0.979,
+     "moneyHalf": 0.068,
+     "tableOverPct": 56.7,
+     "makeWhenUnder": 71.7,
+     "makeWhenOver": 53.6,
+     "tricks": [
+      663,
+      7034,
+      12289,
+      14,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "paired": [
+    {
+     "pair": "0-1",
+     "deals": 20000,
+     "moneyDiff": 2.798,
+     "half": 0.04
+    },
+    {
+     "pair": "0-2",
+     "deals": 20000,
+     "moneyDiff": 5.218,
+     "half": 0.071
+    },
+    {
+     "pair": "1-2",
+     "deals": 20000,
+     "moneyDiff": 2.419,
+     "half": 0.07
+    }
+   ]
+  },
+  {
+   "seat": 4,
+   "deals": 20000,
+   "bids": [
+    {
+     "bid": 0,
+     "deals": 20000,
+     "barred": 0,
+     "makePct": 99.82,
+     "makeHalf": 0.06,
+     "points": 13.977,
+     "pointsHalf": 0.008,
+     "money": 4.283,
+     "moneyHalf": 0.025,
+     "tableOverPct": 12.3,
+     "makeWhenUnder": 99.8,
+     "makeWhenOver": 99.8,
+     "tricks": [
+      19964,
+      33,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "bid": 1,
+     "deals": 20000,
+     "barred": 0,
+     "makePct": 96.03,
+     "makeHalf": 0.27,
+     "points": 10.578,
+     "pointsHalf": 0.029,
+     "money": 1.497,
+     "moneyHalf": 0.035,
+     "tableOverPct": 32.4,
+     "makeWhenUnder": 97.5,
+     "makeWhenOver": 93,
+     "tricks": [
+      655,
+      19207,
+      128,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "bid": 2,
+     "deals": 20000,
+     "barred": 0,
+     "makePct": 62.81,
+     "makeHalf": 0.67,
+     "points": 7.882,
+     "pointsHalf": 0.074,
+     "money": -0.842,
+     "moneyHalf": 0.068,
+     "tableOverPct": 54.6,
+     "makeWhenUnder": 72.7,
+     "makeWhenOver": 54.6,
+     "tricks": [
+      591,
+      6822,
+      12562,
+      25,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "paired": [
+    {
+     "pair": "0-1",
+     "deals": 20000,
+     "moneyDiff": 2.786,
+     "half": 0.039
+    },
+    {
+     "pair": "0-2",
+     "deals": 20000,
+     "moneyDiff": 5.125,
+     "half": 0.07
+    },
+    {
+     "pair": "1-2",
+     "deals": 20000,
+     "moneyDiff": 2.339,
+     "half": 0.069
+    }
+   ]
+  },
+  {
+   "seat": 5,
+   "deals": 20000,
+   "bids": [
+    {
+     "bid": 0,
+     "deals": 17548,
+     "barred": 2452,
+     "makePct": 99.81,
+     "makeHalf": 0.06,
+     "points": 13.976,
+     "pointsHalf": 0.008,
+     "money": 4.532,
+     "moneyHalf": 0.027,
+     "tableOverPct": 4.8,
+     "makeWhenUnder": 99.8,
+     "makeWhenOver": 99.8,
+     "tricks": [
+      17515,
+      26,
+      6,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "bid": 1,
+     "deals": 15736,
+     "barred": 4264,
+     "makePct": 96.05,
+     "makeHalf": 0.3,
+     "points": 10.58,
+     "pointsHalf": 0.032,
+     "money": 1.662,
+     "moneyHalf": 0.04,
+     "tableOverPct": 20.9,
+     "makeWhenUnder": 97.3,
+     "makeWhenOver": 91.1,
+     "tricks": [
+      510,
+      15114,
+      105,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "bid": 2,
+     "deals": 15336,
+     "barred": 4664,
+     "makePct": 63.45,
+     "makeHalf": 0.76,
+     "points": 7.951,
+     "pointsHalf": 0.084,
+     "money": -0.645,
+     "moneyHalf": 0.078,
+     "tableOverPct": 49.3,
+     "makeWhenUnder": 73.7,
+     "makeWhenOver": 52.9,
+     "tricks": [
+      486,
+      5096,
+      9731,
+      22,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    }
+   ],
+   "paired": [
+    {
+     "pair": "0-1",
+     "deals": 13284,
+     "moneyDiff": 2.934,
+     "half": 0.045
+    },
+    {
+     "pair": "0-2",
+     "deals": 12884,
+     "moneyDiff": 5.069,
+     "half": 0.084
+    },
+    {
+     "pair": "1-2",
+     "deals": 11072,
+     "moneyDiff": 1.995,
+     "half": 0.087
+    }
+   ]
+  }
+ ]
+}
