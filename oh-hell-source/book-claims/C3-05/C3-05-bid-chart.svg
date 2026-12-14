@@ -1,5 +1,5 @@
-<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 280' width='760' height='280' font-family='Helvetica Neue,Helvetica,Arial,DejaVu Sans,sans-serif'>
-<rect x='0.5' y='0.5' width='759' height='279' fill='#ffffff' stroke='#000000' stroke-width='1'/>
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 262' width='760' height='262' font-family='Helvetica Neue,Helvetica,Arial,DejaVu Sans,sans-serif'>
+<rect x='0.5' y='0.5' width='759' height='261' fill='#ffffff' stroke='#000000' stroke-width='1'/>
 <text x='18' y='34' font-size='19' font-weight='700' fill='#191919'>
 <tspan font-family='DejaVu Sans' fill='#191919'>♠</tspan><tspan fill='#191919'> —</tspan><tspan>   </tspan>
 <tspan font-family='DejaVu Sans' fill='#c8322d'>♥</tspan><tspan fill='#191919'> A432</tspan><tspan>   </tspan>
@@ -9,31 +9,31 @@
 <text x='18' y='56' font-size='12.5' fill='#666666'>Nine-round, five players, spades trump. Average of the seats ahead of the dealer.</text>
 <text x='74' y='84' font-size='12.5' font-weight='600' fill='#191919'>Makes the bid</text>
 <line x1='74.0' y1='94' x2='74.0' y2='210' stroke='#d9d9d9' stroke-width='1'/>
-<path d='M74.0,102 h133.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-133.7 z' fill='#257de0'/>
-<text x='218.7' y='115.5' font-size='13' font-weight='700' fill='#191919'>99.8%</text>
-<path d='M74.0,142 h127.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-127.8 z' fill='#9dc3f2'/>
-<text x='212.8' y='155.5' font-size='13' font-weight='400' fill='#191919'>96%</text>
-<path d='M74.0,182 h80.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-80.8 z' fill='#9dc3f2'/>
-<text x='165.8' y='195.5' font-size='13' font-weight='400' fill='#191919'>61%</text>
+<path d='M74.0,102 h129.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-129.8 z' fill='#257de0'/>
+<text x='214.8' y='116' font-size='13' font-weight='700' fill='#191919'>99.8%</text>
+<path d='M74.0,142 h124.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-124.0 z' fill='#9dc3f2'/>
+<text x='209.0' y='156' font-size='13' font-weight='400' fill='#191919'>96%</text>
+<path d='M74.0,182 h78.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-78.4 z' fill='#9dc3f2'/>
+<text x='163.4' y='196' font-size='13' font-weight='400' fill='#191919'>61%</text>
 <text x='298' y='84' font-size='12.5' font-weight='600' fill='#191919'>Average points</text>
 <line x1='298.0' y1='94' x2='298.0' y2='210' stroke='#d9d9d9' stroke-width='1'/>
-<path d='M298.0,102 h124.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-124.6 z' fill='#257de0'/>
-<text x='433.6' y='115.5' font-size='13' font-weight='700' fill='#191919'>14.0</text>
-<path d='M298.0,142 h92.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-92.8 z' fill='#9dc3f2'/>
-<text x='401.8' y='155.5' font-size='13' font-weight='400' fill='#191919'>10.5</text>
-<path d='M298.0,182 h67.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-67.1 z' fill='#9dc3f2'/>
-<text x='376.1' y='195.5' font-size='13' font-weight='400' fill='#191919'>7.7</text>
+<path d='M298.0,102 h120.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-120.9 z' fill='#257de0'/>
+<text x='429.9' y='116' font-size='13' font-weight='700' fill='#191919'>14.0</text>
+<path d='M298.0,142 h90.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-90.0 z' fill='#9dc3f2'/>
+<text x='399.0' y='156' font-size='13' font-weight='400' fill='#191919'>10.5</text>
+<path d='M298.0,182 h65.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-65.0 z' fill='#9dc3f2'/>
+<text x='374.0' y='196' font-size='13' font-weight='400' fill='#191919'>7.7</text>
 <text x='522' y='84' font-size='12.5' font-weight='600' fill='#191919'>Average money</text>
-<line x1='545.0' y1='94' x2='545.0' y2='210' stroke='#d9d9d9' stroke-width='1'/>
-<path d='M545.0,102 h94.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-94.3 z' fill='#257de0'/>
-<text x='650.3' y='115.5' font-size='13' font-weight='700' fill='#191919'>+$4.27</text>
-<path d='M545.0,142 h28.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-28.6 z' fill='#9dc3f2'/>
-<text x='584.6' y='155.5' font-size='13' font-weight='400' fill='#191919'>+$1.42</text>
-<path d='M545.0,182 h-18.4 a4,4 0 0 0 -4,4 v10 a4,4 0 0 0 4,4 h18.4 z' fill='#e0605f'/>
-<text x='552.0' y='195.5' font-size='13' font-weight='400' fill='#191919'>−$0.97</text>
+<line x1='544.3' y1='94' x2='544.3' y2='210' stroke='#d9d9d9' stroke-width='1'/>
+<path d='M544.3,102 h91.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-91.4 z' fill='#257de0'/>
+<text x='646.8' y='116' font-size='13' font-weight='700' fill='#191919'>+$4.27</text>
+<path d='M544.3,142 h27.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-27.7 z' fill='#9dc3f2'/>
+<text x='583.0' y='156' font-size='13' font-weight='400' fill='#191919'>+$1.42</text>
+<path d='M544.3,182 h-17.7 a4,4 0 0 0 -4,4 v10 a4,4 0 0 0 4,4 h17.7 z' fill='#e0605f'/>
+<text x='551.3' y='196' font-size='13' font-weight='400' fill='#191919'>−$0.97</text>
 <text x='60' y='115.5' font-size='13' text-anchor='end' font-weight='700' fill='#191919'>Bid 0</text>
 <text x='60' y='155.5' font-size='13' text-anchor='end' font-weight='400' fill='#191919'>Bid 1</text>
 <text x='60' y='195.5' font-size='13' text-anchor='end' font-weight='400' fill='#191919'>Bid 2</text>
-<text x='18' y='238' font-size='11' fill='#666666'>Simulated: 80,000 deals, every seat bidding and playing as the project's bots. Money is points minus the table's average, at $1 a point.</text>
-<text x='18' y='254' font-size='11' fill='#666666'>Margins of error (95%): make rate within 0.3 points, money within $0.03.</text>
+<text x='18' y='230' font-size='11' fill='#666666'>Simulated: 80,000 deals, every seat bidding and playing as the project's bots. Money is points minus the table's average, at $1 a point.</text>
+<text x='18' y='246' font-size='11' fill='#666666'>Margins of error (95%): make rate within 0.3 points, money within $0.03.</text>
 </svg>

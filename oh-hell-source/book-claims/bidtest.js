@@ -22,7 +22,7 @@ const out={config:cfg,seats:[]};
 for(const pos of cfg.seats){
   const rng=M.mulberry32((cfg.seed||1)*1000+pos);
   const pool=[];for(let c=0;c<52;c++)if(!hand.includes(c))pool.push(c);
-  const acc=cands.map(()=>({k:0,make:0,pts:0,pts2:0,mon:0,mon2:0,over:0,makeOver:0,under:0,makeUnder:0,barred:0,tr:new Array(n+1).fill(0)}));
+  const acc=cands.map(()=>({k:0,make:0,pts:0,pts2:0,mon:0,mon2:0,over:0,makeOver:0,under:0,makeUnder:0,barred:0,tr:new Array(n+1).fill(0),st:[0,1].map(()=>({k:0,make:0,pts:0,pts2:0,mon:0,mon2:0}))}));
   const dif={};for(let i=0;i<cands.length;i++)for(let j=i+1;j<cands.length;j++)dif[cands[i]+'-'+cands[j]]={k:0,s:0,s2:0};
   for(let d=0;d<N;d++){
     for(let i=pool.length-1;i>0;i--){const j=(rng()*(i+1))|0;const t=pool[i];pool[i]=pool[j];pool[j]=t;}
@@ -42,6 +42,7 @@ for(const pos of cfg.seats){
       const mon=me-tot/P,made=won[pos]===cands[ci]?1:0;
       A.k++;A.make+=made;A.pts+=me;A.pts2+=me*me;A.mon+=mon;A.mon2+=mon*mon;A.tr[won[pos]]++;
       if(B>n){A.over++;A.makeOver+=made;}else{A.under++;A.makeUnder+=made;}
+      {const T=A.st[B>n?1:0];T.k++;T.make+=made;T.pts+=me;T.pts2+=me*me;T.mon+=mon;T.mon2+=mon*mon;}
       mv.push(mon);
     }
     for(let i=0;i<cands.length;i++)for(let j=i+1;j<cands.length;j++)if(mv[i]!=null&&mv[j]!=null){const D=dif[cands[i]+'-'+cands[j]],x=mv[i]-mv[j];D.k++;D.s+=x;D.s2+=x*x;}
@@ -49,7 +50,8 @@ for(const pos of cfg.seats){
   const ci95=(s,s2,k)=>{const m=s/k;return [m,1.96*Math.sqrt(Math.max(0,(s2/k-m*m))/k)];};
   const seat={seat:pos+1,deals:N,bids:cands.map((b,i)=>{const A=acc[i],p=A.make/A.k,[pm,ph]=ci95(A.pts,A.pts2,A.k),[mm,mh]=ci95(A.mon,A.mon2,A.k);
     return {bid:b,deals:A.k,barred:A.barred,makePct:+(100*p).toFixed(2),makeHalf:+(196*Math.sqrt(p*(1-p)/A.k)).toFixed(2),points:+pm.toFixed(3),pointsHalf:+ph.toFixed(3),money:+mm.toFixed(3),moneyHalf:+mh.toFixed(3),
-      tableOverPct:+(100*A.over/A.k).toFixed(1),makeWhenUnder:A.under?+(100*A.makeUnder/A.under).toFixed(1):null,makeWhenOver:A.over?+(100*A.makeOver/A.over).toFixed(1):null,tricks:A.tr};}),
+      tableOverPct:+(100*A.over/A.k).toFixed(1),makeWhenUnder:A.under?+(100*A.makeUnder/A.under).toFixed(1):null,makeWhenOver:A.over?+(100*A.makeOver/A.over).toFixed(1):null,tricks:A.tr,
+      split:A.st.map((T,q)=>{if(!T.k)return {state:q?'over':'under',deals:0};const tp=T.make/T.k,[a1,a2]=ci95(T.pts,T.pts2,T.k),[c1,c2]=ci95(T.mon,T.mon2,T.k);return {state:q?'over':'under',deals:T.k,makePct:+(100*tp).toFixed(2),makeHalf:+(196*Math.sqrt(tp*(1-tp)/T.k)).toFixed(2),points:+a1.toFixed(3),pointsHalf:+a2.toFixed(3),money:+c1.toFixed(3),moneyHalf:+c2.toFixed(3)};})};}),
     paired:Object.entries(dif).map(([k,D])=>{const [m,h]=ci95(D.s,D.s2,D.k);return {pair:k,deals:D.k,moneyDiff:+m.toFixed(3),half:+h.toFixed(3)};})};
   out.seats.push(seat);
   console.log('seat '+(pos+1)+': '+seat.bids.map(b=>'bid '+b.bid+' makes '+b.makePct+'% ±'+b.makeHalf+', '+b.points+' pts, $'+b.money+' ±'+b.moneyHalf+(b.barred?' (barred '+b.barred+')':'')).join(' | '));

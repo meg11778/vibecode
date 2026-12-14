@@ -16,6 +16,8 @@ Built on Jim Agniel's Oh Hell bid calculator (GNU GPL v3), modified by Matt Glas
      matters most for zero bids) | `dealer` | `all` | a seat number, for an example set in one seat.
    - several result files in a row are pooled, every seat of every file counting equally: the same hand at
      different numbers of players, or a holding tested at several round sizes. Give `--title` when the hands differ.
+   - `--split` draws two bars a bid: tables that ended underbid and tables that ended overbid, each labelled with
+     its share of deals (the share moves with the bid itself: a higher bid pushes more tables over).
    - `--note` replaces the seat sentence under the title.
    The line under the title is written from the seats and files actually used.
 
@@ -36,4 +38,5 @@ For one decision in a played hand (a play, or a bid with a known auction) use `.
 
 - C3-05 (Ch 3: S - / H A432 / C A432 / D 2, five players, nine cards): TRUE in all five seats. Seats ahead of the
   dealer: bid 0 makes 99.8%, +$4.27; bid 1 makes 96%, +$1.42; bid 2 makes 61%, -$0.97 (money within $0.03).
-  Dealer: +$4.53, +$1.66, -$0.65. Bid 2 fails by falling a trick short (72% made underbid, 53% overbid).
+  Dealer: +$4.53, +$1.66, -$0.65. Bid 2 fails by falling a trick short. Underbid / overbid tables: bid 0 +$4.31 / +$4.08;
+  bid 1 +$1.60 / +$1.11; bid 2 +$0.14 (makes 72%) / -$1.81 (makes 54%); the table ends overbid 16%, 38%, 57% of the time.

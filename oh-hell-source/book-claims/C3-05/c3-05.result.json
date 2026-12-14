@@ -59,6 +59,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 16549,
+       "makePct": 99.8,
+       "makeHalf": 0.07,
+       "points": 13.974,
+       "pointsHalf": 0.009,
+       "money": 4.4,
+       "moneyHalf": 0.028
+      },
+      {
+       "state": "over",
+       "deals": 3451,
+       "makePct": 99.8,
+       "makeHalf": 0.15,
+       "points": 13.974,
+       "pointsHalf": 0.02,
+       "money": 4.119,
+       "moneyHalf": 0.063
+      }
      ]
     },
     {
@@ -85,6 +107,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 11779,
+       "makePct": 97.26,
+       "makeHalf": 0.29,
+       "points": 10.7,
+       "pointsHalf": 0.032,
+       "money": 1.569,
+       "moneyHalf": 0.04
+      },
+      {
+       "state": "over",
+       "deals": 8221,
+       "makePct": 92.29,
+       "makeHalf": 0.58,
+       "points": 10.156,
+       "pointsHalf": 0.063,
+       "money": 1.102,
+       "moneyHalf": 0.068
+      }
      ]
     },
     {
@@ -111,6 +155,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 8142,
+       "makePct": 71.58,
+       "makeHalf": 0.98,
+       "points": 8.859,
+       "pointsHalf": 0.108,
+       "money": 0.166,
+       "moneyHalf": 0.092
+      },
+      {
+       "state": "over",
+       "deals": 11858,
+       "makePct": 52.91,
+       "makeHalf": 0.9,
+       "points": 6.77,
+       "pointsHalf": 0.1,
+       "money": -1.824,
+       "moneyHalf": 0.094
+      }
      ]
     }
    ],
@@ -163,6 +229,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 16293,
+       "makePct": 99.79,
+       "makeHalf": 0.07,
+       "points": 13.972,
+       "pointsHalf": 0.009,
+       "money": 4.253,
+       "moneyHalf": 0.028
+      },
+      {
+       "state": "over",
+       "deals": 3707,
+       "makePct": 99.95,
+       "makeHalf": 0.07,
+       "points": 13.993,
+       "pointsHalf": 0.01,
+       "money": 4.063,
+       "moneyHalf": 0.059
+      }
      ]
     },
     {
@@ -189,6 +277,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 12104,
+       "makePct": 97.17,
+       "makeHalf": 0.3,
+       "points": 10.704,
+       "pointsHalf": 0.031,
+       "money": 1.545,
+       "moneyHalf": 0.04
+      },
+      {
+       "state": "over",
+       "deals": 7896,
+       "makePct": 92.39,
+       "makeHalf": 0.58,
+       "points": 10.174,
+       "pointsHalf": 0.064,
+       "money": 1.082,
+       "moneyHalf": 0.068
+      }
      ]
     },
     {
@@ -215,6 +325,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 8482,
+       "makePct": 71.13,
+       "makeHalf": 0.96,
+       "points": 8.808,
+       "pointsHalf": 0.107,
+       "money": 0.02,
+       "moneyHalf": 0.09
+      },
+      {
+       "state": "over",
+       "deals": 11518,
+       "makePct": 53.7,
+       "makeHalf": 0.91,
+       "points": 6.857,
+       "pointsHalf": 0.101,
+       "money": -1.853,
+       "moneyHalf": 0.095
+      }
      ]
     }
    ],
@@ -267,6 +399,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 16641,
+       "makePct": 99.82,
+       "makeHalf": 0.06,
+       "points": 13.977,
+       "pointsHalf": 0.008,
+       "money": 4.271,
+       "moneyHalf": 0.028
+      },
+      {
+       "state": "over",
+       "deals": 3359,
+       "makePct": 99.91,
+       "makeHalf": 0.1,
+       "points": 13.988,
+       "pointsHalf": 0.013,
+       "money": 4.073,
+       "moneyHalf": 0.063
+      }
      ]
     },
     {
@@ -293,6 +447,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 12541,
+       "makePct": 97.32,
+       "makeHalf": 0.28,
+       "points": 10.721,
+       "pointsHalf": 0.03,
+       "money": 1.626,
+       "moneyHalf": 0.039
+      },
+      {
+       "state": "over",
+       "deals": 7459,
+       "makePct": 92.55,
+       "makeHalf": 0.6,
+       "points": 10.198,
+       "pointsHalf": 0.064,
+       "money": 1.127,
+       "moneyHalf": 0.068
+      }
      ]
     },
     {
@@ -319,6 +495,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 8668,
+       "makePct": 71.69,
+       "makeHalf": 0.95,
+       "points": 8.872,
+       "pointsHalf": 0.105,
+       "money": 0.121,
+       "moneyHalf": 0.09
+      },
+      {
+       "state": "over",
+       "deals": 11332,
+       "makePct": 53.61,
+       "makeHalf": 0.92,
+       "points": 6.851,
+       "pointsHalf": 0.102,
+       "money": -1.821,
+       "moneyHalf": 0.096
+      }
      ]
     }
    ],
@@ -371,6 +569,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 17544,
+       "makePct": 99.82,
+       "makeHalf": 0.06,
+       "points": 13.977,
+       "pointsHalf": 0.008,
+       "money": 4.313,
+       "moneyHalf": 0.027
+      },
+      {
+       "state": "over",
+       "deals": 2456,
+       "makePct": 99.8,
+       "makeHalf": 0.18,
+       "points": 13.974,
+       "pointsHalf": 0.023,
+       "money": 4.072,
+       "moneyHalf": 0.074
+      }
      ]
     },
     {
@@ -397,6 +617,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 13513,
+       "makePct": 97.48,
+       "makeHalf": 0.26,
+       "points": 10.737,
+       "pointsHalf": 0.028,
+       "money": 1.666,
+       "moneyHalf": 0.037
+      },
+      {
+       "state": "over",
+       "deals": 6487,
+       "makePct": 93.03,
+       "makeHalf": 0.62,
+       "points": 10.248,
+       "pointsHalf": 0.067,
+       "money": 1.144,
+       "moneyHalf": 0.073
+      }
      ]
     },
     {
@@ -423,6 +665,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 9081,
+       "makePct": 72.71,
+       "makeHalf": 0.92,
+       "points": 8.987,
+       "pointsHalf": 0.101,
+       "money": 0.233,
+       "moneyHalf": 0.086
+      },
+      {
+       "state": "over",
+       "deals": 10919,
+       "makePct": 54.57,
+       "makeHalf": 0.93,
+       "points": 6.963,
+       "pointsHalf": 0.104,
+       "money": -1.736,
+       "moneyHalf": 0.098
+      }
      ]
     }
    ],
@@ -475,6 +739,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 16704,
+       "makePct": 99.81,
+       "makeHalf": 0.07,
+       "points": 13.976,
+       "pointsHalf": 0.008,
+       "money": 4.559,
+       "moneyHalf": 0.028
+      },
+      {
+       "state": "over",
+       "deals": 844,
+       "makePct": 99.76,
+       "makeHalf": 0.33,
+       "points": 13.97,
+       "pointsHalf": 0.041,
+       "money": 4.013,
+       "moneyHalf": 0.123
+      }
      ]
     },
     {
@@ -501,6 +787,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 12440,
+       "makePct": 97.35,
+       "makeHalf": 0.28,
+       "points": 10.724,
+       "pointsHalf": 0.03,
+       "money": 1.835,
+       "moneyHalf": 0.039
+      },
+      {
+       "state": "over",
+       "deals": 3296,
+       "makePct": 91.14,
+       "makeHalf": 0.97,
+       "points": 10.037,
+       "pointsHalf": 0.106,
+       "money": 1.009,
+       "moneyHalf": 0.114
+      }
      ]
     },
     {
@@ -527,6 +835,28 @@
       0,
       0,
       0
+     ],
+     "split": [
+      {
+       "state": "under",
+       "deals": 7776,
+       "makePct": 73.69,
+       "makeHalf": 0.98,
+       "points": 9.094,
+       "pointsHalf": 0.108,
+       "money": 0.492,
+       "moneyHalf": 0.093
+      },
+      {
+       "state": "over",
+       "deals": 7560,
+       "makePct": 52.92,
+       "makeHalf": 1.13,
+       "points": 6.776,
+       "pointsHalf": 0.125,
+       "money": -1.813,
+       "moneyHalf": 0.12
+      }
      ]
     }
    ],
