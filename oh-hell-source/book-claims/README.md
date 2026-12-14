@@ -10,8 +10,14 @@ Built on Jim Agniel's Oh Hell bid calculator (GNU GPL v3), modified by Matt Glas
    the bids to compare, the seats to test (0 = first to bid) and the number of deals a seat.
 2. `node bidtest.js C3-05/c3-05.json` writes `c3-05.result.json` beside it (uses `ohhell-play.html` from the
    repository root; set `OHHELL_PAGE` to use another copy). About 2.5 minutes for 20,000 deals x 5 seats x 3 bids.
-3. `python3 bidchart.py C3-05/c3-05.result.json C3-05/C3-05-bid-chart` draws the standard chart as SVG and PNG
-   (needs `pip install cairosvg` for the PNG). A third argument picks the seats to average, default `1,2,3,4`.
+3. `python3 bidchart.py C3-05/c3-05.result.json --out C3-05/C3-05-bid-chart` draws the standard chart as SVG and
+   PNG (needs `pip install cairosvg` for the PNG). Options, because the right comparison differs by claim (Matt, 14 Dec):
+   - `--seats nondealer` (default) | `first` | `middle` (not first, not dealer: these never have to lead, which
+     matters most for zero bids) | `dealer` | `all` | a seat number, for an example set in one seat.
+   - several result files in a row are pooled, every seat of every file counting equally: the same hand at
+     different numbers of players, or a holding tested at several round sizes. Give `--title` when the hands differ.
+   - `--note` replaces the seat sentence under the title.
+   The line under the title is written from the seats and files actually used.
 
 Method: the hand sits in one seat; all other cards are dealt at random (turned card a random trump not in the
 hand); seats ahead bid as the bots do (drawn from the bidding network); each candidate bid is tried on the SAME

@@ -6,7 +6,7 @@
 <tspan font-family='DejaVu Sans' fill='#191919'>♣</tspan><tspan fill='#191919'> A432</tspan><tspan>   </tspan>
 <tspan font-family='DejaVu Sans' fill='#c8322d'>♦</tspan><tspan fill='#191919'> 2</tspan><tspan>   </tspan>
 </text>
-<text x='18' y='56' font-size='12.5' fill='#666666'>Nine-round, five players, spades trump. Average of the four seats ahead of the dealer.</text>
+<text x='18' y='56' font-size='12.5' fill='#666666'>Nine-round, five players, spades trump. Average of the seats ahead of the dealer.</text>
 <text x='74' y='84' font-size='12.5' font-weight='600' fill='#191919'>Makes the bid</text>
 <line x1='74.0' y1='94' x2='74.0' y2='210' stroke='#d9d9d9' stroke-width='1'/>
 <path d='M74.0,102 h133.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-133.7 z' fill='#257de0'/>
