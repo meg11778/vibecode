@@ -28,7 +28,7 @@ def rows_chart(stem,title,sub,rows,panels,left,notes,foot,rowh=40,raw_title=Fals
     y=top+rowh*len(rows)+14
     for n in notes: f.text(18,y,n,12.5,raw=True); y+=22
     f.foot(foot); f.save(os.path.join(D,stem)); return f
-pct=lambda v:f"{v:.0f}%" if 0.95<=v<99.5 else f"{v:.1f}%"
+pct=lambda v:f"{v:.0f}%" if (0.95<=v<99.5 or v in (0,100)) else f"{v:.1f}%"
 if '1' in which or '2' in which:
     r=J('randy.result.json'); L={l['line'].split(',')[0]+'|'+l['line']:l for l in r['lines']}; ln=r['lines']
     duck,ace_net,played,book,cash2,exitd2=ln[0],ln[1],ln[2],ln[3],ln[4],ln[5]
@@ -48,13 +48,15 @@ if '2' in which:
       ["The "+card('QH')+" lead beats the line played by "+money(book['money']['mean']-played['money']['mean'])[1:]+", but only by busting zero bidders: the queen wins a third trick."],
       [f"Simulated: {n:,} deals, the two unseen hands redealt to fit their zero bids; all other cards played by the project's bots.",f"Money is points minus the table's average, at $1 a point. Margins of error (95%): money within $0.05."])
 if '3' in which:
-    g=J('dennis-bids.result.json')['seats'][0]['bids']; a=J('dennis.result.json'); r=J('randy.result.json')['lines']
+    g=J('dennis-bids.result.json')['seats'][0]['bids']; a=J('dennis.result.json'); act={l['line']:l['outcomes'] for l in J('actual.result.json')['lines']}
+    duck=act['duck with the S2, then network']; asp=J('actual.result.json')['asPlayed']
+    assert all(o['won'][0]>0 and abs(o['money'][0]-duck[0]['money'][0])<1e-9 for o in duck) and asp['won'][0]==0
     rows=[("Before anyone else has bid",[g[0]['makePct']],False),("After the table bids 0, 0, 2 behind it",[a['networkLeads']['makePct']],False),
-          ("This deal, if Randy ducks the "+card('6S'),[100-r[0]['dennisBustPct']],False),("This deal, as Randy played it",[100-r[2]['dennisBustPct']],True)]
-    rows_chart('C3.5-03-the-zero-bid',"How cooked was Dennis' zero bid?",["First to bid with "+suits('S 6 | H T98 | C T | D T')+". Six-round, four players, spades trump.","Chance the zero bid makes, and Dennis' average money in brackets:"],rows,[('',0,100,pct)],300,
+          ("The deal as dealt, if Randy ducks the "+card('6S'),[0],False),("The deal as dealt, as Randy played it",[100],True)]
+    rows_chart('C3.5-03-the-zero-bid',"How cooked was Dennis' zero bid?",["Dennis, first to bid, with "+suits('S 6 | H T93 | C 9 | D 9')+". Six-round, four players, spades trump.","Chance the zero bid makes, and Dennis' average money in brackets:"],rows,[('',0,100,pct)],300,
       [f"Zero is still the hand's best bid: it loses {money(g[0]['money'])[1:]} a deal on average, a bid of one loses {money(g[1]['money'])[1:]}."],
-      [f"Simulated: {g[0]['deals']:,} deals for the first row, {a['deals']:,} and 20,000 for the others, {BOTS}.","Money is points minus the table's average, at $1 a point. Margins of error (95%): within 1 point and $0.07 on every row."],
-      extra=[g[0]['money'],a['networkLeads']['money']['mean'],r[0]['dennisMoney']['mean'],r[2]['dennisMoney']['mean']])
+      [f"Top two rows simulated: {g[0]['deals']:,} and {a['deals']:,} deals with the other three hands redealt, {BOTS}.",f"Margins of error (95%): within {max(g[0]['makeHalf'],1.0):.0f} point and ${max(g[0]['moneyHalf'],a['networkLeads']['money']['half']):.2f}. Bottom two rows are the four hands as actually dealt: one outcome each,","no margin. Money is points minus the table's average, at $1 a point."],
+      extra=[g[0]['money'],a['networkLeads']['money']['mean'],duck[0]['money'][0],asp['money'][0]])
 if '4' in which:
     e=J('edge.result.json'); W,H=760,470; f=Fig(W,H)
     f.title("Where skill pays most: the edge per hand, by round",["Four players. One seat is compared with itself on the same deals: the stronger bot's result","minus the weaker bot's, in dollars a hand. The thirteen-round is no trump."])

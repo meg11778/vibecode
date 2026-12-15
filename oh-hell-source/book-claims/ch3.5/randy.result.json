@@ -2,43 +2,43 @@
  "P": 4,
  "n": 6,
  "deals": 20000,
- "tried": 398480,
- "acceptRate": 0.0502,
+ "tried": 443483,
+ "acceptRate": 0.0451,
  "noOpponentTrumpLeftAfterTrick1": 99.4,
- "higherSpadePlayedAhead": 17.4,
- "duckLetsS6Win": 82.6,
+ "higherSpadePlayedAhead": 16.8,
+ "duckLetsS6Win": 83.2,
  "lines": [
   {
    "line": "duck with the S2, then network",
-   "makePct": 71.4,
-   "shortPct": 0.5,
-   "overPct": 28.1,
+   "makePct": 70.9,
+   "shortPct": 0.6,
+   "overPct": 28.5,
    "money": {
     "n": 20000,
-    "mean": 2.52,
-    "half": 0.04
+    "mean": 2.63,
+    "half": 0.041
    },
    "dennisMoney": {
     "n": 20000,
-    "mean": -4.28,
-    "half": 0.034
+    "mean": -4.193,
+    "half": 0.035
    },
    "vsAceThenNetwork": {
     "n": 20000,
-    "mean": 4.575,
-    "half": 0.039
+    "mean": 4.195,
+    "half": 0.042
    },
    "tricks": [
     0,
-    0.5,
-    71.4,
-    7.6,
-    6.9,
-    13.6,
+    0.6,
+    70.9,
+    8.4,
+    7.3,
+    12.8,
     0
    ],
-   "dennisBustPct": 93.7,
-   "zeroBiddersBust": 1.56,
+   "dennisBustPct": 93.3,
+   "zeroBiddersBust": 1.62,
    "s2WinsATrickPct": 0
   },
   {
@@ -48,13 +48,13 @@
    "overPct": 99.7,
    "money": {
     "n": 20000,
-    "mean": -2.055,
-    "half": 0.015
+    "mean": -1.565,
+    "half": 0.017
    },
    "dennisMoney": {
     "n": 20000,
-    "mean": -3.669,
-    "half": 0.019
+    "mean": -3.146,
+    "half": 0.021
    },
    "vsAceThenNetwork": {
     "n": 20000,
@@ -65,13 +65,13 @@
     0,
     0,
     0.3,
-    47.4,
-    51,
+    62.7,
+    35.5,
     1.4,
     0
    ],
-   "dennisBustPct": 100,
-   "zeroBiddersBust": 1.51,
+   "dennisBustPct": 99.3,
+   "zeroBiddersBust": 1.74,
    "s2WinsATrickPct": 99.8
   },
   {
@@ -81,30 +81,30 @@
    "overPct": 99.7,
    "money": {
     "n": 20000,
-    "mean": -3.349,
-    "half": 0.014
+    "mean": -3.374,
+    "half": 0.013
    },
    "dennisMoney": {
     "n": 20000,
-    "mean": 2.777,
+    "mean": 2.821,
     "half": 0.024
    },
    "vsAceThenNetwork": {
     "n": 20000,
-    "mean": -1.293,
-    "half": 0.017
+    "mean": -1.809,
+    "half": 0.02
    },
    "tricks": [
     0,
     0,
     0.3,
-    30.4,
-    8.3,
-    11,
-    50
+    33.1,
+    7.6,
+    8.9,
+    50.1
    ],
-   "dennisBustPct": 0.5,
-   "zeroBiddersBust": 0.57,
+   "dennisBustPct": 0.2,
+   "zeroBiddersBust": 0.58,
    "s2WinsATrickPct": 99.4
   },
   {
@@ -114,13 +114,13 @@
    "overPct": 99.7,
    "money": {
     "n": 20000,
-    "mean": -2.055,
-    "half": 0.015
+    "mean": -1.565,
+    "half": 0.017
    },
    "dennisMoney": {
     "n": 20000,
-    "mean": -3.669,
-    "half": 0.019
+    "mean": -3.146,
+    "half": 0.021
    },
    "vsAceThenNetwork": {
     "n": 20000,
@@ -131,112 +131,112 @@
     0,
     0,
     0.3,
-    47.4,
-    51,
+    62.8,
+    35.5,
     1.4,
     0
    ],
-   "dennisBustPct": 100,
-   "zeroBiddersBust": 1.51,
+   "dennisBustPct": 99.3,
+   "zeroBiddersBust": 1.74,
    "s2WinsATrickPct": 99.8
   },
   {
    "line": "SA, cash S2, exit D2",
-   "makePct": 3.4,
-   "shortPct": 0.1,
-   "overPct": 96.5,
+   "makePct": 20.8,
+   "shortPct": 0,
+   "overPct": 79.2,
    "money": {
     "n": 20000,
-    "mean": -1.371,
-    "half": 0.019
+    "mean": -0.85,
+    "half": 0.039
    },
    "dennisMoney": {
     "n": 20000,
-    "mean": -4.191,
-    "half": 0.039
+    "mean": -0.649,
+    "half": 0.058
    },
    "vsAceThenNetwork": {
     "n": 20000,
-    "mean": 0.684,
-    "half": 0.021
+    "mean": 0.715,
+    "half": 0.044
    },
    "tricks": [
     0,
-    0.1,
-    3.4,
-    5.3,
-    26.7,
-    62,
-    2.5
+    0,
+    20.8,
+    6.1,
+    26.1,
+    34.8,
+    12.1
    ],
-   "dennisBustPct": 89.6,
-   "zeroBiddersBust": 1.3,
+   "dennisBustPct": 46.3,
+   "zeroBiddersBust": 1.17,
    "s2WinsATrickPct": 99.4
   },
   {
    "line": "SA, exit D2 at once",
-   "makePct": 29.4,
-   "shortPct": 0,
-   "overPct": 70.6,
+   "makePct": 38.2,
+   "shortPct": 0.1,
+   "overPct": 61.6,
    "money": {
     "n": 20000,
-    "mean": 0.165,
-    "half": 0.049
+    "mean": 1.177,
+    "half": 0.051
    },
    "dennisMoney": {
     "n": 20000,
-    "mean": -3.886,
-    "half": 0.024
+    "mean": -3.58,
+    "half": 0.033
    },
    "vsAceThenNetwork": {
     "n": 20000,
-    "mean": 2.221,
-    "half": 0.048
+    "mean": 2.742,
+    "half": 0.053
    },
    "tricks": [
     0,
-    0,
-    29.4,
-    23.9,
-    39,
-    7.6,
+    0.1,
+    38.2,
+    19.2,
+    28.6,
+    13.8,
     0
    ],
-   "dennisBustPct": 98,
-   "zeroBiddersBust": 1.62,
-   "s2WinsATrickPct": 100
+   "dennisBustPct": 94.1,
+   "zeroBiddersBust": 1.78,
+   "s2WinsATrickPct": 99.8
   },
   {
    "line": "duck, then (if in) HQ first",
-   "makePct": 48.6,
-   "shortPct": 0.5,
-   "overPct": 50.9,
+   "makePct": 50.6,
+   "shortPct": 0.6,
+   "overPct": 48.8,
    "money": {
     "n": 20000,
-    "mean": 1.092,
-    "half": 0.036
+    "mean": 1.355,
+    "half": 0.039
    },
    "dennisMoney": {
     "n": 20000,
-    "mean": -3.878,
-    "half": 0.036
+    "mean": -3.835,
+    "half": 0.037
    },
    "vsAceThenNetwork": {
     "n": 20000,
-    "mean": 3.147,
-    "half": 0.039
+    "mean": 2.92,
+    "half": 0.042
    },
    "tricks": [
     0,
-    0.5,
-    48.6,
-    22.1,
-    12.3,
-    16.6,
+    0.6,
+    50.6,
+    19.8,
+    13.8,
+    15.2,
     0
    ],
-   "dennisBustPct": 93.9,
-   "zeroBiddersBust": 1.54,
+   "dennisBustPct": 93.4,
+   "zeroBiddersBust": 1.6,
    "s2WinsATrickPct": 0
   }
  ]

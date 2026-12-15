@@ -1,8 +1,8 @@
-/* Ch 3.5, claim C3.5-03: the zero bid on S6 HT H9 H8 CT DT, first to bid, four players, six cards, when the table
+/* Ch 3.5, claim C3.5-03: the zero bid on S6 HT H9 H3 C9 D9 (the hand as dealt), first to bid, four players, six cards, when the table
  * ends far under (auction 0-0-0-2). Other hands random, kept in proportion to the bidding network's chance of those bids.
  * All seats play as the plain network.   node dennis.js <deals> <seed>      GPL v3; engine by Jim Agniel, modified by Matt Glassman. */
 const M=require('../lib.js'),fs=require('fs');const [N,seed]=process.argv.slice(2).map(Number);const rng=M.mulberry32(seed||1);
-const P=4,n=6,trump=0,DEN=['6S','TH','9H','8H','TC','TD'].map(M.pc).sort((a,b)=>a-b),S6=M.pc('6S');
+const P=4,n=6,trump=0,DEN=['6S','TH','9H','3H','9C','9D'].map(M.pc).sort((a,b)=>a-b),S6=M.pc('6S');
 const pool=[];for(let x=0;x<52;x++)if(!DEN.includes(x))pool.push(x);
 let used=0,tried=0;const A={free:{make:0,mon:M.acc(),lead:{}},s6:{make:0,mon:M.acc()}};
 while(used<N){tried++;M.shuffle(pool,rng);let ti=0;while(M.suitOf(pool[ti])!==trump)ti++;const turned=pool[ti],rest=pool.filter((x,i)=>i!==ti);

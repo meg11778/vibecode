@@ -1,0 +1,397 @@
+{
+ "asPlayed": {
+  "legal": true,
+  "won": [
+   0,
+   0,
+   0,
+   6
+  ],
+  "points": [
+   11,
+   11,
+   11,
+   6
+  ],
+  "money": [
+   1.25,
+   1.25,
+   1.25,
+   -3.75
+  ],
+  "play": "D:6S 4S KC AS>R | R:AD 9D 5D 7D>R | R:2S 9C JH 5H>R | R:3D TH 3C 8C>R | R:2D 9H 4H 4C>R | R:QH 3H 2H 2C>R"
+ },
+ "lines": [
+  {
+   "line": "duck with the S2, then network",
+   "outcomes": [
+    {
+     "turned": [
+      "3S",
+      "5S",
+      "7S",
+      "9S",
+      "QS"
+     ],
+     "won": [
+      1,
+      0,
+      0,
+      5
+     ],
+     "points": [
+      1,
+      11,
+      11,
+      5
+     ],
+     "money": [
+      -6,
+      4,
+      4,
+      -2
+     ],
+     "play": "D:6S 4S 7D 2S>D | D:9D 5D 5H AD>R | R:AS 9C 3C KC>R | R:2D 3H JH 8C>R | R:3D 9H 4H 4C>R | R:QH TH 2H 2C>R"
+    },
+    {
+     "turned": [
+      "8S",
+      "TS",
+      "JS",
+      "KS"
+     ],
+     "won": [
+      1,
+      0,
+      0,
+      5
+     ],
+     "points": [
+      1,
+      11,
+      11,
+      5
+     ],
+     "money": [
+      -6,
+      4,
+      4,
+      -2
+     ],
+     "play": "D:6S 4S 7D 2S>D | D:9D 5D 5H AD>R | R:3D 3H JH KC>R | R:2D 9C 3C 8C>R | R:QH TH 4H 4C>R | R:AS 9H 2H 2C>R"
+    }
+   ]
+  },
+  {
+   "line": "SA, then network",
+   "outcomes": [
+    {
+     "turned": [
+      "3S",
+      "5S",
+      "7S",
+      "8S",
+      "9S",
+      "TS",
+      "JS",
+      "QS",
+      "KS"
+     ],
+     "won": [
+      2,
+      0,
+      0,
+      4
+     ],
+     "points": [
+      2,
+      11,
+      11,
+      4
+     ],
+     "money": [
+      -5,
+      4,
+      4,
+      -3
+     ],
+     "play": "D:6S 4S 7D AS>R | R:QH TH JH 5H>R | R:2D 9D 5D 8C>D | D:3H 2H KC AD>D | D:9C 3C 4C 2S>R | R:3D 9H 4H 2C>R"
+    }
+   ]
+  },
+  {
+   "line": "SA, cash DA, exit S2 (as played)",
+   "outcomes": [
+    {
+     "turned": [
+      "3S",
+      "5S",
+      "7S",
+      "8S",
+      "9S",
+      "TS",
+      "JS",
+      "QS",
+      "KS"
+     ],
+     "won": [
+      0,
+      0,
+      0,
+      6
+     ],
+     "points": [
+      11,
+      11,
+      11,
+      6
+     ],
+     "money": [
+      1.25,
+      1.25,
+      1.25,
+      -3.75
+     ],
+     "play": "D:6S 4S 7D AS>R | R:AD 9D 5D 5H>R | R:2S 9C 3C KC>R | R:2D TH JH 8C>R | R:3D 9H 4H 4C>R | R:QH 3H 2H 2C>R"
+    }
+   ]
+  },
+  {
+   "line": "SA, lead HQ, then exit D2 (the book)",
+   "outcomes": [
+    {
+     "turned": [
+      "3S",
+      "5S",
+      "7S",
+      "8S",
+      "9S",
+      "TS",
+      "JS",
+      "QS",
+      "KS"
+     ],
+     "won": [
+      2,
+      0,
+      0,
+      4
+     ],
+     "points": [
+      2,
+      11,
+      11,
+      4
+     ],
+     "money": [
+      -5,
+      4,
+      4,
+      -3
+     ],
+     "play": "D:6S 4S 7D AS>R | R:QH TH JH 5H>R | R:2D 9D 5D 8C>D | D:3H 2H KC AD>D | D:9C 3C 4C 2S>R | R:3D 9H 4H 2C>R"
+    }
+   ]
+  },
+  {
+   "line": "SA, cash S2, exit D2",
+   "outcomes": [
+    {
+     "turned": [
+      "3S",
+      "5S",
+      "7S",
+      "JS"
+     ],
+     "won": [
+      1,
+      0,
+      0,
+      5
+     ],
+     "points": [
+      1,
+      11,
+      11,
+      5
+     ],
+     "money": [
+      -6,
+      4,
+      4,
+      -2
+     ],
+     "play": "D:6S 4S 7D AS>R | R:2S 9C 5D 5H>R | R:2D 9D JH 8C>D | D:3H 2H KC QH>R | R:3D 9H 3C 4C>R | R:AD TH 4H 2C>R"
+    },
+    {
+     "turned": [
+      "8S",
+      "9S",
+      "TS",
+      "QS",
+      "KS"
+     ],
+     "won": [
+      1,
+      0,
+      0,
+      5
+     ],
+     "points": [
+      1,
+      11,
+      11,
+      5
+     ],
+     "money": [
+      -6,
+      4,
+      4,
+      -2
+     ],
+     "play": "D:6S 4S 7D AS>R | R:2S 9C 5D 5H>R | R:2D 9D JH 8C>D | D:3H 2H KC QH>R | R:AD TH 3C 4C>R | R:3D 9H 4H 2C>R"
+    }
+   ]
+  },
+  {
+   "line": "SA, exit D2 at once",
+   "outcomes": [
+    {
+     "turned": [
+      "3S",
+      "5S"
+     ],
+     "won": [
+      1,
+      0,
+      0,
+      5
+     ],
+     "points": [
+      1,
+      11,
+      11,
+      5
+     ],
+     "money": [
+      -6,
+      4,
+      4,
+      -2
+     ],
+     "play": "D:6S 4S 7D AS>R | R:2D 9D 5D 5H>D | D:9C 3C 8C 2S>R | R:3D 3H JH KC>R | R:QH 9H 4H 4C>R | R:AD TH 2H 2C>R"
+    },
+    {
+     "turned": [
+      "7S",
+      "8S",
+      "9S",
+      "TS",
+      "JS",
+      "QS",
+      "KS"
+     ],
+     "won": [
+      2,
+      0,
+      0,
+      4
+     ],
+     "points": [
+      2,
+      11,
+      11,
+      4
+     ],
+     "money": [
+      -5,
+      4,
+      4,
+      -3
+     ],
+     "play": "D:6S 4S 7D AS>R | R:2D 9D 5D 5H>D | D:9C 3C 8C QH>D | D:3H 2H KC 2S>R | R:3D 9H JH 4C>R | R:AD TH 4H 2C>R"
+    }
+   ]
+  }
+ ],
+ "allNetwork": [
+  {
+   "turned": [
+    "3S",
+    "5S",
+    "7S",
+    "9S",
+    "QS"
+   ],
+   "won": [
+    2,
+    0,
+    0,
+    4
+   ],
+   "points": [
+    2,
+    11,
+    11,
+    4
+   ],
+   "money": [
+    -5,
+    4,
+    4,
+    -3
+   ],
+   "play": "D:9C 3C 8C QH>D | D:9D 5D 7D AD>R | R:2S 6S 4S 5H>D | D:3H 2H KC AS>R | R:2D 9H JH 4C>R | R:3D TH 4H 2C>R"
+  },
+  {
+   "turned": [
+    "8S",
+    "TS",
+    "JS"
+   ],
+   "won": [
+    2,
+    0,
+    0,
+    4
+   ],
+   "points": [
+    2,
+    11,
+    11,
+    4
+   ],
+   "money": [
+    -5,
+    4,
+    4,
+    -3
+   ],
+   "play": "D:9C 3C 8C QH>D | D:9D 5D 7D AD>R | R:2S 6S 4S 5H>D | D:TH 4H KC AS>R | R:2D 3H JH 4C>R | R:3D 9H 2H 2C>R"
+  },
+  {
+   "turned": [
+    "KS"
+   ],
+   "won": [
+    3,
+    0,
+    1,
+    2
+   ],
+   "points": [
+    3,
+    11,
+    1,
+    12
+   ],
+   "money": [
+    -3.75,
+    4.25,
+    -5.75,
+    5.25
+   ],
+   "play": "D:9D 5D 7D 3D>D | D:9C 3C 8C QH>D | D:3H 2H 5H AD>B | B:KC 2D 6S 4S>D | D:TH 4H 2C 2S>R | R:AS 9H JH 4C>R"
+  }
+ ]
+}

@@ -1,11 +1,11 @@
 /* Ch 3.5 "Bourbon", claims C3.5-01, -02, -03: the dealer's hand at trick 1 and trick 2, and the zero bidder's chances.
- * Four players, six cards, spades trump. Seat 0 (first to bid, leads): S6 HT H9 H8 CT DT, bid 0. Seats 1, 2 bid 0 with
+ * Four players, six cards, spades trump. Seat 0 (first to bid, leads): S6 HT H9 H3 C9 D9 (the hand as dealt), bid 0. Seats 1, 2 bid 0 with
  * random hands kept in proportion to how likely the bidding network is to bid 0 on them. Seat 3 (dealer): SA S2 HQ DA D3 D2, bid 2.
  * Seat 0 leads the S6; seats 1 and 2 play as the plain network; then the dealer's lines are each played on the same deal.
  *   node randy.js <deals> <seed>
  * GPL v3; engine from ohhell-play.html (Jim Agniel's calculator, modified by Matt Glassman). */
 const M=require('../lib.js'),fs=require('fs');const [N,seed]=process.argv.slice(2).map(Number);const rng=M.mulberry32(seed||1);
-const P=4,n=6,trump=0,c=M.pc,DEN=['6S','TH','9H','8H','TC','TD'].map(c).sort((a,b)=>a-b),RAN=['AS','2S','QH','AD','3D','2D'].map(c).sort((a,b)=>a-b);
+const P=4,n=6,trump=0,c=M.pc,DEN=['6S','TH','9H','3H','9C','9D'].map(c).sort((a,b)=>a-b),RAN=['AS','2S','QH','AD','3D','2D'].map(c).sort((a,b)=>a-b);
 const SA=c('AS'),S2=c('2S'),HQ=c('QH'),DA=c('AD'),D2=c('2D'),D3=c('3D'),S6=c('6S');
 // a line: card on trick 1, then cards to lead in order whenever the dealer is on lead; after that the network
 const LINES=[['duck with the S2, then network',S2,[]],['SA, then network',SA,[]],['SA, cash DA, exit S2 (as played)',SA,[DA,S2]],['SA, lead HQ, then exit D2 (the book)',SA,[HQ,D2]],['SA, cash S2, exit D2',SA,[S2,D2]],['SA, exit D2 at once',SA,[D2]],['duck, then (if in) HQ first',S2,[HQ]]];

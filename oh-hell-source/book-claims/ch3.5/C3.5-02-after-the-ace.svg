@@ -5,39 +5,39 @@
 <text x='18.0' y='73.0' font-size='12.5' font-weight='400' fill='#666666' text-anchor='start'>Everyone else bid zero.</text>
 <text x='322.0' y='118.0' font-size='12.5' font-weight='600' fill='#191919' text-anchor='start'>Makes the bid</text>
 <line x1='322.0' y1='128.0' x2='322.0' y2='282.0' stroke='#d9d9d9' stroke-width='1'/>
-<path d='M322.0,136 h16.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-16.0 z' fill='#257de0'/>
-<text x='349.0' y='149.5' font-size='13' font-weight='700' fill='#191919' text-anchor='start'>29%</text>
-<path d='M322.0,176 h1.2 a1.156000000000006,1.156000000000006 0 0 1 1.156000000000006,1.156000000000006 v15.687999999999988 a1.156000000000006,1.156000000000006 0 0 1 -1.156000000000006,1.156000000000006 h-1.2 z' fill='#9dc3f2'/>
-<text x='331.3' y='189.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>3%</text>
+<path d='M322.0,136 h22.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-22.0 z' fill='#257de0'/>
+<text x='355.0' y='149.5' font-size='13' font-weight='700' fill='#191919' text-anchor='start'>38%</text>
+<path d='M322.0,176 h10.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-10.1 z' fill='#9dc3f2'/>
+<text x='343.1' y='189.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>21%</text>
 <path d='M322.0,216 h0.8 a0.75,0.75 0 0 1 0.75,0.75 v16.5 a0.75,0.75 0 0 1 -0.75,0.75 h-0.8 z' fill='#9dc3f2'/>
 <text x='329.2' y='229.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>0.3%</text>
 <path d='M322.0,256 h0.8 a0.75,0.75 0 0 1 0.75,0.75 v16.5 a0.75,0.75 0 0 1 -0.75,0.75 h-0.8 z' fill='#9dc3f2'/>
 <text x='329.2' y='269.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>0.3%</text>
 <text x='460.0' y='118.0' font-size='12.5' font-weight='600' fill='#191919' text-anchor='start'>Zeros busted (of 3)</text>
 <line x1='460.0' y1='128.0' x2='460.0' y2='282.0' stroke='#d9d9d9' stroke-width='1'/>
-<path d='M460.0,136 h32.7 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-32.7 z' fill='#257de0'/>
-<text x='503.7' y='149.5' font-size='13' font-weight='700' fill='#191919' text-anchor='start'>1.6</text>
-<path d='M460.0,176 h25.5 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-25.5 z' fill='#9dc3f2'/>
-<text x='496.5' y='189.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>1.3</text>
-<path d='M460.0,216 h30.2 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-30.2 z' fill='#9dc3f2'/>
-<text x='501.2' y='229.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>1.5</text>
-<path d='M460.0,256 h8.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-8.9 z' fill='#9dc3f2'/>
-<text x='479.9' y='269.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>0.6</text>
+<path d='M460.0,136 h36.3 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-36.3 z' fill='#257de0'/>
+<text x='507.3' y='149.5' font-size='13' font-weight='700' fill='#191919' text-anchor='start'>1.8</text>
+<path d='M460.0,176 h22.5 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-22.5 z' fill='#9dc3f2'/>
+<text x='493.5' y='189.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>1.2</text>
+<path d='M460.0,216 h35.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-35.4 z' fill='#9dc3f2'/>
+<text x='506.4' y='229.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>1.7</text>
+<path d='M460.0,256 h9.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-9.1 z' fill='#9dc3f2'/>
+<text x='480.1' y='269.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>0.6</text>
 <text x='598.0' y='118.0' font-size='12.5' font-weight='600' fill='#191919' text-anchor='start'>Average money</text>
 <line x1='636.9' y1='128.0' x2='636.9' y2='282.0' stroke='#d9d9d9' stroke-width='1'/>
-<path d='M636.9,136 h0.8 a0.8014285714285734,0.8014285714285734 0 0 1 0.8014285714285734,0.8014285714285734 v16.397142857142853 a0.8014285714285734,0.8014285714285734 0 0 1 -0.8014285714285734,0.8014285714285734 h-0.8 z' fill='#257de0'/>
-<text x='645.5' y='149.5' font-size='13' font-weight='700' fill='#191919' text-anchor='start'>+$0.17</text>
-<path d='M636.9,176 h-9.3 a4,4 0 0 0 -4,4 v10 a4,4 0 0 0 4,4 h9.3 z' fill='#e0605f'/>
-<text x='643.9' y='189.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>−$1.37</text>
-<path d='M636.9,216 h-16.0 a4,4 0 0 0 -4,4 v10 a4,4 0 0 0 4,4 h16.0 z' fill='#e0605f'/>
-<text x='643.9' y='229.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>−$2.06</text>
-<path d='M636.9,256 h-28.5 a4,4 0 0 0 -4,4 v10 a4,4 0 0 0 4,4 h28.5 z' fill='#e0605f'/>
-<text x='643.9' y='269.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>−$3.35</text>
+<path d='M636.9,136 h7.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-7.4 z' fill='#257de0'/>
+<text x='655.3' y='149.5' font-size='13' font-weight='700' fill='#191919' text-anchor='start'>+$1.18</text>
+<path d='M636.9,176 h-4.3 a4,4 0 0 0 -4,4 v10 a4,4 0 0 0 4,4 h4.3 z' fill='#e0605f'/>
+<text x='643.9' y='189.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>−$0.85</text>
+<path d='M636.9,216 h-11.2 a4,4 0 0 0 -4,4 v10 a4,4 0 0 0 4,4 h11.2 z' fill='#e0605f'/>
+<text x='643.9' y='229.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>−$1.56</text>
+<path d='M636.9,256 h-28.8 a4,4 0 0 0 -4,4 v10 a4,4 0 0 0 4,4 h28.8 z' fill='#e0605f'/>
+<text x='643.9' y='269.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>−$3.37</text>
 <text x='18.0' y='149.5' font-size='13' font-weight='700' fill='#191919' text-anchor='start'>Exit the <tspan fill='#191919'>2</tspan><tspan font-family='DejaVu Sans' fill='#c8322d'>♦</tspan> at once</text>
 <text x='18.0' y='189.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>Cash the <tspan fill='#191919'>2</tspan><tspan font-family='DejaVu Sans' fill='#191919'>♠</tspan>, then exit the <tspan fill='#191919'>2</tspan><tspan font-family='DejaVu Sans' fill='#c8322d'>♦</tspan></text>
 <text x='18.0' y='229.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>Lead the <tspan fill='#191919'>Q</tspan><tspan font-family='DejaVu Sans' fill='#c8322d'>♥</tspan>, then exit the <tspan fill='#191919'>2</tspan><tspan font-family='DejaVu Sans' fill='#c8322d'>♦</tspan></text>
 <text x='18.0' y='269.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>Cash the <tspan fill='#191919'>A</tspan><tspan font-family='DejaVu Sans' fill='#c8322d'>♦</tspan>, then exit the <tspan fill='#191919'>2</tspan><tspan font-family='DejaVu Sans' fill='#191919'>♠</tspan> (as played)</text>
-<text x='18.0' y='304.0' font-size='12.5' font-weight='400' fill='#191919' text-anchor='start'>The <tspan fill='#191919'>Q</tspan><tspan font-family='DejaVu Sans' fill='#c8322d'>♥</tspan> lead beats the line played by $1.29, but only by busting zero bidders: the queen wins a third trick.</text>
+<text x='18.0' y='304.0' font-size='12.5' font-weight='400' fill='#191919' text-anchor='start'>The <tspan fill='#191919'>Q</tspan><tspan font-family='DejaVu Sans' fill='#c8322d'>♥</tspan> lead beats the line played by $1.81, but only by busting zero bidders: the queen wins a third trick.</text>
 <text x='18.0' y='348.0' font-size='11' font-weight='400' fill='#666666' text-anchor='start'>Simulated: 20,000 deals, the two unseen hands redealt to fit their zero bids; all other cards played by the project's bots.</text>
 <text x='18.0' y='364.0' font-size='11' font-weight='400' fill='#666666' text-anchor='start'>Money is points minus the table's average, at $1 a point. Margins of error (95%): money within $0.05.</text>
 </svg>

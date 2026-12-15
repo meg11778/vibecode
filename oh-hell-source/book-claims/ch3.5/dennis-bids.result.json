@@ -8,9 +8,9 @@
    "6S",
    "TH",
    "9H",
-   "8H",
-   "TC",
-   "TD"
+   "3H",
+   "9C",
+   "9D"
   ],
   "bids": [
    0,
@@ -33,44 +33,44 @@
      "bid": 0,
      "deals": 20000,
      "barred": 0,
-     "makePct": 34.45,
-     "makeHalf": 0.66,
-     "points": 4.85,
-     "pointsHalf": 0.062,
-     "money": -2.582,
-     "moneyHalf": 0.059,
-     "tableOverPct": 14.4,
-     "makeWhenUnder": 27.6,
-     "makeWhenOver": 74.9,
+     "makePct": 54.86,
+     "makeHalf": 0.69,
+     "points": 6.695,
+     "pointsHalf": 0.066,
+     "money": -0.847,
+     "moneyHalf": 0.061,
+     "tableOverPct": 15.8,
+     "makeWhenUnder": 48.8,
+     "makeWhenOver": 87.1,
      "tricks": [
-      6889,
-      7296,
-      3936,
-      1512,
-      329,
-      34,
-      4
+      10972,
+      5755,
+      2474,
+      698,
+      92,
+      9,
+      0
      ],
      "split": [
       {
        "state": "under",
-       "deals": 17120,
-       "makePct": 27.63,
-       "makeHalf": 0.67,
-       "points": 4.231,
-       "pointsHalf": 0.064,
-       "money": -3.187,
-       "moneyHalf": 0.062
+       "deals": 16849,
+       "makePct": 48.83,
+       "makeHalf": 0.75,
+       "points": 6.129,
+       "pointsHalf": 0.072,
+       "money": -1.358,
+       "moneyHalf": 0.067
       },
       {
        "state": "over",
-       "deals": 2880,
-       "makePct": 74.93,
-       "makeHalf": 1.58,
-       "points": 8.525,
-       "pointsHalf": 0.156,
-       "money": 1.015,
-       "moneyHalf": 0.116
+       "deals": 3151,
+       "makePct": 87.08,
+       "makeHalf": 1.17,
+       "points": 9.723,
+       "pointsHalf": 0.116,
+       "money": 1.882,
+       "moneyHalf": 0.097
       }
      ]
     },
@@ -78,44 +78,44 @@
      "bid": 1,
      "deals": 20000,
      "barred": 0,
-     "makePct": 32.13,
-     "makeHalf": 0.65,
-     "points": 4.381,
-     "pointsHalf": 0.065,
-     "money": -2.974,
-     "moneyHalf": 0.059,
-     "tableOverPct": 26.8,
-     "makeWhenUnder": 33.2,
-     "makeWhenOver": 29.2,
+     "makePct": 42.52,
+     "makeHalf": 0.69,
+     "points": 5.132,
+     "pointsHalf": 0.071,
+     "money": -2.099,
+     "moneyHalf": 0.063,
+     "tableOverPct": 28.4,
+     "makeWhenUnder": 48.4,
+     "makeWhenOver": 27.7,
      "tricks": [
-      6593,
-      6426,
-      4681,
-      1728,
-      472,
-      94,
-      6
+      7552,
+      8504,
+      2919,
+      857,
+      159,
+      9,
+      0
      ],
      "split": [
       {
        "state": "under",
-       "deals": 14643,
-       "makePct": 33.2,
-       "makeHalf": 0.76,
-       "points": 4.776,
-       "pointsHalf": 0.073,
-       "money": -2.639,
-       "moneyHalf": 0.066
+       "deals": 14316,
+       "makePct": 48.39,
+       "makeHalf": 0.82,
+       "points": 5.941,
+       "pointsHalf": 0.082,
+       "money": -1.335,
+       "moneyHalf": 0.069
       },
       {
        "state": "over",
-       "deals": 5357,
-       "makePct": 29.21,
-       "makeHalf": 1.22,
-       "points": 3.302,
-       "pointsHalf": 0.133,
-       "money": -3.889,
-       "moneyHalf": 0.126
+       "deals": 5684,
+       "makePct": 27.73,
+       "makeHalf": 1.16,
+       "points": 3.092,
+       "pointsHalf": 0.128,
+       "money": -4.024,
+       "moneyHalf": 0.123
       }
      ]
     },
@@ -123,44 +123,44 @@
      "bid": 2,
      "deals": 20000,
      "barred": 0,
-     "makePct": 22.24,
-     "makeHalf": 0.58,
-     "points": 3.471,
-     "pointsHalf": 0.065,
-     "money": -3.281,
-     "moneyHalf": 0.055,
-     "tableOverPct": 35.6,
-     "makeWhenUnder": 29.7,
-     "makeWhenOver": 8.8,
+     "makePct": 23.47,
+     "makeHalf": 0.59,
+     "points": 3.387,
+     "pointsHalf": 0.067,
+     "money": -3.135,
+     "moneyHalf": 0.057,
+     "tableOverPct": 37.4,
+     "makeWhenUnder": 33.4,
+     "makeWhenOver": 6.8,
      "tricks": [
-      6048,
-      6656,
-      4448,
-      2155,
-      548,
-      130,
-      15
+      7163,
+      6637,
+      4695,
+      1279,
+      201,
+      24,
+      1
      ],
      "split": [
       {
        "state": "under",
-       "deals": 12873,
-       "makePct": 29.68,
-       "makeHalf": 0.79,
-       "points": 4.602,
-       "pointsHalf": 0.085,
-       "money": -2.197,
-       "moneyHalf": 0.067
+       "deals": 12517,
+       "makePct": 33.43,
+       "makeHalf": 0.83,
+       "points": 4.726,
+       "pointsHalf": 0.092,
+       "money": -1.815,
+       "moneyHalf": 0.071
       },
       {
        "state": "over",
-       "deals": 7127,
-       "makePct": 8.8,
-       "makeHalf": 0.66,
-       "points": 1.429,
-       "pointsHalf": 0.077,
-       "money": -5.238,
-       "moneyHalf": 0.078
+       "deals": 7483,
+       "makePct": 6.83,
+       "makeHalf": 0.57,
+       "points": 1.148,
+       "pointsHalf": 0.068,
+       "money": -5.341,
+       "moneyHalf": 0.071
       }
      ]
     },
@@ -168,44 +168,44 @@
      "bid": 3,
      "deals": 20000,
      "barred": 0,
-     "makePct": 12.41,
-     "makeHalf": 0.46,
-     "points": 2.542,
-     "pointsHalf": 0.056,
-     "money": -3.507,
-     "moneyHalf": 0.047,
-     "tableOverPct": 49.3,
-     "makeWhenUnder": 21.6,
-     "makeWhenOver": 3,
+     "makePct": 11.15,
+     "makeHalf": 0.44,
+     "points": 2.315,
+     "pointsHalf": 0.054,
+     "money": -3.639,
+     "moneyHalf": 0.046,
+     "tableOverPct": 51.3,
+     "makeWhenUnder": 20.5,
+     "makeWhenOver": 2.3,
      "tricks": [
-      6435,
-      5564,
-      4624,
-      2482,
-      728,
-      146,
-      21
+      7467,
+      5392,
+      3934,
+      2231,
+      856,
+      111,
+      9
      ],
      "split": [
       {
        "state": "under",
-       "deals": 10133,
-       "makePct": 21.58,
+       "deals": 9749,
+       "makePct": 20.45,
        "makeHalf": 0.8,
-       "points": 4.071,
-       "pointsHalf": 0.093,
-       "money": -1.948,
-       "moneyHalf": 0.069
+       "points": 3.901,
+       "pointsHalf": 0.094,
+       "money": -2.062,
+       "moneyHalf": 0.07
       },
       {
        "state": "over",
-       "deals": 9867,
-       "makePct": 2.99,
-       "makeHalf": 0.34,
-       "points": 0.973,
-       "pointsHalf": 0.044,
-       "money": -5.108,
-       "moneyHalf": 0.047
+       "deals": 10251,
+       "makePct": 2.31,
+       "makeHalf": 0.29,
+       "points": 0.806,
+       "pointsHalf": 0.039,
+       "money": -5.139,
+       "moneyHalf": 0.044
       }
      ]
     }
@@ -214,38 +214,38 @@
     {
      "pair": "0-1",
      "deals": 20000,
-     "moneyDiff": 0.392,
-     "half": 0.086
+     "moneyDiff": 1.252,
+     "half": 0.091
     },
     {
      "pair": "0-2",
      "deals": 20000,
-     "moneyDiff": 0.699,
-     "half": 0.085
+     "moneyDiff": 2.287,
+     "half": 0.089
     },
     {
      "pair": "0-3",
      "deals": 20000,
-     "moneyDiff": 0.925,
+     "moneyDiff": 2.792,
      "half": 0.08
     },
     {
      "pair": "1-2",
      "deals": 20000,
-     "moneyDiff": 0.307,
+     "moneyDiff": 1.036,
      "half": 0.076
     },
     {
      "pair": "1-3",
      "deals": 20000,
-     "moneyDiff": 0.533,
-     "half": 0.073
+     "moneyDiff": 1.54,
+     "half": 0.072
     },
     {
      "pair": "2-3",
      "deals": 20000,
-     "moneyDiff": 0.226,
-     "half": 0.063
+     "moneyDiff": 0.504,
+     "half": 0.061
     }
    ]
   }
