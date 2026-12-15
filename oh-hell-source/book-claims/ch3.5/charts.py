@@ -46,8 +46,8 @@ if '2' in which:
 if '3' in which:
     g=J('dennis-bids.result.json')['seats'][0]['bids']; a=J('dennis.result.json'); r=J('randy.result.json')['lines']
     rows=[("Before anyone else has bid",[g[0]['makePct']],False),("After the table bids 0, 0, 2 behind it",[a['networkLeads']['makePct']],False),
-          ("This deal, if the dealer ducks the "+card('6S'),[100-r[0]['dennisBustPct']],False),("This deal, as the dealer played it",[100-r[2]['dennisBustPct']],True)]
-    rows_chart('C3.5-03-the-zero-bid',"How cooked was the zero bid?",["First to bid with "+suits('S 6 | H T98 | C T | D T')+". Six-round, four players, spades trump.","Chance the zero bid makes:"],rows,[('',0,100,pct)],300,
+          ("This deal, if Randy ducks the "+card('6S'),[100-r[0]['dennisBustPct']],False),("This deal, as Randy played it",[100-r[2]['dennisBustPct']],True)]
+    rows_chart('C3.5-03-the-zero-bid',"How cooked was Dennis' zero bid?",["First to bid with "+suits('S 6 | H T98 | C T | D T')+". Six-round, four players, spades trump.","Chance the zero bid makes:"],rows,[('',0,100,pct)],300,
       [f"Zero is still the hand's best bid: it loses {money(g[0]['money'])[1:]} a deal on average, a bid of one loses {money(g[1]['money'])[1:]}."],
       [f"Simulated: {g[0]['deals']:,} deals for the first row, {a['deals']:,} and 20,000 for the others, {BOTS}.","Margins of error (95%): within 1 point on every row."])
 if '4' in which:
