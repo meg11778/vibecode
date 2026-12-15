@@ -18,6 +18,11 @@
     "mean": 2.52,
     "half": 0.04
    },
+   "dennisMoney": {
+    "n": 20000,
+    "mean": -4.28,
+    "half": 0.034
+   },
    "vsAceThenNetwork": {
     "n": 20000,
     "mean": 4.575,
@@ -45,6 +50,11 @@
     "n": 20000,
     "mean": -2.055,
     "half": 0.015
+   },
+   "dennisMoney": {
+    "n": 20000,
+    "mean": -3.669,
+    "half": 0.019
    },
    "vsAceThenNetwork": {
     "n": 20000,
@@ -74,6 +84,11 @@
     "mean": -3.349,
     "half": 0.014
    },
+   "dennisMoney": {
+    "n": 20000,
+    "mean": 2.777,
+    "half": 0.024
+   },
    "vsAceThenNetwork": {
     "n": 20000,
     "mean": -1.293,
@@ -101,6 +116,11 @@
     "n": 20000,
     "mean": -2.055,
     "half": 0.015
+   },
+   "dennisMoney": {
+    "n": 20000,
+    "mean": -3.669,
+    "half": 0.019
    },
    "vsAceThenNetwork": {
     "n": 20000,
@@ -130,6 +150,11 @@
     "mean": -1.371,
     "half": 0.019
    },
+   "dennisMoney": {
+    "n": 20000,
+    "mean": -4.191,
+    "half": 0.039
+   },
    "vsAceThenNetwork": {
     "n": 20000,
     "mean": 0.684,
@@ -158,6 +183,11 @@
     "mean": 0.165,
     "half": 0.049
    },
+   "dennisMoney": {
+    "n": 20000,
+    "mean": -3.886,
+    "half": 0.024
+   },
    "vsAceThenNetwork": {
     "n": 20000,
     "mean": 2.221,
@@ -184,6 +214,11 @@
    "money": {
     "n": 20000,
     "mean": 1.092,
+    "half": 0.036
+   },
+   "dennisMoney": {
+    "n": 20000,
+    "mean": -3.878,
     "half": 0.036
    },
    "vsAceThenNetwork": {

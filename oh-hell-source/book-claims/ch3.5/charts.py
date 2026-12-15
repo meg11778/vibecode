@@ -7,19 +7,23 @@ from chartkit import *
 D=os.path.dirname(os.path.abspath(__file__)); J=lambda f:json.load(open(os.path.join(D,f)))
 which=sys.argv[1:] or ['1','2','3','4','5','6','7']
 BOTS="every seat playing as the project's bots"
-def rows_chart(stem,title,sub,rows,panels,left,notes,foot,rowh=40,raw_title=False):
+GREEN='#1e8a3c'
+def rows_chart(stem,title,sub,rows,panels,left,notes,foot,rowh=40,raw_title=False,extra=None):
     """rows: [(label_raw, [values...], strong)], panels: [(name, lo, hi, fmt)]"""
     top=62+17*(len(sub) if isinstance(sub,list) else 1)+(34 if panels[0][0] else 10); pw=(760-left-24)/len(panels); bt=18
     H=top+rowh*len(rows)+12+ (22*len(notes)) + 16*len(foot)+22
     f=Fig(760,H); f.title(title,sub,raw=True)
     for pi,(name,lo,hi,fmt) in enumerate(panels):
-        px=left+pi*pw; sc=lambda v:(v-lo)/(hi-lo)*(pw-(86 if len(panels)<3 else 70)); z=px+sc(0)
+        px=left+pi*pw; sc=lambda v:(v-lo)/(hi-lo)*(pw-((150 if extra else 86) if len(panels)<3 else 70)); z=px+sc(0)
         f.text(px,top-12,name,12.5,600); f.line(z,top-2,z,top+rowh*len(rows)-8)
         for i,(lab,vals,strong) in enumerate(rows):
             v=vals[pi]; y=top+i*rowh+6
             if v is None: continue
             col=NEG if v<0 else (BAR if strong else MUTE); f.hbar(z,y,px+sc(v),bt,col)
-            f.text((px+sc(v)+7) if v>=0 else z+7,y+bt-4.5,fmt(v),13,700 if strong else 400)
+            lab_=fmt(v)
+            if extra and pi==0:
+                m=extra[i]; lab_+=f" <tspan fill='{RED if m<0 else GREEN}'>({money(m)})</tspan>"
+            f.text((px+sc(v)+7) if v>=0 else z+7,y+bt-4.5,lab_,13,700 if strong else 400,raw=True)
     for i,(lab,vals,strong) in enumerate(rows): f.text(18,top+i*rowh+6+bt-4.5,lab,13,700 if strong else 400,raw=True)
     y=top+rowh*len(rows)+14
     for n in notes: f.text(18,y,n,12.5,raw=True); y+=22
@@ -47,9 +51,10 @@ if '3' in which:
     g=J('dennis-bids.result.json')['seats'][0]['bids']; a=J('dennis.result.json'); r=J('randy.result.json')['lines']
     rows=[("Before anyone else has bid",[g[0]['makePct']],False),("After the table bids 0, 0, 2 behind it",[a['networkLeads']['makePct']],False),
           ("This deal, if Randy ducks the "+card('6S'),[100-r[0]['dennisBustPct']],False),("This deal, as Randy played it",[100-r[2]['dennisBustPct']],True)]
-    rows_chart('C3.5-03-the-zero-bid',"How cooked was Dennis' zero bid?",["First to bid with "+suits('S 6 | H T98 | C T | D T')+". Six-round, four players, spades trump.","Chance the zero bid makes:"],rows,[('',0,100,pct)],300,
+    rows_chart('C3.5-03-the-zero-bid',"How cooked was Dennis' zero bid?",["First to bid with "+suits('S 6 | H T98 | C T | D T')+". Six-round, four players, spades trump.","Chance the zero bid makes, and Dennis' average money in brackets:"],rows,[('',0,100,pct)],300,
       [f"Zero is still the hand's best bid: it loses {money(g[0]['money'])[1:]} a deal on average, a bid of one loses {money(g[1]['money'])[1:]}."],
-      [f"Simulated: {g[0]['deals']:,} deals for the first row, {a['deals']:,} and 20,000 for the others, {BOTS}.","Margins of error (95%): within 1 point on every row."])
+      [f"Simulated: {g[0]['deals']:,} deals for the first row, {a['deals']:,} and 20,000 for the others, {BOTS}.","Money is points minus the table's average, at $1 a point. Margins of error (95%): within 1 point and $0.07 on every row."],
+      extra=[g[0]['money'],a['networkLeads']['money']['mean'],r[0]['dennisMoney']['mean'],r[2]['dennisMoney']['mean']])
 if '4' in which:
     e=J('edge.result.json'); W,H=760,470; f=Fig(W,H)
     f.title("Where skill pays most: the edge per hand, by round",["Four players. One seat is compared with itself on the same deals: the stronger bot's result","minus the weaker bot's, in dollars a hand. The thirteen-round is no trump."])
