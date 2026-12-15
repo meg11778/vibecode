@@ -43,9 +43,9 @@ if '1' in which:
 if '2' in which:
     order=[("Exit the "+card('2D')+" at once",exitd2),("Cash the "+card('2S')+", then exit the "+card('2D'),cash2),("Lead the "+card('QH')+", then exit the "+card('2D'),book),("Cash the "+card('AD')+", then exit the "+card('2S')+" (as played)",played)]
     rows=[(lab,[x['makePct'],x['zeroBiddersBust'],x['money']['mean']],i==0) for i,(lab,x) in enumerate(order)]
-    rows_chart('C3.5-02-after-the-ace',"Trick two, after taking the ace: four ways out",["Dealer has won the "+card('AS')+" and holds "+suits('S 2 | H Q | D A32')+", needing one more trick with five to play.","Everyone else bid zero."],rows,
+    rows_chart('C3.5-02-after-the-ace',"Trick two, after taking the ace: four ways out",["Randy has won the "+card('AS')+" and holds "+suits('S 2 | H Q | D A32')+", needing one more trick with five to play.","Everyone else bid zero."],rows,
       [('Makes the bid',0,100,pct),('Zeros busted (of 3)',0,3,lambda v:f"{v:.1f}"),('Average money',-4,3,money)],322,
-      ["The "+card('QH')+" lead beats the line played by "+money(book['money']['mean']-played['money']['mean'])[1:]+", but only by busting zero bidders: the queen wins a third trick."],
+      [],
       [f"Simulated: {n:,} deals, the two unseen hands redealt to fit their zero bids; all other cards played by the project's bots.",f"Money is points minus the table's average, at $1 a point. Margins of error (95%): money within $0.05."])
 if '3' in which:
     g=J('dennis-bids.result.json')['seats'][0]['bids']; a=J('dennis.result.json'); act={l['line']:l['outcomes'] for l in J('actual.result.json')['lines']}
