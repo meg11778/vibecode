@@ -5002,20 +5002,24 @@ function gameTotals(rows){
   return T;
 }
 /* Run it. hands: the game's records in order. onProgress(fraction, text); onDone(report). Returns a function that cancels. */
-function runGameReport(hands, onProgress, onDone){
+function runGameReport(hands, onProgress, onDone, prec, fresh){        // prec: precision of the play figures (1 Normal, 4 High, 10 Very high); the page's own setting when left out. fresh: redo every hand's play figures even where a report is kept
+  prec=prec||READ.prec||1;
   let i=0, dead=false, inner=null; const rows=[];
   const step=()=>{
     if(dead) return;
-    if(i>=hands.length){ const rep={ version:GAMEREP_V, game:hands[0].game.id, of:hands.length, players:hands[0].players.length, when:new Date().toISOString(), prec:ASSESS.prec||READ.prec||1, rows, totals:gameTotals(rows) }; return onDone(rep); }
+    if(i>=hands.length){ const rep={ version:GAMEREP_V, game:hands[0].game.id, of:hands.length, players:hands[0].players.length, when:new Date().toISOString(), prec, layouts:Math.round(ASSESS.samples*prec), rows, totals:gameTotals(rows) }; return onDone(rep); }
     const r=hands[i], label="hand "+(i+1)+" of "+hands.length;
     onProgress(i/hands.length, label+": your bid");
     setTimeout(()=>{ if(dead) return;
       const bid=gameBidStep(r);
       const withPlay=a=>{ inner=null; if(dead) return; onProgress((i+0.9)/hands.length, label+": the opening lead");
-        setTimeout(()=>{ if(dead) return; rows.push(gameRow(r, a, bid, gameLeadStep(r,a))); i++; step(); },0); };
-      const have=r.assessment && r.assessment.version===8 && !r.assessment.seat && r.assessment.unit==="money" ? r.assessment : null;
-      if(have) withPlay(have);
-      else inner=assessHand(r, (d,t)=>onProgress((i+0.3+0.6*(t?d/t:1))/hands.length, label+": your play"), a=>{ r.assessment=a; try{ updateHand(r); }catch(e){} withPlay(a); });
+        setTimeout(()=>{ if(dead) return; ASSESS.prec=prec; let lead; try{ lead=gameLeadStep(r,a); } finally { ASSESS.prec=null; } rows.push(gameRow(r, a, bid, lead)); i++; step(); },0); };
+      // a report already kept with the hand is used only if it was made at this precision; a new one replaces it unless the old one was finer
+      const old=r.assessment && r.assessment.version===8 && !r.assessment.seat && r.assessment.unit==="money" ? r.assessment : null;
+      if(old && !fresh && (old.prec||1)===prec) withPlay(old);
+      else { ASSESS.prec=prec;                                 // read once, as the assessment starts
+        inner=assessHand(r, (d,t)=>onProgress((i+0.3+0.6*(t?d/t:1))/hands.length, label+": your play"), a=>{ if(!old || (old.prec||1)<=prec){ r.assessment=a; try{ updateHand(r); }catch(e){} } withPlay(a); });
+        ASSESS.prec=null; }
     },0);
   };
   setTimeout(step,0);
@@ -5029,6 +5033,8 @@ function gameReportHtml(rep){
   const word={ minor:"minor", major:"major" };
   let h='<h2>Game report · '+rep.of+" hands · "+rep.players+" players</h2>";
   h+='<p style="margin:4px 0 10px">You finished <b class="'+(T.actualAll>=0?"pos":"neg")+'">'+$m(T.actualAll)+"</b> against the table’s average, with <b>"+T.bidMistakes+"</b> bidding mistake"+(T.bidMistakes===1?"":"s")+" and <b>"+T.playMistakes+"</b> play mistake"+(T.playMistakes===1?"":"s")+" flagged.</p>";
+  const pname={ 1:"Normal", 4:"High", 10:"Very high" }[rep.prec||1] || ((rep.prec||1)+"\u00d7");
+  h+='<p class="hint" id="grPrecLine" style="margin:0 0 10px">Play figures at <b>'+pname+"</b> precision ("+(rep.layouts||Math.round(160*(rep.prec||1)))+" imagined layouts for each of your plays and for the opening lead). Bid figures always use 600 imagined deals to choose the best bid and a fresh 600 to price it.</p>";
   if(T.priced<T.hands) h+='<p class="hint">'+(T.hands-T.priced)+" hand"+(T.hands-T.priced===1?" is":"s are")+" left out of the table below because the bid could not be priced.</p>";
   h+='<div class="scroll"><table id="grLadder"><thead><tr><th>What your seat was worth</th><th class="num">Whole game</th><th>The step to the next line</th><th class="num">Worth</th></tr></thead><tbody>'
     +'<tr><td>1 · With your best bid, when you bid</td><td class="num" style="white-space:nowrap">'+$m(T.s1)+pm(T.se1)+'</td><td>What your bids cost</td><td style="white-space:nowrap" class="num '+(T.bidCost>0.005?"neg":"")+'">'+$m(-T.bidCost)+pm(T.bidSe)+"</td></tr>"
@@ -5065,9 +5071,9 @@ function showGameReport(id, opts){
   el.hidden=false; el.dataset.game=id;
   const bar='<div class="toolbar" style="margin-top:12px"><button class="btn quiet" id="grClose">Close</button>';
   const draw=rep=>{
-    el.innerHTML=gameReportHtml(rep)+bar+'<button class="btn quiet" id="grAgain">Work it out again</button></div>';
+    el.innerHTML=gameReportHtml(rep)+bar+'<label class="mrow" style="margin-left:8px">Precision <select id="grPrec">'+[[1,"Normal"],[4,"High: about 4\u00d7 slower"],[10,"Very high: 10\u00d7 slower"]].map(o=>'<option value="'+o[0]+'"'+((rep.prec||1)===o[0]?" selected":"")+">"+o[1]+"</option>").join("")+'</select></label><button class="btn quiet" id="grAgain">Work it out again</button></div>';
     $("grClose").onclick=()=>{ el.hidden=true; };
-    $("grAgain").onclick=()=>showGameReport(id,{ again:true });
+    $("grAgain").onclick=()=>showGameReport(id,{ again:true, prec:+$("grPrec").value });
     for(const b of el.querySelectorAll(".grOpen")) b.onclick=()=>{ const r=gameHands(id).find(x=>x.game.hand===+b.dataset.h); if(r){ openSaved(r); $("review").scrollIntoView({block:"start"}); } };
   };
   const saved=loadGameReports()[id];
@@ -5075,9 +5081,8 @@ function showGameReport(id, opts){
   el.innerHTML='<h2>Game report</h2><p class="hint" style="margin:0">Going through every hand… <span id="grWhat"></span></p><div class="bar"><i id="grBar"></i></div>'+bar+"</div>";
   $("grClose").onclick=()=>{ if(gameRepCancel){ gameRepCancel(); gameRepCancel=null; } el.hidden=true; };
   el.scrollIntoView({block:"start"});
-  if(opts.again) for(const r of hands) delete r.assessment;
   gameRepCancel=runGameReport(hands, (f,what)=>{ const b=$("grBar"); if(b && el.dataset.game===id){ b.style.width=(100*f).toFixed(0)+"%"; $("grWhat").textContent=what; } },
-    rep=>{ gameRepCancel=null; storeGameReport(rep); if(el.dataset.game===id && !el.hidden) draw(rep); });
+    rep=>{ gameRepCancel=null; storeGameReport(rep); if(el.dataset.game===id && !el.hidden) draw(rep); }, opts.prec, !!opts.again);
 }
 
 /* ----- saved hands ----- */

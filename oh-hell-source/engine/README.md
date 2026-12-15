@@ -1496,3 +1496,13 @@ in `play_template.html`. Test `browser-tests/t37.js` (a two-hand game played in 
 you got equals your money on the saved hands, a best bid costs nothing, Open hand, kept report, list button).
 Time: about 40 seconds a hand in the workspace on five mixed test hands of 3 to 8 cards; not measured on a laptop or
 a phone. Not done: a figure for the bots' seats; the same report for games with hands missing from the saved list.
+
+### 15 Dec 2026 (later): game report - precision shown and selectable
+
+The report now says what precision its play figures used ("Play figures at Normal precision (160 imagined layouts
+...)") and has a Precision choice (Normal, High 4x, Very high 10x) beside "Work it out again". The first run uses
+the page's own Precision setting. Precision applies to your plays and to line 3; the bid figures always use 600 +
+600 imagined deals. `runGameReport(hands, onProgress, onDone, prec, fresh)`: a report kept with a hand is reused
+only if it was made at the same precision; "Work it out again" redoes every hand; the hand keeps the new report on
+your play unless the one it had was finer. Test t37 part 5 (High gives 640 layouts, bid figures unchanged, sums
+hold, hands keep the finer report).

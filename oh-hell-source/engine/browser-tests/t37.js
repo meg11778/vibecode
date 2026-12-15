@@ -7,6 +7,7 @@
    3. the bid is chosen on one sample and priced on another (a bid equal to the best costs exactly nothing);
    4. "Open hand" opens that hand's review; the report is kept, so opening it again is immediate; the saved-hands list
       has a Game report button on the game's last hand and its first button is still Review.
+   5. the report says what precision its play figures used and can be worked out again at another.
    Built on Jim Agniel's Oh Hell bid calculator (GNU GPL v3), modified by Matt Glassman. */
 const { chromium } = require('playwright'), path = require('path');
 const URL = process.argv[2] || 'file://' + path.resolve(__dirname, '../../../ohhell-play.html');
@@ -47,5 +48,14 @@ const URL = process.argv[2] || 'file://' + path.resolve(__dirname, '../../../ohh
   ok(await pg.$eval('#histBody button', x => x.textContent) === 'Review', 'and its first button is still Review');
   const t1 = Date.now(); await pg.click('#histBody button.grHist'); await pg.waitForSelector('#grLadder', { timeout: 5000 });
   ok(Date.now() - t1 < 4000 && await pg.isVisible('#grAgain'), 'opening the report again is immediate (it was kept), with a button to work it out again');
+  // 5. precision
+  ok(/Play figures at Normal precision \(160 imagined layouts/.test(await pg.textContent('#grPrecLine')), 'the report says what precision it used (Normal, 160 layouts)');
+  await pg.selectOption('#grPrec', '4'); await pg.click('#grAgain'); await pg.waitForFunction(() => { const r = Object.values(window.__ohhell.loadGameReports())[0]; return r && r.prec === 4 && document.querySelector('#grLadder'); }, null, { timeout: 280000 });
+  const rep4 = await pg.evaluate(() => Object.values(window.__ohhell.loadGameReports())[0]), T4 = rep4.totals;
+  ok(rep4.prec === 4 && rep4.layouts === 640 && /Play figures at High precision \(640/.test(await pg.textContent('#grPrecLine')) && await pg.$eval('#grPrec', x => x.value) === '4', 'worked out again at High: 640 layouts, and the report says so');
+  ok(Math.abs(T4.s1 - T.s1) < 0.011 && Math.abs(T4.s2 - T.s2) < 0.011 && Math.abs(T4.actual - T.actual) < 0.011, 'the bid figures and the result do not depend on the precision');
+  ok(Math.abs(T4.s3 + T4.after - T4.actual) < tol, 'and the sums still hold');
+  const kept = await pg.evaluate(() => JSON.parse(localStorage.getItem('ohhell-play-hands-v1')).map(h => h.assessment && h.assessment.prec));
+  ok(kept.every(x => x === 4), 'each hand keeps the finer report on your play');
   ok(errs.length === 0, 'no page errors' + (errs.length ? ': ' + errs.join(' | ').slice(0, 300) : ''));
   console.log(fail ? fail + ' FAILED' : 'all passed'); await b.close(); process.exit(fail ? 1 : 0); })();
