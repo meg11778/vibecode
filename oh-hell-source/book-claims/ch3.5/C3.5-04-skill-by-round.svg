@@ -1,0 +1,106 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 470' width='760' height='470' font-family='Helvetica Neue,Helvetica,Arial,DejaVu Sans,sans-serif'>
+<rect x='0.5' y='0.5' width='759' height='469' fill='#ffffff' stroke='#000000' stroke-width='1'/>
+<text x='18.0' y='34.0' font-size='19' font-weight='700' fill='#191919' text-anchor='start'>Where skill pays most: the edge per hand, by round</text>
+<text x='18.0' y='56.0' font-size='12.5' font-weight='400' fill='#666666' text-anchor='start'>Four players. One seat is compared with itself on the same deals: the stronger bot's result</text>
+<text x='18.0' y='73.0' font-size='12.5' font-weight='400' fill='#666666' text-anchor='start'>minus the weaker bot's, in dollars a hand. The thirteen-round is no trump.</text>
+<rect x='482.5' y='106.0' width='153.5' height='254.0' fill='#f3f6fa' rx='0'/>
+<text x='559.2' y='120.0' font-size='11.5' font-weight='400' fill='#666666' text-anchor='middle'>the big rounds</text>
+<line x1='70.0' y1='360.0' x2='636.0' y2='360.0' stroke='#d9d9d9' stroke-width='1'/>
+<text x='60.0' y='364.0' font-size='12' font-weight='400' fill='#666666' text-anchor='end'>$0</text>
+<line x1='70.0' y1='277.3' x2='636.0' y2='277.3' stroke='#d9d9d9' stroke-width='1'/>
+<text x='60.0' y='281.3' font-size='12' font-weight='400' fill='#666666' text-anchor='end'>$1</text>
+<line x1='70.0' y1='194.7' x2='636.0' y2='194.7' stroke='#d9d9d9' stroke-width='1'/>
+<text x='60.0' y='198.7' font-size='12' font-weight='400' fill='#666666' text-anchor='end'>$2</text>
+<line x1='70.0' y1='112.0' x2='636.0' y2='112.0' stroke='#d9d9d9' stroke-width='1'/>
+<text x='60.0' y='116.0' font-size='12' font-weight='400' fill='#666666' text-anchor='end'>$3</text>
+<text x='70.0' y='380.0' font-size='12' font-weight='400' fill='#666666' text-anchor='middle'>3</text>
+<text x='125.0' y='380.0' font-size='12' font-weight='400' fill='#666666' text-anchor='middle'>4</text>
+<text x='180.0' y='380.0' font-size='12' font-weight='400' fill='#666666' text-anchor='middle'>5</text>
+<text x='235.0' y='380.0' font-size='12' font-weight='400' fill='#666666' text-anchor='middle'>6</text>
+<text x='290.0' y='380.0' font-size='12' font-weight='400' fill='#666666' text-anchor='middle'>7</text>
+<text x='345.0' y='380.0' font-size='12' font-weight='400' fill='#666666' text-anchor='middle'>8</text>
+<text x='400.0' y='380.0' font-size='12' font-weight='400' fill='#666666' text-anchor='middle'>9</text>
+<text x='455.0' y='380.0' font-size='12' font-weight='400' fill='#666666' text-anchor='middle'>10</text>
+<text x='510.0' y='380.0' font-size='12' font-weight='400' fill='#666666' text-anchor='middle'>11</text>
+<text x='565.0' y='380.0' font-size='12' font-weight='400' fill='#666666' text-anchor='middle'>12</text>
+<text x='620.0' y='380.0' font-size='12' font-weight='400' fill='#666666' text-anchor='middle'>13</text>
+<text x='345.0' y='400.0' font-size='12' font-weight='400' fill='#666666' text-anchor='middle'>Cards in the round</text>
+<path d='M70.0,321.7 L125.0,286.2 L180.0,278.7 L235.0,250.1 L290.0,227.0 L345.0,222.2 L400.0,203.5 L455.0,187.8 L510.0,166.1 L565.0,151.9 L620.0,172.9' fill='none' stroke='#0b3d75' stroke-width='2.6' opacity='1' stroke-linejoin='round' stroke-linecap='round'/>
+<line x1='70.0' y1='328.2' x2='70.0' y2='315.3' stroke='#0b3d75' stroke-width='1.2'/>
+<circle cx='70.0' cy='321.7' r='4' fill='#0b3d75' stroke="#ffffff" stroke-width="2"/>
+<line x1='125.0' y1='294.6' x2='125.0' y2='277.7' stroke='#0b3d75' stroke-width='1.2'/>
+<circle cx='125.0' cy='286.2' r='4' fill='#0b3d75' stroke="#ffffff" stroke-width="2"/>
+<line x1='180.0' y1='288.2' x2='180.0' y2='269.2' stroke='#0b3d75' stroke-width='1.2'/>
+<circle cx='180.0' cy='278.7' r='4' fill='#0b3d75' stroke="#ffffff" stroke-width="2"/>
+<line x1='235.0' y1='260.2' x2='235.0' y2='240.1' stroke='#0b3d75' stroke-width='1.2'/>
+<circle cx='235.0' cy='250.1' r='4' fill='#0b3d75' stroke="#ffffff" stroke-width="2"/>
+<line x1='290.0' y1='238.1' x2='290.0' y2='215.9' stroke='#0b3d75' stroke-width='1.2'/>
+<circle cx='290.0' cy='227.0' r='4' fill='#0b3d75' stroke="#ffffff" stroke-width="2"/>
+<line x1='345.0' y1='233.7' x2='345.0' y2='210.7' stroke='#0b3d75' stroke-width='1.2'/>
+<circle cx='345.0' cy='222.2' r='4' fill='#0b3d75' stroke="#ffffff" stroke-width="2"/>
+<line x1='400.0' y1='215.3' x2='400.0' y2='191.8' stroke='#0b3d75' stroke-width='1.2'/>
+<circle cx='400.0' cy='203.5' r='4' fill='#0b3d75' stroke="#ffffff" stroke-width="2"/>
+<line x1='455.0' y1='200.0' x2='455.0' y2='175.6' stroke='#0b3d75' stroke-width='1.2'/>
+<circle cx='455.0' cy='187.8' r='4' fill='#0b3d75' stroke="#ffffff" stroke-width="2"/>
+<line x1='510.0' y1='178.5' x2='510.0' y2='153.7' stroke='#0b3d75' stroke-width='1.2'/>
+<circle cx='510.0' cy='166.1' r='4' fill='#0b3d75' stroke="#ffffff" stroke-width="2"/>
+<line x1='565.0' y1='165.0' x2='565.0' y2='138.9' stroke='#0b3d75' stroke-width='1.2'/>
+<circle cx='565.0' cy='151.9' r='4' fill='#0b3d75' stroke="#ffffff" stroke-width="2"/>
+<line x1='620.0' y1='185.5' x2='620.0' y2='160.4' stroke='#0b3d75' stroke-width='1.2'/>
+<circle cx='620.0' cy='172.9' r='4' fill='#0b3d75' stroke="#ffffff" stroke-width="2"/>
+<text x='646.0' y='176.9' font-size='12.5' font-weight='600' fill='#191919' text-anchor='start'>Both</text>
+<text x='646.0' y='191.9' font-size='11.5' font-weight='400' fill='#666666' text-anchor='start'>$2.26 at 13</text>
+<path d='M70.0,334.5 L125.0,310.5 L180.0,293.5 L235.0,273.6 L290.0,254.3 L345.0,247.4 L400.0,239.2 L455.0,218.1 L510.0,202.5 L565.0,190.1 L620.0,241.4' fill='none' stroke='#257de0' stroke-width='2' opacity='1' stroke-linejoin='round' stroke-linecap='round'/>
+<line x1='70.0' y1='339.2' x2='70.0' y2='329.7' stroke='#257de0' stroke-width='1.2'/>
+<circle cx='70.0' cy='334.5' r='3.2' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<line x1='125.0' y1='317.2' x2='125.0' y2='303.8' stroke='#257de0' stroke-width='1.2'/>
+<circle cx='125.0' cy='310.5' r='3.2' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<line x1='180.0' y1='301.2' x2='180.0' y2='285.7' stroke='#257de0' stroke-width='1.2'/>
+<circle cx='180.0' cy='293.5' r='3.2' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<line x1='235.0' y1='282.4' x2='235.0' y2='264.9' stroke='#257de0' stroke-width='1.2'/>
+<circle cx='235.0' cy='273.6' r='3.2' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<line x1='290.0' y1='264.1' x2='290.0' y2='244.4' stroke='#257de0' stroke-width='1.2'/>
+<circle cx='290.0' cy='254.3' r='3.2' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<line x1='345.0' y1='257.7' x2='345.0' y2='237.2' stroke='#257de0' stroke-width='1.2'/>
+<circle cx='345.0' cy='247.4' r='3.2' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<line x1='400.0' y1='250.1' x2='400.0' y2='228.4' stroke='#257de0' stroke-width='1.2'/>
+<circle cx='400.0' cy='239.2' r='3.2' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<line x1='455.0' y1='229.6' x2='455.0' y2='206.7' stroke='#257de0' stroke-width='1.2'/>
+<circle cx='455.0' cy='218.1' r='3.2' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<line x1='510.0' y1='214.2' x2='510.0' y2='190.9' stroke='#257de0' stroke-width='1.2'/>
+<circle cx='510.0' cy='202.5' r='3.2' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<line x1='565.0' y1='202.4' x2='565.0' y2='177.8' stroke='#257de0' stroke-width='1.2'/>
+<circle cx='565.0' cy='190.1' r='3.2' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<line x1='620.0' y1='252.9' x2='620.0' y2='229.8' stroke='#257de0' stroke-width='1.2'/>
+<circle cx='620.0' cy='241.4' r='3.2' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<text x='646.0' y='245.4' font-size='12.5' font-weight='400' fill='#191919' text-anchor='start'>Card play</text>
+<text x='646.0' y='260.4' font-size='11.5' font-weight='400' fill='#666666' text-anchor='start'>$1.44 at 13</text>
+<path d='M70.0,348.2 L125.0,332.8 L180.0,340.4 L235.0,340.2 L290.0,330.9 L345.0,332.1 L400.0,324.0 L455.0,317.2 L510.0,315.5 L565.0,304.9 L620.0,293.8' fill='none' stroke='#8a8a8a' stroke-width='2' opacity='1' stroke-linejoin='round' stroke-linecap='round'/>
+<line x1='70.0' y1='352.8' x2='70.0' y2='343.5' stroke='#8a8a8a' stroke-width='1.2'/>
+<circle cx='70.0' cy='348.2' r='3.2' fill='#8a8a8a' stroke="#ffffff" stroke-width="2"/>
+<line x1='125.0' y1='339.0' x2='125.0' y2='326.6' stroke='#8a8a8a' stroke-width='1.2'/>
+<circle cx='125.0' cy='332.8' r='3.2' fill='#8a8a8a' stroke="#ffffff" stroke-width="2"/>
+<line x1='180.0' y1='347.4' x2='180.0' y2='333.5' stroke='#8a8a8a' stroke-width='1.2'/>
+<circle cx='180.0' cy='340.4' r='3.2' fill='#8a8a8a' stroke="#ffffff" stroke-width="2"/>
+<line x1='235.0' y1='347.4' x2='235.0' y2='333.0' stroke='#8a8a8a' stroke-width='1.2'/>
+<circle cx='235.0' cy='340.2' r='3.2' fill='#8a8a8a' stroke="#ffffff" stroke-width="2"/>
+<line x1='290.0' y1='338.8' x2='290.0' y2='323.0' stroke='#8a8a8a' stroke-width='1.2'/>
+<circle cx='290.0' cy='330.9' r='3.2' fill='#8a8a8a' stroke="#ffffff" stroke-width="2"/>
+<line x1='345.0' y1='340.6' x2='345.0' y2='323.7' stroke='#8a8a8a' stroke-width='1.2'/>
+<circle cx='345.0' cy='332.1' r='3.2' fill='#8a8a8a' stroke="#ffffff" stroke-width="2"/>
+<line x1='400.0' y1='332.8' x2='400.0' y2='315.3' stroke='#8a8a8a' stroke-width='1.2'/>
+<circle cx='400.0' cy='324.0' r='3.2' fill='#8a8a8a' stroke="#ffffff" stroke-width="2"/>
+<line x1='455.0' y1='326.4' x2='455.0' y2='308.0' stroke='#8a8a8a' stroke-width='1.2'/>
+<circle cx='455.0' cy='317.2' r='3.2' fill='#8a8a8a' stroke="#ffffff" stroke-width="2"/>
+<line x1='510.0' y1='324.9' x2='510.0' y2='306.1' stroke='#8a8a8a' stroke-width='1.2'/>
+<circle cx='510.0' cy='315.5' r='3.2' fill='#8a8a8a' stroke="#ffffff" stroke-width="2"/>
+<line x1='565.0' y1='314.6' x2='565.0' y2='295.3' stroke='#8a8a8a' stroke-width='1.2'/>
+<circle cx='565.0' cy='304.9' r='3.2' fill='#8a8a8a' stroke="#ffffff" stroke-width="2"/>
+<line x1='620.0' y1='304.0' x2='620.0' y2='283.5' stroke='#8a8a8a' stroke-width='1.2'/>
+<circle cx='620.0' cy='293.8' r='3.2' fill='#8a8a8a' stroke="#ffffff" stroke-width="2"/>
+<text x='646.0' y='297.8' font-size='12.5' font-weight='400' fill='#191919' text-anchor='start'>Bidding</text>
+<text x='646.0' y='312.8' font-size='11.5' font-weight='400' fill='#666666' text-anchor='start'>$0.80 at 13</text>
+<text x='18.0' y='424.0' font-size='11' font-weight='400' fill='#666666' text-anchor='start'>Simulated: 6,000 deals a round. Stronger bot: the bidding network and the card-play network.</text>
+<text x='18.0' y='440.0' font-size='11' font-weight='400' fill='#666666' text-anchor='start'>Weaker bot: the earlier bid formula and rules-based card play. The other three seats are always the stronger bots.</text>
+<text x='18.0' y='456.0' font-size='11' font-weight='400' fill='#666666' text-anchor='start'>Bars show the margin of error (95%). Bot against bot, not people.</text>
+</svg>

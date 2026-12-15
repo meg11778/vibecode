@@ -1,0 +1,208 @@
+{
+ "P": 4,
+ "n": 6,
+ "deals": 20000,
+ "tried": 398480,
+ "acceptRate": 0.0502,
+ "noOpponentTrumpLeftAfterTrick1": 99.4,
+ "higherSpadePlayedAhead": 17.4,
+ "duckLetsS6Win": 82.6,
+ "lines": [
+  {
+   "line": "duck with the S2, then network",
+   "makePct": 71.4,
+   "shortPct": 0.5,
+   "overPct": 28.1,
+   "money": {
+    "n": 20000,
+    "mean": 2.52,
+    "half": 0.04
+   },
+   "vsAceThenNetwork": {
+    "n": 20000,
+    "mean": 4.575,
+    "half": 0.039
+   },
+   "tricks": [
+    0,
+    0.5,
+    71.4,
+    7.6,
+    6.9,
+    13.6,
+    0
+   ],
+   "dennisBustPct": 93.7,
+   "zeroBiddersBust": 1.56,
+   "s2WinsATrickPct": 0
+  },
+  {
+   "line": "SA, then network",
+   "makePct": 0.3,
+   "shortPct": 0,
+   "overPct": 99.7,
+   "money": {
+    "n": 20000,
+    "mean": -2.055,
+    "half": 0.015
+   },
+   "vsAceThenNetwork": {
+    "n": 20000,
+    "mean": 0,
+    "half": 0
+   },
+   "tricks": [
+    0,
+    0,
+    0.3,
+    47.4,
+    51,
+    1.4,
+    0
+   ],
+   "dennisBustPct": 100,
+   "zeroBiddersBust": 1.51,
+   "s2WinsATrickPct": 99.8
+  },
+  {
+   "line": "SA, cash DA, exit S2 (as played)",
+   "makePct": 0.3,
+   "shortPct": 0,
+   "overPct": 99.7,
+   "money": {
+    "n": 20000,
+    "mean": -3.349,
+    "half": 0.014
+   },
+   "vsAceThenNetwork": {
+    "n": 20000,
+    "mean": -1.293,
+    "half": 0.017
+   },
+   "tricks": [
+    0,
+    0,
+    0.3,
+    30.4,
+    8.3,
+    11,
+    50
+   ],
+   "dennisBustPct": 0.5,
+   "zeroBiddersBust": 0.57,
+   "s2WinsATrickPct": 99.4
+  },
+  {
+   "line": "SA, lead HQ, then exit D2 (the book)",
+   "makePct": 0.3,
+   "shortPct": 0,
+   "overPct": 99.7,
+   "money": {
+    "n": 20000,
+    "mean": -2.055,
+    "half": 0.015
+   },
+   "vsAceThenNetwork": {
+    "n": 20000,
+    "mean": 0,
+    "half": 0
+   },
+   "tricks": [
+    0,
+    0,
+    0.3,
+    47.4,
+    51,
+    1.4,
+    0
+   ],
+   "dennisBustPct": 100,
+   "zeroBiddersBust": 1.51,
+   "s2WinsATrickPct": 99.8
+  },
+  {
+   "line": "SA, cash S2, exit D2",
+   "makePct": 3.4,
+   "shortPct": 0.1,
+   "overPct": 96.5,
+   "money": {
+    "n": 20000,
+    "mean": -1.371,
+    "half": 0.019
+   },
+   "vsAceThenNetwork": {
+    "n": 20000,
+    "mean": 0.684,
+    "half": 0.021
+   },
+   "tricks": [
+    0,
+    0.1,
+    3.4,
+    5.3,
+    26.7,
+    62,
+    2.5
+   ],
+   "dennisBustPct": 89.6,
+   "zeroBiddersBust": 1.3,
+   "s2WinsATrickPct": 99.4
+  },
+  {
+   "line": "SA, exit D2 at once",
+   "makePct": 29.4,
+   "shortPct": 0,
+   "overPct": 70.6,
+   "money": {
+    "n": 20000,
+    "mean": 0.165,
+    "half": 0.049
+   },
+   "vsAceThenNetwork": {
+    "n": 20000,
+    "mean": 2.221,
+    "half": 0.048
+   },
+   "tricks": [
+    0,
+    0,
+    29.4,
+    23.9,
+    39,
+    7.6,
+    0
+   ],
+   "dennisBustPct": 98,
+   "zeroBiddersBust": 1.62,
+   "s2WinsATrickPct": 100
+  },
+  {
+   "line": "duck, then (if in) HQ first",
+   "makePct": 48.6,
+   "shortPct": 0.5,
+   "overPct": 50.9,
+   "money": {
+    "n": 20000,
+    "mean": 1.092,
+    "half": 0.036
+   },
+   "vsAceThenNetwork": {
+    "n": 20000,
+    "mean": 3.147,
+    "half": 0.039
+   },
+   "tricks": [
+    0,
+    0.5,
+    48.6,
+    22.1,
+    12.3,
+    16.6,
+    0
+   ],
+   "dennisBustPct": 93.9,
+   "zeroBiddersBust": 1.54,
+   "s2WinsATrickPct": 0
+  }
+ ]
+}

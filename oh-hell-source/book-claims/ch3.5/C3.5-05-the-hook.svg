@@ -1,0 +1,66 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 432' width='760' height='432' font-family='Helvetica Neue,Helvetica,Arial,DejaVu Sans,sans-serif'>
+<rect x='0.5' y='0.5' width='759' height='431' fill='#ffffff' stroke='#000000' stroke-width='1'/>
+<text x='18.0' y='34.0' font-size='19' font-weight='700' fill='#191919' text-anchor='start'>The hook: how often it bites the dealer, and what it costs</text>
+<text x='18.0' y='56.0' font-size='12.5' font-weight='400' fill='#666666' text-anchor='start'>Four players. The dealer's wanted bid is the one it would make if any bid were allowed;</text>
+<text x='18.0' y='73.0' font-size='12.5' font-weight='400' fill='#666666' text-anchor='start'>the hook bars it when the bids would then add up to the number of tricks.</text>
+<text x='140.0' y='102.0' font-size='12.5' font-weight='600' fill='#191919' text-anchor='start'>Dealer barred from the</text>
+<text x='140.0' y='118.0' font-size='12.5' font-weight='600' fill='#191919' text-anchor='start'>bid it wanted</text>
+<line x1='140.0' y1='128.0' x2='140.0' y2='282.0' stroke='#d9d9d9' stroke-width='1'/>
+<path d='M140.0,136 h69.9 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-69.9 z' fill='#257de0'/>
+<text x='220.9' y='149.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>34% of deals</text>
+<text x='18.0' y='149.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>Four-round</text>
+<path d='M140.0,176 h65.1 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-65.1 z' fill='#257de0'/>
+<text x='216.1' y='189.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>31% of deals</text>
+<text x='18.0' y='189.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>Seven-round</text>
+<path d='M140.0,216 h50.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-50.6 z' fill='#257de0'/>
+<text x='201.6' y='229.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>25% of deals</text>
+<text x='18.0' y='229.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>Ten-round</text>
+<path d='M140.0,256 h57.2 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-57.2 z' fill='#257de0'/>
+<text x='208.2' y='269.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>28% of deals</text>
+<text x='18.0' y='269.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>Twelve-round</text>
+<text x='386.0' y='102.0' font-size='12.5' font-weight='600' fill='#191919' text-anchor='start'>On those deals, the dealer makes</text>
+<text x='386.0' y='118.0' font-size='12.5' font-weight='600' fill='#191919' text-anchor='start'>its forced bid / the bid it wanted</text>
+<line x1='386.0' y1='128.0' x2='386.0' y2='282.0' stroke='#d9d9d9' stroke-width='1'/>
+<text x='386.0' y='296.0' font-size='11' font-weight='400' fill='#666666' text-anchor='middle'>20%</text>
+<line x1='442.7' y1='128.0' x2='442.7' y2='282.0' stroke='#d9d9d9' stroke-width='1'/>
+<text x='442.7' y='296.0' font-size='11' font-weight='400' fill='#666666' text-anchor='middle'>40%</text>
+<line x1='499.3' y1='128.0' x2='499.3' y2='282.0' stroke='#d9d9d9' stroke-width='1'/>
+<text x='499.3' y='296.0' font-size='11' font-weight='400' fill='#666666' text-anchor='middle'>60%</text>
+<line x1='556.0' y1='128.0' x2='556.0' y2='282.0' stroke='#d9d9d9' stroke-width='1'/>
+<text x='556.0' y='296.0' font-size='11' font-weight='400' fill='#666666' text-anchor='middle'>80%</text>
+<line x1='440.7' y1='145.0' x2='520.0' y2='145.0' stroke='#b8b8b8' stroke-width='2.5'/>
+<circle cx='440.7' cy='145.0' r='6' fill='#e0605f' stroke="#ffffff" stroke-width="2"/>
+<circle cx='520.0' cy='145.0' r='6' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<text x='429.7' y='149.5' font-size='12.5' font-weight='400' fill='#191919' text-anchor='end'>39%</text>
+<text x='531.0' y='149.5' font-size='12.5' font-weight='400' fill='#191919' text-anchor='start'>67%</text>
+<line x1='461.4' y1='185.0' x2='503.3' y2='185.0' stroke='#b8b8b8' stroke-width='2.5'/>
+<circle cx='461.4' cy='185.0' r='6' fill='#e0605f' stroke="#ffffff" stroke-width="2"/>
+<circle cx='503.3' cy='185.0' r='6' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<text x='450.4' y='189.5' font-size='12.5' font-weight='400' fill='#191919' text-anchor='end'>47%</text>
+<text x='514.3' y='189.5' font-size='12.5' font-weight='400' fill='#191919' text-anchor='start'>61%</text>
+<line x1='471.0' y1='225.0' x2='512.9' y2='225.0' stroke='#b8b8b8' stroke-width='2.5'/>
+<circle cx='471.0' cy='225.0' r='6' fill='#e0605f' stroke="#ffffff" stroke-width="2"/>
+<circle cx='512.9' cy='225.0' r='6' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<text x='460.0' y='229.5' font-size='12.5' font-weight='400' fill='#191919' text-anchor='end'>50%</text>
+<text x='523.9' y='229.5' font-size='12.5' font-weight='400' fill='#191919' text-anchor='start'>65%</text>
+<line x1='480.1' y1='265.0' x2='520.3' y2='265.0' stroke='#b8b8b8' stroke-width='2.5'/>
+<circle cx='480.1' cy='265.0' r='6' fill='#e0605f' stroke="#ffffff" stroke-width="2"/>
+<circle cx='520.3' cy='265.0' r='6' fill='#257de0' stroke="#ffffff" stroke-width="2"/>
+<text x='469.1' y='269.5' font-size='12.5' font-weight='400' fill='#191919' text-anchor='end'>53%</text>
+<text x='531.3' y='269.5' font-size='12.5' font-weight='400' fill='#191919' text-anchor='start'>67%</text>
+<text x='618.0' y='102.0' font-size='12.5' font-weight='600' fill='#191919' text-anchor='start'>Cost each time</text>
+<text x='618.0' y='118.0' font-size='12.5' font-weight='600' fill='#191919' text-anchor='start'>it happens</text>
+<line x1='618.0' y1='128.0' x2='618.0' y2='282.0' stroke='#d9d9d9' stroke-width='1'/>
+<path d='M618.0,136 h54.5 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-54.5 z' fill='#e0605f'/>
+<text x='683.5' y='149.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>−$2.09</text>
+<text x='625.0' y='189.5' font-size='12.5' font-weight='400' fill='#666666' text-anchor='start' font-style="italic">not resolved</text>
+<path d='M618.0,216 h29.0 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-29.0 z' fill='#e0605f'/>
+<text x='658.0' y='229.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>−$1.18</text>
+<path d='M618.0,256 h29.6 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-29.6 z' fill='#e0605f'/>
+<text x='658.6' y='269.5' font-size='13' font-weight='400' fill='#191919' text-anchor='start'>−$1.20</text>
+<circle cx='24' cy='316' r='5' fill='#e0605f'/><text x='36' y='320' font-size='12.5' fill='#191919'>forced bid</text><circle cx='122' cy='316' r='5' fill='#257de0'/><text x='134' y='320' font-size='12.5' fill='#191919'>bid it wanted, played as if there were no hook</text>
+<text x='18.0' y='370.0' font-size='11' font-weight='400' fill='#666666' text-anchor='start'>Simulated: 500 deals (four-round), 280 deals (seven-round), 9,080 deals (ten-round), 9,080 deals (twelve-round).</text>
+<text x='18.0' y='386.0' font-size='11' font-weight='400' fill='#666666' text-anchor='start'>Bids by the game's own bid simulation, card play by the bots. Margins of error (95%): share of deals within 5 points;</text>
+<text x='18.0' y='402.0' font-size='11' font-weight='400' fill='#666666' text-anchor='start'>cost within $0.89 (4 cards), $1.13 (7 cards), $0.24 (10 cards), $0.23 (12 cards).</text>
+<text x='18.0' y='418.0' font-size='11' font-weight='400' fill='#666666' text-anchor='start'>Over every deal dealt, the hook costs the dealer $0.70 (4 cards), $0.29 (10 cards), $0.33 (12 cards) a hand.</text>
+</svg>

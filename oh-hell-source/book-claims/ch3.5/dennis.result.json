@@ -1,0 +1,24 @@
+{
+ "deals": 5000,
+ "tried": 195687,
+ "networkLeads": {
+  "makePct": 4.3,
+  "money": {
+   "n": 5000,
+   "mean": -3.388,
+   "half": 0.061
+  },
+  "lead": {
+   "TD": 4567,
+   "TC": 433
+  }
+ },
+ "leadsS6": {
+  "makePct": 3.2,
+  "money": {
+   "n": 5000,
+   "mean": -4.16,
+   "half": 0.054
+  }
+ }
+}

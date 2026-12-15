@@ -40,3 +40,5 @@ For one decision in a played hand (a play, or a bid with a known auction) use `.
   dealer: bid 0 makes 99.8%, +$4.27; bid 1 makes 96%, +$1.42; bid 2 makes 61%, -$0.97 (money within $0.03).
   Dealer: +$4.53, +$1.66, -$0.65. Bid 2 fails by falling a trick short. Underbid / overbid tables: bid 0 +$4.31 / +$4.08;
   bid 1 +$1.60 / +$1.11; bid 2 +$0.14 (makes 72%) / -$1.81 (makes 54%); the table ends overbid 16%, 38%, 57% of the time.
+- Chapter 3.5 (all seven claims, 15 Dec): see `ch3.5/README.md`. `lib.js` plays deals with scripted cards and mixed
+  policies; `chartkit.py` is the house style for charts other than the bid chart.

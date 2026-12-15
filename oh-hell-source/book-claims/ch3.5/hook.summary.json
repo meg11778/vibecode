@@ -1,0 +1,54 @@
+{
+ "4": {
+  "deals": 500,
+  "hookedPct": 33.6,
+  "hookedHalf": 4.1,
+  "upPct": 51.8,
+  "costEach": 2.09,
+  "costEachHalf": 0.89,
+  "perDeal": 0.703,
+  "perDealHalf": 0.312,
+  "makeLegal": 39.3,
+  "makeFree": 67.3,
+  "dealerMoney": -0.352
+ },
+ "7": {
+  "deals": 280,
+  "hookedPct": 31.4,
+  "hookedHalf": 5.4,
+  "upPct": 45.5,
+  "costEach": 0.64,
+  "costEachHalf": 1.13,
+  "perDeal": 0.2,
+  "perDealHalf": 0.358,
+  "makeLegal": 46.6,
+  "makeFree": 61.4,
+  "dealerMoney": 0.325
+ },
+ "10": {
+  "deals": 9080,
+  "hookedPct": 24.8,
+  "hookedHalf": 0.9,
+  "upPct": 40.5,
+  "costEach": 1.18,
+  "costEachHalf": 0.24,
+  "perDeal": 0.292,
+  "perDealHalf": 0.061,
+  "makeLegal": 50.0,
+  "makeFree": 64.8,
+  "dealerMoney": -0.173
+ },
+ "12": {
+  "deals": 9080,
+  "hookedPct": 27.8,
+  "hookedHalf": 0.9,
+  "upPct": 39.7,
+  "costEach": 1.2,
+  "costEachHalf": 0.23,
+  "perDeal": 0.334,
+  "perDealHalf": 0.066,
+  "makeLegal": 53.2,
+  "makeFree": 67.4,
+  "dealerMoney": -0.094
+ }
+}

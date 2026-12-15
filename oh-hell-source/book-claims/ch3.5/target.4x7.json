@@ -1,0 +1,1031 @@
+{
+ "P": 4,
+ "n": 7,
+ "deals": 300000,
+ "qualifying": 84958,
+ "groups": [
+  {
+   "zeroBidderCard_winner": "ALL",
+   "cases": 84958,
+   "zeroBidderHolds": {
+    "noneLeft": 44.9,
+    "onlyCardsAboveWinner": 5.3,
+    "aLowerCard": 49.7
+   },
+   "networkReturnsSuitPct": 30.1,
+   "zeroBustPct": {
+    "return": 29.5,
+    "network": 29.3
+   },
+   "leaderMakePct": {
+    "return": 45.6,
+    "network": 50.3
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 84958,
+    "mean": -0.353,
+    "half": 0.028
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 59384,
+    "zeroBustPctNetwork": 29.1,
+    "zeroBustPctReturn": 29.2,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 59384,
+     "mean": -0.507,
+     "half": 0.04
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "high (9+) | king or queen",
+   "cases": 7024,
+   "zeroBidderHolds": {
+    "noneLeft": 49.8,
+    "onlyCardsAboveWinner": 1.3,
+    "aLowerCard": 48.9
+   },
+   "networkReturnsSuitPct": 33.9,
+   "zeroBustPct": {
+    "return": 29.4,
+    "network": 29.9
+   },
+   "leaderMakePct": {
+    "return": 48.4,
+    "network": 52.8
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 7024,
+    "mean": -0.329,
+    "half": 0.096
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 4642,
+    "zeroBustPctNetwork": 29.1,
+    "zeroBustPctReturn": 28.4,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 4642,
+     "mean": -0.484,
+     "half": 0.144
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "TRUTH: a lower card",
+   "cases": 42257,
+   "zeroBidderHolds": {
+    "noneLeft": 0,
+    "onlyCardsAboveWinner": 0,
+    "aLowerCard": 100
+   },
+   "networkReturnsSuitPct": 31,
+   "zeroBustPct": {
+    "return": 35.7,
+    "network": 32.8
+   },
+   "leaderMakePct": {
+    "return": 47.8,
+    "network": 52.7
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 42257,
+    "mean": -0.327,
+    "half": 0.04
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 29140,
+    "zeroBustPctNetwork": 32.2,
+    "zeroBustPctReturn": 36.2,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 29140,
+     "mean": -0.477,
+     "half": 0.057
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "LEADER: still needs tricks",
+   "cases": 61961,
+   "zeroBidderHolds": {
+    "noneLeft": 46.6,
+    "onlyCardsAboveWinner": 4.1,
+    "aLowerCard": 49.3
+   },
+   "networkReturnsSuitPct": 31.9,
+   "zeroBustPct": {
+    "return": 28.8,
+    "network": 28.4
+   },
+   "leaderMakePct": {
+    "return": 50.1,
+    "network": 53.2
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 61961,
+    "mean": -0.261,
+    "half": 0.033
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 42186,
+    "zeroBustPctNetwork": 28,
+    "zeroBustPctReturn": 28.4,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 42186,
+     "mean": -0.387,
+     "half": 0.049
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "TRUTH+LEADER: a lower card | needs",
+   "cases": 30540,
+   "zeroBidderHolds": {
+    "noneLeft": 0,
+    "onlyCardsAboveWinner": 0,
+    "aLowerCard": 100
+   },
+   "networkReturnsSuitPct": 33.9,
+   "zeroBustPct": {
+    "return": 35.6,
+    "network": 32.2
+   },
+   "leaderMakePct": {
+    "return": 51.7,
+    "network": 55
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 30540,
+    "mean": -0.243,
+    "half": 0.047
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 20180,
+    "zeroBustPctNetwork": 31.5,
+    "zeroBustPctReturn": 36.3,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 20180,
+     "mean": -0.373,
+     "half": 0.071
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "middle (5-8) | ace",
+   "cases": 14565,
+   "zeroBidderHolds": {
+    "noneLeft": 40.5,
+    "onlyCardsAboveWinner": 0,
+    "aLowerCard": 59.5
+   },
+   "networkReturnsSuitPct": 26.7,
+   "zeroBustPct": {
+    "return": 28.5,
+    "network": 28.3
+   },
+   "leaderMakePct": {
+    "return": 50.3,
+    "network": 56.3
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 14565,
+    "mean": -0.467,
+    "half": 0.071
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 10677,
+    "zeroBustPctNetwork": 28.1,
+    "zeroBustPctReturn": 28.3,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 10677,
+     "mean": -0.637,
+     "half": 0.096
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "middle (5-8) | jack or lower",
+   "cases": 12437,
+   "zeroBidderHolds": {
+    "noneLeft": 40.1,
+    "onlyCardsAboveWinner": 14.2,
+    "aLowerCard": 45.6
+   },
+   "networkReturnsSuitPct": 32.6,
+   "zeroBustPct": {
+    "return": 30.6,
+    "network": 30.5
+   },
+   "leaderMakePct": {
+    "return": 37.8,
+    "network": 41.2
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 12437,
+    "mean": -0.246,
+    "half": 0.07
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 8381,
+    "zeroBustPctNetwork": 31,
+    "zeroBustPctReturn": 30.9,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 8381,
+     "mean": -0.374,
+     "half": 0.102
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "middle (5-8) | king or queen",
+   "cases": 14774,
+   "zeroBidderHolds": {
+    "noneLeft": 40.6,
+    "onlyCardsAboveWinner": 2.1,
+    "aLowerCard": 57.3
+   },
+   "networkReturnsSuitPct": 29.2,
+   "zeroBustPct": {
+    "return": 29.8,
+    "network": 28.8
+   },
+   "leaderMakePct": {
+    "return": 48.4,
+    "network": 52.3
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 14774,
+    "mean": -0.292,
+    "half": 0.069
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 10462,
+    "zeroBustPctNetwork": 28.3,
+    "zeroBustPctReturn": 29.6,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 10462,
+     "mean": -0.426,
+     "half": 0.097
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "TRUTH: none left",
+   "cases": 38164,
+   "zeroBidderHolds": {
+    "noneLeft": 100,
+    "onlyCardsAboveWinner": 0,
+    "aLowerCard": 0
+   },
+   "networkReturnsSuitPct": 28.5,
+   "zeroBustPct": {
+    "return": 19.3,
+    "network": 23.8
+   },
+   "leaderMakePct": {
+    "return": 44.2,
+    "network": 49.1
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 38164,
+    "mean": -0.433,
+    "half": 0.042
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 27290,
+    "zeroBustPctNetwork": 24.6,
+    "zeroBustPctReturn": 18.5,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 27290,
+     "mean": -0.607,
+     "half": 0.058
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "LEADER: has made its bid",
+   "cases": 19500,
+   "zeroBidderHolds": {
+    "noneLeft": 41.2,
+    "onlyCardsAboveWinner": 4.7,
+    "aLowerCard": 54.2
+   },
+   "networkReturnsSuitPct": 19.9,
+   "zeroBustPct": {
+    "return": 32.2,
+    "network": 32.8
+   },
+   "leaderMakePct": {
+    "return": 39.3,
+    "network": 50
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 19500,
+    "mean": -0.711,
+    "half": 0.059
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 15619,
+    "zeroBustPctNetwork": 32.3,
+    "zeroBustPctReturn": 31.5,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 15619,
+     "mean": -0.887,
+     "half": 0.073
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "TRUTH+LEADER: none left | has made",
+   "cases": 8025,
+   "zeroBidderHolds": {
+    "noneLeft": 100,
+    "onlyCardsAboveWinner": 0,
+    "aLowerCard": 0
+   },
+   "networkReturnsSuitPct": 19.7,
+   "zeroBustPct": {
+    "return": 21.2,
+    "network": 27.7
+   },
+   "leaderMakePct": {
+    "return": 36,
+    "network": 48.8
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 8025,
+    "mean": -0.993,
+    "half": 0.089
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 6448,
+    "zeroBustPctNetwork": 29.1,
+    "zeroBustPctReturn": 21.1,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 6448,
+     "mean": -1.233,
+     "half": 0.11
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "low (2-4) | king or queen",
+   "cases": 7642,
+   "zeroBidderHolds": {
+    "noneLeft": 55.2,
+    "onlyCardsAboveWinner": 2.6,
+    "aLowerCard": 42.2
+   },
+   "networkReturnsSuitPct": 27.7,
+   "zeroBustPct": {
+    "return": 27.6,
+    "network": 27.4
+   },
+   "leaderMakePct": {
+    "return": 46.8,
+    "network": 51.9
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 7642,
+    "mean": -0.36,
+    "half": 0.096
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 5523,
+    "zeroBustPctNetwork": 27.2,
+    "zeroBustPctReturn": 27.4,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 5523,
+     "mean": -0.476,
+     "half": 0.132
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "TRUTH+LEADER: none left | needs",
+   "cases": 28855,
+   "zeroBidderHolds": {
+    "noneLeft": 100,
+    "onlyCardsAboveWinner": 0,
+    "aLowerCard": 0
+   },
+   "networkReturnsSuitPct": 30.1,
+   "zeroBustPct": {
+    "return": 18.9,
+    "network": 22.8
+   },
+   "leaderMakePct": {
+    "return": 48.5,
+    "network": 51.4
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 28855,
+    "mean": -0.294,
+    "half": 0.049
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 20182,
+    "zeroBustPctNetwork": 23.1,
+    "zeroBustPctReturn": 17.7,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 20182,
+     "mean": -0.423,
+     "half": 0.069
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "READ: lowest card it could hold | ace did not win",
+   "cases": 6551,
+   "zeroBidderHolds": {
+    "noneLeft": 58.5,
+    "onlyCardsAboveWinner": 17.6,
+    "aLowerCard": 23.9
+   },
+   "networkReturnsSuitPct": 28.9,
+   "zeroBustPct": {
+    "return": 31.9,
+    "network": 31.7
+   },
+   "leaderMakePct": {
+    "return": 38.3,
+    "network": 42.6
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 6551,
+    "mean": -0.332,
+    "half": 0.096
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 4656,
+    "zeroBustPctNetwork": 32.1,
+    "zeroBustPctReturn": 32.1,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 4656,
+     "mean": -0.463,
+     "half": 0.134
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "READ+LEADER: lowest card, ace did not win | needs",
+   "cases": 4492,
+   "zeroBidderHolds": {
+    "noneLeft": 61.6,
+    "onlyCardsAboveWinner": 11.6,
+    "aLowerCard": 26.8
+   },
+   "networkReturnsSuitPct": 26.3,
+   "zeroBustPct": {
+    "return": 31.1,
+    "network": 31.2
+   },
+   "leaderMakePct": {
+    "return": 47.7,
+    "network": 52.3
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 4492,
+    "mean": -0.379,
+    "half": 0.127
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 3311,
+    "zeroBustPctNetwork": 31.7,
+    "zeroBustPctReturn": 31.4,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 3311,
+     "mean": -0.51,
+     "half": 0.17
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "high (9+) | jack or lower",
+   "cases": 1924,
+   "zeroBidderHolds": {
+    "noneLeft": 54.7,
+    "onlyCardsAboveWinner": 6.7,
+    "aLowerCard": 38.6
+   },
+   "networkReturnsSuitPct": 33.2,
+   "zeroBustPct": {
+    "return": 29.6,
+    "network": 28.6
+   },
+   "leaderMakePct": {
+    "return": 40.7,
+    "network": 44.2
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 1924,
+    "mean": -0.142,
+    "half": 0.176
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 1286,
+    "zeroBustPctNetwork": 27.5,
+    "zeroBustPctReturn": 28.8,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 1286,
+     "mean": -0.226,
+     "half": 0.26
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "low (2-4) | jack or lower",
+   "cases": 8860,
+   "zeroBidderHolds": {
+    "noneLeft": 45.4,
+    "onlyCardsAboveWinner": 23.1,
+    "aLowerCard": 31.6
+   },
+   "networkReturnsSuitPct": 34.2,
+   "zeroBustPct": {
+    "return": 31.8,
+    "network": 32
+   },
+   "leaderMakePct": {
+    "return": 32.8,
+    "network": 36.1
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 8860,
+    "mean": -0.235,
+    "half": 0.076
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 5828,
+    "zeroBustPctNetwork": 32.5,
+    "zeroBustPctReturn": 31.9,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 5828,
+     "mean": -0.362,
+     "half": 0.114
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "TRUTH: only cards above the winner",
+   "cases": 4537,
+   "zeroBidderHolds": {
+    "noneLeft": 0,
+    "onlyCardsAboveWinner": 100,
+    "aLowerCard": 0
+   },
+   "networkReturnsSuitPct": 34.9,
+   "zeroBustPct": {
+    "return": 56.8,
+    "network": 44.2
+   },
+   "leaderMakePct": {
+    "return": 35.8,
+    "network": 37.6
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 4537,
+    "mean": 0.078,
+    "half": 0.11
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 2954,
+    "zeroBustPctNetwork": 40.2,
+    "zeroBustPctReturn": 58.6,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 2954,
+     "mean": 0.12,
+     "half": 0.168
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "TRUTH+LEADER: only cards above the winner | needs",
+   "cases": 2566,
+   "zeroBidderHolds": {
+    "noneLeft": 0,
+    "onlyCardsAboveWinner": 100,
+    "aLowerCard": 0
+   },
+   "networkReturnsSuitPct": 28.9,
+   "zeroBustPct": {
+    "return": 59.7,
+    "network": 46.9
+   },
+   "leaderMakePct": {
+    "return": 49.1,
+    "network": 52.7
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 2566,
+    "mean": -0.106,
+    "half": 0.167
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 1824,
+    "zeroBustPctNetwork": 42.4,
+    "zeroBustPctReturn": 60,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 1824,
+     "mean": -0.14,
+     "half": 0.233
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "high (9+) | ace",
+   "cases": 10390,
+   "zeroBidderHolds": {
+    "noneLeft": 38.4,
+    "onlyCardsAboveWinner": 0,
+    "aLowerCard": 61.6
+   },
+   "networkReturnsSuitPct": 30.9,
+   "zeroBustPct": {
+    "return": 31.3,
+    "network": 31.2
+   },
+   "leaderMakePct": {
+    "return": 50.6,
+    "network": 57.1
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 10390,
+    "mean": -0.491,
+    "half": 0.081
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 7176,
+    "zeroBustPctNetwork": 30.7,
+    "zeroBustPctReturn": 30.7,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 7176,
+     "mean": -0.715,
+     "half": 0.115
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "TRUTH+LEADER: a lower card | has made",
+   "cases": 10564,
+   "zeroBidderHolds": {
+    "noneLeft": 0,
+    "onlyCardsAboveWinner": 0,
+    "aLowerCard": 100
+   },
+   "networkReturnsSuitPct": 19.7,
+   "zeroBustPct": {
+    "return": 37.8,
+    "network": 35.6
+   },
+   "leaderMakePct": {
+    "return": 41.8,
+    "network": 51.8
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 10564,
+    "mean": -0.6,
+    "half": 0.082
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 8478,
+    "zeroBustPctNetwork": 34.1,
+    "zeroBustPctReturn": 36.8,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 8478,
+     "mean": -0.748,
+     "half": 0.101
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "low (2-4) | ace",
+   "cases": 7342,
+   "zeroBidderHolds": {
+    "noneLeft": 61.3,
+    "onlyCardsAboveWinner": 0,
+    "aLowerCard": 38.7
+   },
+   "networkReturnsSuitPct": 26.3,
+   "zeroBustPct": {
+    "return": 25.6,
+    "network": 26.2
+   },
+   "leaderMakePct": {
+    "return": 49.3,
+    "network": 54.7
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 7342,
+    "mean": -0.447,
+    "half": 0.098
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 5409,
+    "zeroBustPctNetwork": 26.3,
+    "zeroBustPctReturn": 25.3,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 5409,
+     "mean": -0.615,
+     "half": 0.133
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "READ: lowest card it could hold | ace won",
+   "cases": 2525,
+   "zeroBidderHolds": {
+    "noneLeft": 77.5,
+    "onlyCardsAboveWinner": 0,
+    "aLowerCard": 22.5
+   },
+   "networkReturnsSuitPct": 23,
+   "zeroBustPct": {
+    "return": 25.1,
+    "network": 25.6
+   },
+   "leaderMakePct": {
+    "return": 48.6,
+    "network": 54.7
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 2525,
+    "mean": -0.515,
+    "half": 0.175
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 1944,
+    "zeroBustPctNetwork": 26,
+    "zeroBustPctReturn": 25.4,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 1944,
+     "mean": -0.68,
+     "half": 0.226
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "READ+LEADER: lowest card, ace did not win | -",
+   "cases": 2525,
+   "zeroBidderHolds": {
+    "noneLeft": 77.5,
+    "onlyCardsAboveWinner": 0,
+    "aLowerCard": 22.5
+   },
+   "networkReturnsSuitPct": 23,
+   "zeroBustPct": {
+    "return": 25.1,
+    "network": 25.6
+   },
+   "leaderMakePct": {
+    "return": 48.6,
+    "network": 54.7
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 2525,
+    "mean": -0.515,
+    "half": 0.175
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 1944,
+    "zeroBustPctNetwork": 26,
+    "zeroBustPctReturn": 25.4,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 1944,
+     "mean": -0.68,
+     "half": 0.226
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "LEADER: has gone over",
+   "cases": 3497,
+   "zeroBidderHolds": {
+    "noneLeft": 36.7,
+    "onlyCardsAboveWinner": 30.3,
+    "aLowerCard": 33
+   },
+   "networkReturnsSuitPct": 54.8,
+   "zeroBustPct": {
+    "return": 25.9,
+    "network": 26.1
+   },
+   "leaderMakePct": {
+    "return": 0,
+    "network": 0
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 3497,
+    "mean": 0.017,
+    "half": 0.056
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 1579,
+    "zeroBustPctNetwork": 28.2,
+    "zeroBustPctReturn": 26.6,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 1579,
+     "mean": 0.036,
+     "half": 0.118
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "TRUTH+LEADER: none left | over",
+   "cases": 1284,
+   "zeroBidderHolds": {
+    "noneLeft": 100,
+    "onlyCardsAboveWinner": 0,
+    "aLowerCard": 0
+   },
+   "networkReturnsSuitPct": 48.6,
+   "zeroBustPct": {
+    "return": 16.6,
+    "network": 21.5
+   },
+   "leaderMakePct": {
+    "return": 0,
+    "network": 0
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 1284,
+    "mean": -0.065,
+    "half": 0.097
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 660,
+    "zeroBustPctNetwork": 26.2,
+    "zeroBustPctReturn": 17.1,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 660,
+     "mean": -0.125,
+     "half": 0.184
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "TRUTH+LEADER: a lower card | over",
+   "cases": 1153,
+   "zeroBidderHolds": {
+    "noneLeft": 0,
+    "onlyCardsAboveWinner": 0,
+    "aLowerCard": 100
+   },
+   "networkReturnsSuitPct": 58.2,
+   "zeroBustPct": {
+    "return": 20.5,
+    "network": 22.1
+   },
+   "leaderMakePct": {
+    "return": 0,
+    "network": 0
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 1153,
+    "mean": -0.04,
+    "half": 0.085
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 482,
+    "zeroBustPctNetwork": 27,
+    "zeroBustPctReturn": 22.4,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 482,
+     "mean": -0.067,
+     "half": 0.196
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "READ+LEADER: lowest card, ace did not win | has made",
+   "cases": 1110,
+   "zeroBidderHolds": {
+    "noneLeft": 61.7,
+    "onlyCardsAboveWinner": 18.9,
+    "aLowerCard": 19.4
+   },
+   "networkReturnsSuitPct": 20.7,
+   "zeroBustPct": {
+    "return": 34.6,
+    "network": 34.1
+   },
+   "leaderMakePct": {
+    "return": 32.8,
+    "network": 39.6
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 1110,
+    "mean": -0.441,
+    "half": 0.226
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 880,
+    "zeroBustPctNetwork": 33,
+    "zeroBustPctReturn": 33.6,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 880,
+     "mean": -0.547,
+     "half": 0.284
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "READ+LEADER: lowest card, ace did not win | over",
+   "cases": 949,
+   "zeroBidderHolds": {
+    "noneLeft": 40.3,
+    "onlyCardsAboveWinner": 44.5,
+    "aLowerCard": 15.3
+   },
+   "networkReturnsSuitPct": 51,
+   "zeroBustPct": {
+    "return": 32.2,
+    "network": 31.6
+   },
+   "leaderMakePct": {
+    "return": 0,
+    "network": 0
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 949,
+    "mean": 0.018,
+    "half": 0.111
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 465,
+    "zeroBustPctNetwork": 34,
+    "zeroBustPctReturn": 34.2,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 465,
+     "mean": 0.024,
+     "half": 0.218
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "TRUTH+LEADER: only cards above the winner | over",
+   "cases": 1060,
+   "zeroBidderHolds": {
+    "noneLeft": 0,
+    "onlyCardsAboveWinner": 100,
+    "aLowerCard": 0
+   },
+   "networkReturnsSuitPct": 58.8,
+   "zeroBustPct": {
+    "return": 43,
+    "network": 35.9
+   },
+   "leaderMakePct": {
+    "return": 0,
+    "network": 0
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 1060,
+    "mean": 0.177,
+    "half": 0.104
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 437,
+    "zeroBustPctNetwork": 32.7,
+    "zeroBustPctReturn": 45.5,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 437,
+     "mean": 0.392,
+     "half": 0.237
+    }
+   }
+  },
+  {
+   "zeroBidderCard_winner": "TRUTH+LEADER: only cards above the winner | has made",
+   "cases": 911,
+   "zeroBidderHolds": {
+    "noneLeft": 0,
+    "onlyCardsAboveWinner": 100,
+    "aLowerCard": 0
+   },
+   "networkReturnsSuitPct": 23.9,
+   "zeroBustPct": {
+    "return": 64.4,
+    "network": 46.3
+   },
+   "leaderMakePct": {
+    "return": 40.1,
+    "network": 38.7
+   },
+   "leaderMoneyReturnMinusNetwork": {
+    "n": 911,
+    "mean": 0.481,
+    "half": 0.256
+   },
+   "whenNetworkLedAnotherSuit": {
+    "cases": 693,
+    "zeroBustPctNetwork": 39.2,
+    "zeroBustPctReturn": 63.1,
+    "leaderMoneyReturnMinusNetwork": {
+     "n": 693,
+     "mean": 0.633,
+     "half": 0.336
+    }
+   }
+  }
+ ]
+}
