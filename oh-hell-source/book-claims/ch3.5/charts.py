@@ -54,7 +54,7 @@ if '3' in which:
     rows=[("Before anyone else has bid",[g[0]['makePct']],False),("After the table bids 0, 0, 2 behind it",[a['networkLeads']['makePct']],False),
           ("The deal as dealt, if Randy ducks the "+card('6S'),[0],False),("The deal as dealt, as Randy played it",[100],True)]
     rows_chart('C3.5-03-the-zero-bid',"How cooked was Dennis' zero bid?",["Dennis, first to bid, with "+suits('S 6 | H T93 | C 9 | D 9')+". Six-round, four players, spades trump.","Chance the zero bid makes, and Dennis' average money in brackets:"],rows,[('',0,100,pct)],300,
-      [f"Zero is still the hand's best bid: it loses {money(g[0]['money'])[1:]} a deal on average, a bid of one loses {money(g[1]['money'])[1:]}."],
+      [f"Zero is still Dennis' best bid: it loses {money(g[0]['money'])[1:]} a deal on average, a bid of one loses {money(g[1]['money'])[1:]}."],
       [f"Top two rows simulated: {g[0]['deals']:,} and {a['deals']:,} deals with the other three hands redealt, {BOTS}.",f"Margins of error (95%): within {max(g[0]['makeHalf'],1.0):.0f} point and ${max(g[0]['moneyHalf'],a['networkLeads']['money']['half']):.2f}. Bottom two rows are the four hands as actually dealt: one outcome each,","no margin. Money is points minus the table's average, at $1 a point."],
       extra=[g[0]['money'],a['networkLeads']['money']['mean'],duck[0]['money'][0],asp['money'][0]])
 if '4' in which:
