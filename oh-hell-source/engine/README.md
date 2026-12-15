@@ -1470,3 +1470,29 @@ today (A) against `READ.legal` on (B):
 DECISION: `READ.legal:true` published. Money-neutral, removes impossible layouts and uneven starts, small cost in
 time in the biggest rounds. Tests rerun: void_rules, deal_rules, bid_walk, t21, t35, exact_late, seat_read,
 assertions (58).
+
+### 15 Dec 2026: the report on a whole game (Matt's request)
+
+In the review of a game's last hand (and on that hand in the saved-hands list): "Game report". It goes through every
+hand of the game and shows, for your seat, in dollars against the table's average:
+  1  your best bid, when you bid      2  the bid you made, when you bid      3  after the opening lead
+  4  what you got
+with the three steps between them (what your bids cost; what the later bids and the opening lead told you; your play
+after the lead and the luck of the cards), every bid and play the hand report calls minor or major, dearest first,
+each with a button to open that hand, and a hand-by-hand table. Kept in the browser (`ohhell-play-gamereports-v1`,
+last 40 games); "Work it out again" redoes it.
+- Line 3 is Matt's definition: every bid known and the FIRST CARD ON THE TABLE. When another seat led, layouts are
+  read from the bids and that lead and played out from the next seat (`playOut` can now start at any seat). When you
+  led, it is the worth of your actual lead from the hand report, and the report says how much of the step from line
+  2 is your own leads.
+- Line 1 is not flattered: the best bid is chosen on one set of 600 imagined deals and both bids are priced on a
+  fresh 600 (`simulateBid` gains `cmpWith`, a comparison against a bid named beforehand, and a spread for each bid).
+  So a bid's cost can come out slightly below zero.
+- Every total carries a margin (root of the summed squares of the hands' sampling errors). The margins inside each
+  hand are the report's own, which the second review showed are not calibrated intervals; they are a guide.
+- "Worth" assumes every seat, yours included, plays on as the plain network does. Measured against these bots only.
+Code: `gameBidStep`, `gameLeadStep`, `gameRow`, `gameTotals`, `runGameReport`, `gameReportHtml`, `showGameReport`
+in `play_template.html`. Test `browser-tests/t37.js` (a two-hand game played in the page; the three sums hold, what
+you got equals your money on the saved hands, a best bid costs nothing, Open hand, kept report, list button).
+Time: about 40 seconds a hand in the workspace on five mixed test hands of 3 to 8 cards; not measured on a laptop or
+a phone. Not done: a figure for the bots' seats; the same report for games with hands missing from the saved list.

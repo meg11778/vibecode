@@ -140,10 +140,14 @@ function simulateBid(hand, trump, turned, n, P, pos, prior, model, seed, opt){
   let best=0;
   for(let ci=1;ci<cands.length;ci++) if(sum[ci]>sum[best] || (sum[ci]===sum[best] && cands[ci]===fallback)) best=ci;
   // what one particular bid gave up against the best, with its sampling error
-  let cmp=null; const mi = vals ? cands.indexOf(opt.cmp) : -1;
-  if(mi>=0){ const cost=(sum[best]-sum[mi])/K; let d2=0;
-    for(let k=0;k<K;k++){ const d=vals[best][k]-vals[mi][k]-cost; d2+=d*d; }
-    cmp={ bid:opt.cmp, cost:+cost.toFixed(2), se:+Math.sqrt(d2/K/(K-1)).toFixed(2) }; }
+  // (opt.cmpWith, 15 Dec 2026: against a bid NAMED BEFOREHAND instead of this sample's own best, so the comparison is
+  //  not flattered by choosing and pricing on the same deals; the cost can then come out below zero.)
+  let cmp=null; const mi = vals ? cands.indexOf(opt.cmp) : -1, ri = opt.cmpWith!=null && cands.indexOf(opt.cmpWith)>=0 ? cands.indexOf(opt.cmpWith) : best;
+  if(mi>=0){ const cost=(sum[ri]-sum[mi])/K; let d2=0;
+    for(let k=0;k<K;k++){ const d=vals[ri][k]-vals[mi][k]-cost; d2+=d*d; }
+    cmp={ bid:opt.cmp, against:cands[ri], cost:+cost.toFixed(2), se:+Math.sqrt(d2/K/(K-1)).toFixed(2) }; }
+  // the spread of each bid's result from deal to deal (only when the per-deal figures were kept)
+  const sdOf = ci => { if(!vals) return undefined; const m=sum[ci]/K; let v=0; for(let k=0;k<K;k++){ const d=vals[ci][k]-m; v+=d*d; } return +Math.sqrt(v/Math.max(1,K-1)).toFixed(2); };
   return { cmp, bid:cands[best], by:"simulation", samples:K, drawn:deals.length, ess:Math.round(ess), chain:!!chainPicks,
-           table:cands.map((b,ci)=>({ bid:b, edge:+(sum[ci]/K).toFixed(2), makes:Math.round(100*made[ci]/K) })) };
+           table:cands.map((b,ci)=>{ const row={ bid:b, edge:+(sum[ci]/K).toFixed(2), makes:Math.round(100*made[ci]/K) }; if(vals) row.sd=sdOf(ci); return row; }) };
 }
