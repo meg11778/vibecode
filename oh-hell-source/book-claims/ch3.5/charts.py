@@ -32,7 +32,7 @@ pct=lambda v:f"{v:.0f}%" if (0.95<=v<99.5 or v in (0,100)) else f"{v:.1f}%"
 if '1' in which or '2' in which:
     r=J('randy.result.json'); L={l['line'].split(',')[0]+'|'+l['line']:l for l in r['lines']}; ln=r['lines']
     duck,ace_net,played,book,cash2,exitd2=ln[0],ln[1],ln[2],ln[3],ln[4],ln[5]
-    n=r['deals']; setup=["Dealer, bid 2, holding "+suits('S A2 | H Q | D A32')+". Six-round, four players, spades trump.","The three seats ahead all bid zero, and the first of them leads the "+card('6S')+"."]
+    n=r['deals']; setup=["Randy, bid 2, holding "+suits('S A2 | H Q | D A32')+". Six-round, four players, spades trump.","The three seats ahead all bid zero, and the first of them leads the "+card('6S')+"."]
 if '1' in which:
     rows=[("Duck with the "+card('2S'),[duck['makePct'],duck['money']['mean']],True),
           ("Take the "+card('AS')+", then exit the "+card('2D'),[exitd2['makePct'],exitd2['money']['mean']],False),
