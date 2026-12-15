@@ -37,7 +37,7 @@ if '1' in which:
     rows=[("Duck with the "+card('2S'),[duck['makePct'],duck['money']['mean']],True),
           ("Take the "+card('AS')+", then exit the "+card('2D'),[exitd2['makePct'],exitd2['money']['mean']],False),
           ("Take the "+card('AS')+", as played at the table",[played['makePct'],played['money']['mean']],False)]
-    rows_chart('C3.5-01-duck-or-ace',"Trick one: duck, or take the ace?",setup,rows,[('Makes the bid',0,100,pct),('Average money',-4,3,money)],268,
+    rows_chart('C3.5-01-duck-or-ace',"Trick one: should Randy duck, or take the ace?",setup,rows,[('Makes the bid',0,100,pct),('Average money',-4,3,money)],268,
       [f"After the ace, no other player has a trump left {r['noOpponentTrumpLeftAfterTrick1']:.0f}% of the time, so the "+card('2S')+" must win a trick later."],
       [f"Simulated: {n:,} deals, the two unseen hands redealt to fit their zero bids; all other cards played by the project's bots.",f"Money is points minus the table's average, at $1 a point. Margins of error (95%): money within ${max(duck['money']['half'],exitd2['money']['half']):.2f}."])
 if '2' in which:
